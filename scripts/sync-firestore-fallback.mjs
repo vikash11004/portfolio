@@ -78,6 +78,27 @@ async function syncFallbackFiles() {
     console.error('Could not find DEFAULT_SITE_CONTENT range in script.js');
   }
 
+  // 2b. Keep index.html hero image and preload tag in sync
+  const indexPath = path.join(rootDir, 'index.html');
+  if (fs.existsSync(indexPath) && liveContent?.hero?.imageUrl) {
+    let indexHtml = fs.readFileSync(indexPath, 'utf-8');
+    const heroUrl = liveContent.hero.imageUrl.includes('cloudinary.com') && !liveContent.hero.imageUrl.includes('/upload/f_auto')
+      ? liveContent.hero.imageUrl.replace('/upload/', '/upload/f_auto,q_auto,w_1200/')
+      : liveContent.hero.imageUrl;
+    indexHtml = indexHtml.replace(
+      /<img src="[^"]*" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage"[^>]*>/,
+      `<img src="${heroUrl}" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">`
+    );
+    if (indexHtml.includes('id="heroImagePreload"')) {
+      indexHtml = indexHtml.replace(
+        /<link rel="preload" as="image" id="heroImagePreload" href="[^"]*" fetchpriority="high">/,
+        `<link rel="preload" as="image" id="heroImagePreload" href="${heroUrl}" fetchpriority="high">`
+      );
+    }
+    fs.writeFileSync(indexPath, indexHtml, 'utf-8');
+    console.log('Updated hero image and preload tag in index.html.');
+  }
+
   // 3. Update knowledge-base.json with comprehensive master schema
   const kbJsonPath = path.join(rootDir, 'knowledge-base.json');
   const enrichedProjects = projects.map(p => ({

@@ -1,188 +1,240 @@
 # Vikash Thyadi — Complete Portfolio & Project Knowledge Base
 
-> **Version**: 2.0 (Master Comprehensive Edition)  
-> **Author**: Vikash Thyadi  
-> **Professional Role**: Developer & Designer  
-> **Location**: Andhra Pradesh, India  
-> **Last Synchronized**: September 2026  
+> **Version**: 2.0 (Master Comprehensive Edition)
+> **Author**: Vikash Thyadi
+> **Role**: Developer & Designer
+> **Location**: Andhra Pradesh, India
 
 ---
 
-## Table of Contents
-1. [Developer Identity & Philosophy](#1-developer-identity--philosophy)
-2. [Academic Background, Honors & Credentials](#2-academic-background-honors--credentials)
-3. [Skills & Technical Tooling Taxonomy](#3-skills--technical-tooling-taxonomy)
-4. [Portfolio Website Architecture & Engineering Blueprint](#4-portfolio-website-architecture--engineering-blueprint)
-5. [Resume, Downloads & Verified Assets](#5-resume-downloads--verified-assets)
-6. [Contact Channels & Social Profiles](#6-contact-channels--social-profiles)
-7. [Comprehensive Projects Directory & Full READMEs](#7-comprehensive-projects-directory--full-readmes)
-   - [Project 1: F1 Predict](#project-1-f1-predict)
-   - [Project 2: Xpenso](#project-2-xpenso)
-   - [Project 3: Multiplayer Bingo Game](#project-3-multiplayer-bingo-game)
-   - [Project 4: FinPath AI](#project-4-finpath-ai)
-   - [Project 5: FlowFin](#project-5-flowfin)
-   - [Project 6: Gemini Watermark Remover](#project-6-gemini-watermark-remover)
-   - [Project 7: FitLife](#project-7-fitlife)
-   - [Project 8: College Companion](#project-8-college-companion)
-   - [Project 9: IPA (Inventory Procurement & Approval)](#project-9-ipa-inventory-procurement--approval)
-   - [Project 10: Resume Analyzer](#project-10-resume-analyzer)
-
----
-
-## 1. Developer Identity & Philosophy
-
+## 1. Profile & Bio
 - **Name**: Vikash Thyadi
 - **Title**: Developer & Designer
 - **Location**: Andhra Pradesh, India
-- **Core Bio**:
-  > *"I'm a developer and designer who believes great software should feel inevitable — intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces."*
-- **Engineering Philosophy**:
-  Vikash operates at the intersection of full-stack engineering, distributed systems, machine learning, and refined brutalist design. Whether developing RAG-powered financial navigation pipelines with FAISS and Llama 3, building privacy-preserving credit scoring engines with automated PII sanitization, crafting 100% offline mobile tools with Capacitor, or designing pixel-perfect Figma design systems, every project adheres to principles of performance, zero surveillance, high aesthetic fidelity, and modular maintainability.
-- **Core Specialties**:
-  1. Full-Stack Web Development (Vanilla JS, TypeScript, React, Next.js, Node.js, Express, PHP, MySQL, MongoDB, Firebase)
-  2. Retrieval-Augmented Generation (RAG) & LLM Applications (Groq API, LLaMA 3.3 70B, LangChain, FAISS Vector Search, Sentence Transformers)
-  3. UI/UX Design Systems & Brutalist Aesthetics (Figma, Notion Aesthetics, Glassmorphism, Refined Brutalism)
-  4. Privacy-First Data Engineering & ML (PII Destruction, Behavioral Synthesis, RandomForest Modeling)
-  5. Offline-First Cross-Platform Applications (Capacitor for Android, LocalStorage persistence, Canvas API Texture Inpainting)
-  6. Real-Time Multiplayer Architecture (Socket.IO, WebSockets, State Synchronization)
+- **Bio**: I'm a developer and designer who believes great software should feel inevitable intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces.
+
+## 2. Education & Milestones
+### 1. 2023 — Present: B.Tech in Computer Science & Engineering (Data Science)
+Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh
+CGPA: 7.99
+
+### 2. March 2026 - July 2026: Service Now Internship by Smart Bridge
+Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.
+
+### 3. 2026: Service Now CSA and CAD
+ServiceNow Certified System Administrator (CSA) and Certified Application Developer (CAD) with expertise in platform administration, application development, scripting, ITSM, business rules, client scripts, and workflow automation.
+
+### 4. 2025: NPTEL- Python For Data Science
+Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.
+
+### 5. 2026: NPTEL - Introduction to Large Language Models(LLMs)
+Completed NPTEL certification in Introduction to Large Language Models (LLMs), covering LLM fundamentals, architecture, training, applications, and generative AI concepts.
+
+### 6. 2026: Geeks For Geeks - Data Structures and Algorithms and MERN
+Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.
+
+### 7. July 2026: YUVA AI For All - Futureskills Prime and nasscomm
+Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.
+
+### 8. 2025 and 2026: Web Development Certifications
+This Here Contains Certifications of Different Courses
+
+### 9. 7th and 8th February 2026: 24 Hours Hackathon on Web In AITAM
+Secured 2nd place in the 24-Hours Webathon Using AI, organized by the Department of Computer Science and Engineering (Data Science) at AITAM. Built Xpenso - A Expense Tracker
+
+### 10. 28th February: V Cube Software Solutions Pvt. Ltd
+Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.
+
+### 11. 2026: OpenAI Codex Hackathon
+Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.
+
+### 12. January 5th and 6th: National Level 24 Hours Hackathon By ANITS
+Developed a Privacy-First AI-Powered Credit Scoring Banking MVP at the ANITS Hackathon, leveraging Machine Learning and Artificial Intelligence to assess creditworthiness and generate intelligent credit insights while prioritizing user data privacy, secure processing, and responsible financial decision-making.
+
+### 13. 2026: Build Battle Organized by Frontend Arena
+Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop
+
+## 3. Skills & Technologies
+JavaScript, TypeScript, React, Next.js, Node.js, Python, C++, HTML, CSS, Bootstrap, PHP, Pandas, Power BI, MySQL, NoSQL, PostgreSQL, MongoDB, Git, Figma, GraphQL, REST APIs, TailwindCSS, AWS, Firebase, Vercel, Linux
+
+## 4. Resume & Contact
+- **Resume URL**: https://res.cloudinary.com/ucebpoei/image/upload/v1790170808/portfolio/eibnyyt4dli6txy1pthf.pdf (Vikash-Thyadi-Resume.pdf)
+- **Email**: 
+- **LinkedIn**: https://www.linkedin.com/in/vikashthyadi/
+- **GitHub**: https://github.com/vikash11004
+- **Instagram**: https://www.instagram.com/vikash.thyadi/
+
+## 5. Comprehensive Projects Directory (12 Projects with Full READMEs)
 
 ---
 
-## 2. Academic Background, Honors & Credentials
+### Project 1: Chrono-Flow (2026) — Solo Contributor
 
-### Academic Education
-- **Degree**: Bachelor of Technology (B.Tech) in Computer Science & Engineering (Specialization: Data Science)
-- **Institution**: Aditya Institute of Technology and Management (AITAM), Tekkali, Andhra Pradesh, India
-- **Period**: 2023 — Present
-- **Cumulative GPA**: **7.99 / 10.0**
-- **Core Focus Areas**:
-  - Web Development & Modern Frontend Architecture
-  - Data Analysis & Exploratory Data Science
-  - Data Engineering & Distributed Pipelines
-  - Artificial Intelligence & Large Language Models
-  - Machine Learning Algorithms & Statistical Modeling
-  - Relational (MySQL, PostgreSQL) & NoSQL (MongoDB, Firestore) Database Systems
-  - Object-Oriented Software Engineering & System Design
+- **Slug**: `chrono-flow`
+- **Category**: web
+- **Categories**: web, design, oss
+- **Tech Stack**: Java Script, CSS, HTML
+- **GitHub**: [https://github.com/vikash11004/pomodoro](https://github.com/vikash11004/pomodoro)
+- **Live Site**: [https://pomodoro.vikashthyadi.in/](https://pomodoro.vikashthyadi.in/)
+- **Short Description**: A Pomodoro Clock
 
-### Hackathon Victories & Competitive Honors
-1. **2nd Place Winner — AITAM 24-Hour Hackathon**:
-   - Organized by Aditya Institute of Technology and Management.
-   - Built a complete, functional software application from scratch in 24 hours under time pressure with real constraints, addressing real-world problem statements.
-2. **Medal Winner — V Cube 7-Hour Rapid Hackathon**:
-   - Organized by V Cube Software Solutions.
-   - Honored for exceptional execution speed, architectural clarity, and clean user experience in a 7-hour sprint.
+#### Complete Project README & Documentation (`chrono-flow/README.md`)
 
-### Industry & Academic Certifications
-1. **ServiceNow Certified System Administrator (CSA)**:
-   - Validates expertise in configuring, implementing, and maintaining the ServiceNow enterprise platform, managing user access, incident workflows, service catalogs, and system policies.
-2. **ServiceNow Certified Application Developer (CAD)**:
-   - Validates proficiency in creating custom scoped applications, writing business rules, client scripts, script includes, UI actions, and integrating external REST/SOAP APIs on ServiceNow.
-3. **NPTEL Python for Data Science (IIT Certification)**:
-   - Rigorous certification validating Python proficiency for scientific computing, NumPy arrays, Pandas dataframes, statistical analysis, and foundational machine learning algorithms.
+# CHRONO-FLOW
 
----
+A self-contained, responsive focus workspace. The complete application—HTML, CSS, SVG icons, and vanilla JavaScript—is in **index.html**. No build step, framework, package installation, or API key is required.
 
-## 3. Skills & Technical Tooling Taxonomy
+## Run
 
-| Domain | Technologies & Frameworks |
-|---|---|
-| **Programming Languages** | JavaScript (ES6+), TypeScript, Python 3.10+, C++, PHP (7.4+ / 8.x), SQL, Java, HTML5, CSS3 |
-| **Frontend Engineering** | React, Next.js, Vanilla JavaScript (ES Modules), Tailwind CSS, Bootstrap 5.3, Chart.js, Marked.js, DOMPurify, jsPDF, FPDF |
-| **Backend & Realtime** | Node.js, Express.js, Socket.IO, FastAPI, Streamlit, LangChain, RESTful APIs, GraphQL, Multer, Helmet |
-| **Databases & Vector Stores** | Firebase Firestore (NoSQL), MongoDB & Mongoose, MySQL 8.0, PostgreSQL, FAISS (faiss-cpu Vector Index), LocalStorage (Offline) |
-| **AI, ML & Data Science** | Groq Cloud API, LLaMA 3.3 70B Versatile, LLaMA 3.1 70B, Sentence Transformers (`all-MiniLM-L6-v2`), RAG Pipelines, Prompt Engineering, Pandas, Scikit-Learn (RandomForest), Snapseed-Style Patch Healing & Texture Synthesis |
-| **Cloud, Storage & DevOps** | Cloudinary (Media CDN & 25GB Storage), Firebase (Auth, Firestore, Hosting, Rules), AWS, Vercel, Netlify, Render, Railway, Linux, Git & GitHub |
-| **Mobile & Packaging** | Capacitor (Android & iOS Packaging), Android Studio, Gradle, Offline-first Web Apps |
-| **UI/UX & Design Tools** | Figma (Auto-Layout 5.0, Component Variants, Design Systems), Refined Brutalism, Notion-style UI, Glassmorphism, Micro-Animations |
+Open `index.html` in a modern browser, or serve this directory:
 
----
+```sh
+python -m http.server 8766 --bind 127.0.0.1
+```
 
-## 4. Portfolio Website Architecture & Engineering Blueprint
+Then visit http://localhost:8766. For deployment, upload `index.html` to any static HTTPS host.
 
-### Visual Language & Design System: Refined Brutalism
-The portfolio is designed with a **Refined Brutalist** aesthetic:
-- **Palette**: Warm ivory canvas (`#f4f1ea`), deep charcoal (`#1b1918`), dark plum theme accents (`#2A2529`), tactile high-contrast borders (`#1b1918` solid 1px/2px), subtle warm gray surfaces (`#e9e5dc`).
-- **Typography**: Editorial serif headings combined with ultra-clean modern sans-serif body copy for timeless contrast and high legibility.
-- **Interactions**: Smooth cubic-bezier transitions (`cubic-bezier(0.16, 1, 0.3, 1)`), tactile button depress states, hover border shifts, infinite marquee capabilities ticker, stagger fade-in observer animations.
+## Included
 
-### Page Inventory & Client-Side Routing
-The site uses a lightweight client-side SPA hash router without heavy framework bundle overhead:
-1. **Page 1: Home (`#home` / `#`)**:
-   - **Hero Section**: Dual CTAs ("View Work" routing to projects, "Download Resume" with direct download trigger), developer labels, portrait image border framing, and scroll cue to About.
-   - **About Section**: High-resolution desk portrait, personal philosophy statement, and interactive cards for Education (AITAM B.Tech), Hackathon Achievements (AITAM 2nd place, V Cube medal), and Certifications (ServiceNow CSA, CAD, NPTEL).
-   - **Projects Preview**: Selected Work grid highlighting top featured projects (Xpenso, Bingo, FinPath).
-   - **Capabilities & Skills**: Animated infinite marquee ticker showcasing 25+ tools and technologies, accompanied by an explicit CV download button.
-   - **Contact Section**: Social handles (GitHub, LinkedIn, Instagram), spam-honeypot protected form, and real-time status feedback.
-   - **Footer**: Copyright notices and smooth scroll-to-top button.
-2. **Page 2: Projects Archive (`#projects`)**:
-   - Comprehensive directory of all 10 projects.
-   - Real-time category filtering tabs: **All**, **Web App**, **Design**, **Open Source**, and **Software**.
-   - Responsive brutalist cards displaying thumbnail, role badge, year, tech tags, and view detail triggers.
-3. **Page 3: Dynamic Project Detail (`#project/:slug`)**:
-   - Dynamic deep-linkable view for any project slug.
-   - Hero header with back button, project title, metadata bar (role, year, category, links).
-   - Full rendered Markdown README documentation with GitHub Flavored Markdown (GFM) tables, code blocks, lists, and callouts.
-   - Sidebar with complete tech stack pill badges and external repository / live site buttons.
-   - High-resolution screenshot gallery.
-   - Bidirectional Previous / Next project pagination links.
-4. **Admin CMS Panel (`admin.html` & `admin.js`)**:
-   - Administrative portal allowing Vikash to manage projects, edit website text, upload photos/resumes directly to Cloudinary, and export synced knowledge bases.
+- Editable Pomodoro sessions, four-session cycles, auto-transition, daily focus history and streaks.
+- Local digital and sweeping analog clocks, searchable IANA world timezones, date-aware offsets.
+- Stopwatch with millisecond display, laps, split differences, fastest/slowest/average splits.
+- Countdown presets and manual hours, minutes, seconds.
+- Labeled one-time and recurring local alarms, editing, toggles, snooze, optional browser notifications.
+- Four Web Audio synthesized soundscapes, synthesized chimes, master volume.
+- Five Unsplash backgrounds, custom image URLs, 10/20/30-minute slideshow, blur and accent controls.
+- Persistent notes, focus mode, keyboard shortcuts, reduced-motion support and mobile navigation.
 
-### Embedded AI Chatbot Assistant: GVEN
-- **Identity**: GVEN (*Guided Virtual Extension of Vikash Thyadi*)
-- **Core Engine**: Powered by **Groq Cloud API** running **LLaMA 3.3 70B Versatile** for sub-second inference, with graceful fallbacks to OpenRouter and local knowledge rules.
-- **Context Grounding**: GVEN is dynamically injected with the complete live portfolio knowledge base (projects, resume URL, contact channels, education, hackathons).
-- **Interactive Resume Card**: When visitors ask to download Vikash's CV or resume, GVEN automatically generates an embedded interactive download card with a direct `fl_attachment` Cloudinary link that initiates an immediate download.
-- **Safety & Quality**: Injected with strict anti-hallucination rules, ensuring all statements reflect Vikash's actual projects, achievements, and tech stack.
+## Behavior and browser requirements
 
-### Media & Cloud Infrastructure
-- **Media CDN**: Cloudinary provides 25GB of free high-speed CDN media storage for thumbnails, project screenshots, and PDFs.
-- **Database**: Firebase Firestore acts as the primary cloud database for real-time project updates and CMS text changes.
-- **Resilience**: Seeded with fallback datasets in `projects-data.js` so the portfolio operates seamlessly even when offline or disconnected from Firebase.
+Timer deadlines and stopwatch state persist across reloads. An overdue Pomodoro completes once when the app resumes, then starts the next session if auto-start is enabled; absent time does not create artificial completed sessions. Focus totals count completed work sessions, not skipped sessions.
+
+The app must remain open and the device awake for reliable alarms and audible alerts. It is not a background OS alarm service. Browsers can delay callbacks in suspended tabs. Recurring alarms tolerate up to two minutes of callback delay. Audio begins after a click or keyboard interaction; saved soundscapes resume on a click. Browser notifications require permission and browser support, typically HTTPS or localhost.
+
+Preferences, alarm schedules, notes, timer state, and daily statistics are stored in this browser's localStorage. Private browsing, storage clearing, or changing origin can remove or separate saved data. A visible notice appears when storage is unavailable. No user data is sent to an application backend. Unsplash photos and Google Fonts need network access; system fonts and an obsidian background provide fallbacks.
+
+## Shortcuts
+
+Space starts/pauses the selected timer, R resets it, L records a stopwatch lap, F toggles focus mode, and Escape dismisses overlays or exits focus mode. Typing fields retain their normal keyboard behavior.
 
 ---
 
-## 5. Resume, Downloads & Verified Assets
+### Project 2: CodePrep (2026) — Solo Contributor
 
-- **Primary Cloudinary Resume URL**: [https://res.cloudinary.com/ucebpoei/image/upload/v1790170808/portfolio/eibnyyt4dli6txy1pthf.pdf](https://res.cloudinary.com/ucebpoei/image/upload/v1790170808/portfolio/eibnyyt4dli6txy1pthf.pdf)
-- **Secondary Cloudinary Backup URL**: [https://res.cloudinary.com/ucebpoei/image/upload/v1790084680/portfolio/ge3nxsl8q2o3mfawydm1.pdf](https://res.cloudinary.com/ucebpoei/image/upload/v1790084680/portfolio/ge3nxsl8q2o3mfawydm1.pdf)
-- **Local Fallback Asset**: `assets/resume/VikashThyadi_Resume.pdf`
-- **Standard Downloaded Filename**: `Vikash-Thyadi-Resume.pdf`
-- **Cloudinary Configuration Note**: Ensure *"Allow delivery of PDF and ZIP files"* is enabled under Cloudinary Console > Settings > Security to allow direct public access and downloads.
+- **Slug**: `codeprep`
+- **Category**: web
+- **Categories**: web, design, oss, software
+- **Tech Stack**: Python, JS, Render, Scrapling, Playwright
+- **GitHub**: [https://github.com/vikash11004/codeprep/](https://github.com/vikash11004/codeprep/)
+- **Live Site**: [https://codeprep-a1zw.onrender.com/](https://codeprep-a1zw.onrender.com/)
+- **Short Description**: A Coding Practice Workplace
+
+#### Complete Project README & Documentation (`codeprep/README.md`)
+
+# CodePrep
+
+A local coding-practice workspace with a dark glass interface, public problem importing, real code execution, and help that stays hidden until you ask after a failed attempt.
+
+## Start
+
+Requirements: Node.js 22.12+ (Node 24 recommended), npm, and Python 3.10+ with venv/pip. On this Windows workspace, Chromium, GCC, Java, and the Scrapling Python environment have already been installed under `server/.tools`.
+
+```sh
+npm run setup
+# Windows: install portable C/C++ and Java compilers without changing PATH
+npm run setup:compilers
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The API listens on 127.0.0.1:3001. `npm run build` followed by `npm start` serves the built app at http://127.0.0.1:3001.
+
+On macOS/Linux, install Python 3.10+ (including venv/pip), g++, gcc, and JDK 21 with your system package manager. Set `CODEPREP_PYTHON_BIN`, `CODEPREP_CPP_BIN`, `CODEPREP_C_BIN`, `CODEPREP_JAVA_BIN`, and `CODEPREP_JAVAC_BIN` in `server/.env` if necessary. `npm run setup` installs Chromium, the JSON adapters, and Scrapling in a project-local virtual environment on all platforms. Compiler availability is detected; unavailable languages are disabled with a reason.
+
+No MongoDB or AI key is required to import, edit, run, grade, save progress, or use the offline guides.
+
+## Practice flow
+
+1. Browse 390 problems or import a public URL/pasted statement.
+2. Review the extracted statement, examples, source, and test coverage before entering the workspace.
+3. Write code using the starter and the **I/O & tests** contract. Drafts are saved separately by problem and language.
+4. Run with **Run tests** or **Ctrl+Enter**. Results come from actual processes, never simulated AI execution.
+5. Inspect failed cases, edit, and try again. After a failure, optionally request a hint or explicitly confirm **Reveal & explain**.
+
+The learning panel explains the approach, why it works, a walkthrough, code, complexity, and practical tips. Editing code or changing problems locks help again until that version has been run. The server independently enforces the failed-attempt, problem, code, language, and consent checks.
+
+## Execution and test coverage
+
+- JavaScript: Node.js; Python: Python 3; C/C++: GCC; Java: javac + JVM.
+- 74 problems have **18,733 distinct reference-checked cases** in total. Most have 256 cases; Climbing Stairs covers all 45 valid inputs. Cases include source examples, regressions, edge cases, and seeded generated inputs.
+- Expected values come from deterministic reference algorithms. Tests are selected by the server; requests cannot replace the official suite.
+- Special comparisons handle Two Sum index order, unordered answers, and nested anagram/subset groups. Numeric outputs have a small tolerance.
+- Other problems use their published examples and are explicitly marked **sample checks**. Passing samples never marks a problem fully accepted or solved.
+- Add up to 50 trusted custom input/output cases per run. These supplement the suite; they cannot weaken it or upgrade sample coverage.
+- The practice suites are not the source websites' hidden tests and do not prove optimal asymptotic complexity. Offline references favor readability in some cases and explain faster alternatives.
+
+For JavaScript/Python, implement `solution(...)`. C++/Java use `class Solution` with a `solution(...)` method; the harness supplies main, JSON arguments, and output serialization. Read the starter signature: this app uses serialized arrays/JSON rather than automatically instantiating LeetCode ListNode/TreeNode or design-problem classes. For operation sequences, implement a function that processes the operations and returns their results. Heterogeneous/null-bearing values use JSON types where needed.
+
+C uses a full stdin/stdout program. For structured function problems, each argument is JSON on its own line and the answer must be JSON. Raw competitive-programming statements use their literal stdin/stdout format in every language. The **I/O & tests** tab shows the actual first input.
+
+Compilation, runtime exceptions, process exits, timeouts, and excessive output are reported. There are two concurrent execution slots, an 8-second function-suite deadline, a 30-second compile deadline, and bounded output. Raw stdin programs have a 2-second per-case deadline and a 45-second overall deadline. Java and Node have heap limits; native/Python execution is not OS-memory-sandboxed.
+
+**This is a trusted, single-user local runner. Submitted programs execute with your OS permissions in temporary directories. It is deliberately bound to loopback and must not be exposed as an untrusted public execution service. Public hosting requires an isolated worker/container judge with filesystem, network, CPU, and memory restrictions.** Child processes receive a reduced environment without API keys, but that is not a security sandbox.
+
+## Importing
+
+The importer tries structured LeetCode data, static HTML/Next.js hydration (including GFG fields), **Scrapling browser-profile HTTP requests**, and then Playwright Chromium for JavaScript-rendered pages. Scrapling adds Chrome-style TLS/HTTP fingerprints for sites that reject the ordinary HTTP client; it only runs when the earlier paths cannot extract a complete statement. Successful imports display which path supplied the content. The shared parser handles generic articles/main content, standard and sample Input/Output sections, and Codeforces-style sample blocks.
+
+Install or repair just this fallback with `npm run setup:scrapling`. It installs pinned Scrapling 0.5.1 and curl_cffi 0.17.0 under `server/.tools/scrapling-venv`; no extra Python browser download is required. Set `CODEPREP_SCRAPLING_ENABLED=false` to disable it, or `CODEPREP_SCRAPLING_PYTHON` to an absolute virtual-environment Python path. Missing/unavailable Scrapling continues to Playwright and the existing paste-statement recovery path. Its small curl-session adapter is version-specific; run the Python adapter tests before upgrading either dependency.
+
+All network hops are checked for public HTTP(S) targets. Direct and Scrapling requests pin checked DNS addresses; redirects and browser requests are revalidated. Scrapling disables automatic redirects and environment proxies, verifies TLS certificates, caps decompressed bodies at 3 MB, and has a 25-second fallback deadline (up to four redirects). Its child process receives no API credentials. Browser service workers and WebSockets are blocked. Imports have size, request-count, and concurrency limits. There is no AI parsing and no third-party reader service.
+
+372 existing library entries were refreshed from public source statements. Some premium, unavailable, or legacy entries have no public examples; these show a paste/add-tests path instead of fabricated test answers. When live LeetCode access fails, an exact bundled source-link match may be used and is visibly labeled as a bundled fallback.
+
+No importer can guarantee access to every page: login walls, CAPTCHA, paywalls, unavailable pages, and unfamiliar formats can require pasted text. Private hidden test suites cannot be scraped from a public statement. Always review an import, especially its examples and I/O contract.
+
+## Optional AI coaching
+
+Copy `server/.env.example` to `server/.env` if needed and set a valid `GROQ_API_KEY`. The default model is `llama-3.3-70b-versatile`, configurable with `LLM_MODEL`.
+
+Only an explicitly requested hint or confirmed solution after a matching failed execution contacts Groq. Importing, starter code, test generation, and grading never contact AI. A coaching request sends the problem, attempted code, language, and up to five failed cases to the provider.
+
+All 74 verified problems have authored offline hints and JavaScript reference explanations, used when the key is absent/rejected or the provider is unavailable. Each offline reference is executed against its full suite during tests. For arbitrary imported problems, optional AI coaching requires a working key. The current workspace's existing key was rejected during validation; replace it locally to enable live AI explanations. Do not commit keys.
+
+## Persistence
+
+Sessions, progress, and imported problems are written atomically to `server/data/local/` (Git-ignored). Override the directory with `CODEPREP_DATA_DIR`. These files use local single-process storage, not a distributed database. Existing MongoDB history is not migrated automatically. Browser drafts and the session identifier are in localStorage; use the same browser profile to retain access to your progress.
+
+## Verification
+
+```sh
+npm test          # parser, SSRF guards, source-example agreement, API gates,
+                  # all native languages, timeouts, browser rendering, Scrapling fallbacks,
+                  # and all 74 offline references against their full suites
+npm run lint
+npm run build
+npm run test:imports # optional live LeetCode/GFG/CSES checks, including forced Scrapling fallback
+# Start npm run dev before this command:
+npm run test:e2e   # desktop/mobile navigation, import preview, grading,
+                  # language switching, drafts, consent, accessible dialog close
+```
+
+E2E screenshots are saved in `test-results/`. The UI explanation response is mocked for repeatable E2E testing; server tests independently verify consent and offline fallback. Live source import checks were also performed against LeetCode, GeeksforGeeks, and CSES.
+
+Scrapling tests cover fallback order, blocked/challenge pages, private redirects, DNS rebinding, response limits, and the actual installed Python adapter with network calls mocked. The Python adapter test is skipped if Scrapling is not installed; run setup first to include it. The explicit live checks depend on network/source availability and also verify that CSES input/output instructions and sidebar links do not become sample tests.
+
+Maintenance: `node server/scripts/refresh-catalog.js --missing-only` refreshes missing public statements; omit the flag to refresh the whole catalog. This is a manual maintenance task, not something triggered on every page load.
 
 ---
 
-## 6. Contact Channels & Social Profiles
-
-- **Email**: Contact through portfolio contact form or direct channel
-- **GitHub**: [https://github.com/vikash11004](https://github.com/vikash11004)
-- **LinkedIn**: [https://www.linkedin.com/in/vikashthyadi/](https://www.linkedin.com/in/vikashthyadi/)
-- **Instagram**: [https://www.instagram.com/vikash.thyadi/](https://www.instagram.com/vikash.thyadi/)
-- **Location**: Andhra Pradesh, India
-
----
-
-## 7. Comprehensive Projects Directory & Full READMEs
-
-Vikash Thyadi's portfolio features **10 complete, production-grade projects** spanning AI systems, financial engineering, offline mobile applications, real-time gaming, and design systems. Below is the complete catalog containing full, unedited documentation for each project.
-
-
----
-
-### Project 1: F1 Predict
+### Project 3: F1 Predict (2024) — Solo Contributor
 
 - **Slug**: `f1-predict`
-- **Year**: 2024
-- **Role**: Solo Contributor
-- **Primary Category**: web
+- **Category**: web
 - **Categories**: web, oss, software
-- **Featured on Homepage**: No
-- **Sort Order**: 0
-- **Short Description**: a Formula 1 Prediction League application.
 - **Tech Stack**: JS, HTML, CSS, Firebase
-- **GitHub Repository**: [https://github.com/vikash11004/f1](https://github.com/vikash11004/f1)
-- **Live Demo / Deployment**: [https://vikash11004.github.io/f1/](https://vikash11004.github.io/f1/)
-- **Thumbnail Asset**: `https://res.cloudinary.com/ucebpoei/image/upload/v1789549626/portfolio/omrunnlzo7krcvvwzjlf.png`
+- **GitHub**: [https://github.com/vikash11004/f1](https://github.com/vikash11004/f1)
+- **Live Site**: [https://vikash11004.github.io/f1/](https://vikash11004.github.io/f1/)
+- **Short Description**: a Formula 1 Prediction League application.
 
 #### Complete Project README & Documentation (`f1-predict/README.md`)
 
@@ -224,23 +276,115 @@ To run the application locally:
 - `/styles/`: Contains all CSS files (`base.css`, `components.css`, `layout.css`, `animations.css`).
 - `/js/`: Contains JavaScript modules handling authentication, dashboard, races, predictions, leaderboard, and UI routing.
 
+---
+
+### Project 4: F1 Prediction Leauge (2026) — Solo Contributor
+
+- **Slug**: `f1-prediction-leauge`
+- **Category**: web
+- **Categories**: web, oss, software
+- **Tech Stack**: Java Script, CSS, HTML, Firebase
+- **GitHub**: [https://github.com/vikash11004/f1predict](https://github.com/vikash11004/f1predict)
+- **Short Description**: This is an Extension For My F1 Predict
+
+#### Complete Project README & Documentation (`f1-prediction-leauge/README.md`)
+
+# F1 PREDICT — Formula 1 Prediction League
+
+A real-time Formula 1 prediction and community competition platform built for the **2026 F1 Season** (11 teams, 22 drivers, 24 circuits). Predict the top 10 finishing order for every session, earn accuracy and bonus points, create private leagues, and climb the leaderboard.
 
 ---
 
-### Project 2: Xpenso
+## Features
+
+- **Race Calendar & Dashboard**: Countdown to upcoming Grand Prix weekends, session schedules (Standard & Sprint), and recent score summaries.
+- **Interactive Prediction Builder**: Drag-and-drop or rank-order top 10 driver predictions for Qualifying, Sprint, and Race sessions with automatic deadline lockouts.
+- **Deterministic Scoring Engine**: Position-differential accuracy points plus stacked bonuses (P1 correct, Top 3, Top 5, and Perfect 10).
+- **Private Rooms / Leagues**: Host private leagues with capacity limits, secure bearer invite links, and dedicated room standings.
+- **Gamification & Player Hub**: Level up with XP, maintain prediction streaks, and unlock performance badges.
+- **Global Leaderboard & Statistics**: Track season points, individual session wins, and round-by-round point deltas.
+- **Admin Results Workspace**: Dry-run preview and atomic publishing pipeline for official session results.
+- **Data Export**: Export user predictions, session outcomes, and standings directly to Excel (`.xlsx`) via SheetJS.
+
+---
+
+## Tech Stack
+
+- **Frontend**: Vanilla JavaScript (ES6 modules), HTML5, custom modular CSS ("Paddock" telemetry theme).
+- **Backend & Database**: Firebase Authentication, Cloud Firestore (real-time updates, strict security rules).
+- **Serverless**: Cloud Functions v2 (Node.js 22) for room operations, results publishing, and XP reconciliation.
+- **Utilities**: SheetJS for Excel exports, Playwright for automated UI smoke tests.
+
+---
+
+## Getting Started
+
+### 1. Static Local Server
+Serve the app with any local web server:
+
+```bash
+# Using Python
+python -m http.server 8000
+
+# Or using npx serve
+npx serve . -p 8000
+```
+Open `http://localhost:8000` in your browser.
+
+### 2. Full Local Emulation (Optional)
+To run with local Firebase Auth, Firestore, and Cloud Functions:
+
+```bash
+npm install
+npx firebase emulators:start --only auth,firestore,functions
+```
+Visit `http://localhost:8000/?emulators=1` to connect the app to local emulators.
+
+---
+
+## Project Structure
+
+```
+├── assets/          # Custom SVG icons, race telemetry graphics & local fonts
+├── docs/            # Architecture specs, security model, and room runbooks
+├── functions/       # Cloud Functions v2 (callable API, triggers, scoring)
+├── js/              # Client application modules (auth, predictions, rooms, UI)
+├── styles/          # Paddock design system (base, components, layout, animations)
+├── tests/           # Unit, integration (emulator), and Playwright UI tests
+├── firebase.json    # Firebase project & emulator configuration
+├── firestore.rules  # Firestore access control & security rules
+└── index.html       # App entry point & Content Security Policy (CSP)
+```
+
+---
+
+## Testing
+
+```bash
+# Run unit tests
+npm run test:unit
+
+# Run Playwright browser UI smoke tests
+npm run test:ui
+```
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+
+---
+
+### Project 5: Xpenso (2026) — Project Lead
 
 - **Slug**: `xpenso`
-- **Year**: 2026
-- **Role**: Project Lead
-- **Primary Category**: web
+- **Category**: web
 - **Categories**: web, oss, software
-- **Featured on Homepage**: Yes (Featured)
-- **Sort Order**: 1
-- **Short Description**: Xpenso - AI-Powered Student Expense Tracker
 - **Tech Stack**: JavaScript, UI Design, Charts, Budgeting, HTML, CSS, Llama 3.1 70 B-versatile, GROQ Cloud API
-- **GitHub Repository**: [https://github.com/vikash11004/xpenso](https://github.com/vikash11004/xpenso)
-- **Thumbnail Asset**: `assets/projects/xpenso/thumbnail.png`
-- **Gallery Screenshots**: `assets/projects/xpenso/landing.jpeg`, `assets/projects/xpenso/dashboard.jpeg`, `assets/projects/xpenso/Budgetcategories.jpeg`, `assets/projects/xpenso/income streams.jpeg`, `assets/projects/xpenso/settings.jpeg`, `assets/projects/xpenso/smart alerts.jpeg`, `assets/projects/xpenso/visual reports.jpeg`, `assets/projects/xpenso/456.png`
+- **GitHub**: [https://github.com/vikash11004/xpenso](https://github.com/vikash11004/xpenso)
+- **Live Site**: [https://xpenso.vikashthyadi.in/](https://xpenso.vikashthyadi.in/)
+- **Short Description**: Xpenso - AI-Powered Student Expense Tracker
 
 #### Complete Project README & Documentation (`xpenso/README.md`)
 
@@ -505,24 +649,17 @@ This project is licensed under the MIT License.
 
 Built for students who want clarity in the storm of money, spending, survival, and ambition.
 
-
 ---
 
-### Project 3: Bingo
+### Project 6: Bingo (2025) — Solo Contributor
 
 - **Slug**: `bingo`
-- **Year**: 2025
-- **Role**: Solo Contributor
-- **Primary Category**: web
+- **Category**: web
 - **Categories**: web, oss, software
-- **Featured on Homepage**: Yes (Featured)
-- **Sort Order**: 2
-- **Short Description**: A Multiplayer Bingo Game
 - **Tech Stack**: JavaScript, Realtime UX, Game UI, Express.js, Socket.IO, Vanilla Javascript, HTML, CSS
-- **GitHub Repository**: [https://github.com/vikash11004/bingo-game](https://github.com/vikash11004/bingo-game)
-- **Live Demo / Deployment**: [https://bingo-game-cagr.onrender.com/](https://bingo-game-cagr.onrender.com/)
-- **Thumbnail Asset**: `assets/projects/bingo/thumbnail.jpg`
-- **Gallery Screenshots**: `assets/projects/bingo/landing.jpg`, `assets/projects/bingo/setupgrid.jpg`, `assets/projects/bingo/waiting room.jpg`, `assets/projects/bingo/gameroom.jpg`, `assets/projects/bingo/gameplay.jpg`, `assets/projects/bingo/rematch.jpg`, `assets/projects/bingo/gameover.jpg`
+- **GitHub**: [https://github.com/vikash11004/bingo-game](https://github.com/vikash11004/bingo-game)
+- **Live Site**: [https://bingo-game-cagr.onrender.com/](https://bingo-game-cagr.onrender.com/)
+- **Short Description**: A Multiplayer Bingo Game
 
 #### Complete Project README & Documentation (`bingo/README.md`)
 
@@ -637,23 +774,16 @@ bingo-multiplayer/
 - WebSocket support required for real-time features
 - Responsive design works on mobile and desktop
 
-
 ---
 
-### Project 4: FinPath
+### Project 7: FinPath (2026) — Project Lead
 
 - **Slug**: `finpath`
-- **Year**: 2026
-- **Role**: Project Lead
-- **Primary Category**: web
+- **Category**: web
 - **Categories**: web, oss, software
-- **Featured on Homepage**: Yes (Featured)
-- **Sort Order**: 3
-- **Short Description**: Regulatory-Aware Financial Navigation System with RAG-Powered Chatbot
 - **Tech Stack**: Python, Streamlit, FAISS(faiss-cpu), sentence-transformers/all-MiniLM-L6-v2, Llama 3 70B (via Groq API), LangChain
-- **GitHub Repository**: [https://github.com/vikash11004/finpath](https://github.com/vikash11004/finpath)
-- **Thumbnail Asset**: `assets/projects/finpath/1.png`
-- **Gallery Screenshots**: `assets/projects/finpath/1.png`
+- **GitHub**: [https://github.com/vikash11004/finpath](https://github.com/vikash11004/finpath)
+- **Short Description**: Regulatory-Aware Financial Navigation System with RAG-Powered Chatbot
 
 #### Complete Project README & Documentation (`finpath/README.md`)
 
@@ -850,23 +980,16 @@ This project is for educational and demonstration purposes.
 
 *Built with precision for the intersection of AI and financial services.*
 
-
 ---
 
-### Project 5: FlowFin
+### Project 8: FlowFin (2025) — Group Lead
 
 - **Slug**: `flowfin`
-- **Year**: 2025
-- **Role**: Group Lead
-- **Primary Category**: oss
+- **Category**: oss
 - **Categories**: oss, software
-- **Featured on Homepage**: No
-- **Sort Order**: 4
-- **Short Description**: Privacy-First Credit Scoring MVP App
 - **Tech Stack**: Python, Powershell
-- **GitHub Repository**: [https://github.com/vikash11004/FlowFin](https://github.com/vikash11004/FlowFin)
-- **Thumbnail Asset**: `assets/projects/flofin/1.png`
-- **Gallery Screenshots**: `assets/projects/flofin/1.png`
+- **GitHub**: [https://github.com/vikash11004/FlowFin](https://github.com/vikash11004/FlowFin)
+- **Short Description**: Privacy-First Credit Scoring MVP App
 
 #### Complete Project README & Documentation (`flowfin/README.md`)
 
@@ -1231,344 +1354,32 @@ This is a PROTOTYPE for demonstrating privacy-preserving credit scoring. NOT int
 
 **Built with privacy as the foundation, not an afterthought.**
 
-
 ---
 
-### Project 6: Gemini Watermark Remover
-
-- **Slug**: `geminiwatermarkremover`
-- **Year**: 2026
-- **Role**: AI image utility
-- **Primary Category**: web
-- **Categories**: web, software
-- **Featured on Homepage**: No
-- **Sort Order**: 5
-- **Short Description**: Gemini Watermark Remover project
-- **Tech Stack**: AI Tools, Image Processing
-- **Thumbnail Asset**: `assets/projects/geminiwatermarkremover/1.png`
-- **Gallery Screenshots**: `assets/projects/geminiwatermarkremover/1.png`
-
-#### Complete Project README & Documentation (`geminiwatermarkremover/README.md`)
-
-# Gemini Watermark Remover
-
-A privacy-first, fully offline browser-based tool for intelligently removing Gemini watermarks from images using advanced texture synthesis algorithms.
-
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-
-## Features
-
-- **100% Offline Processing** - All operations happen in your browser. No server uploads, no API calls, no data leaves your device.
-- **Smart Texture Healing** - Uses Snapseed-style patch-based inpainting with intelligent texture synthesis.
-- **Precision Targeting** - Specifically calibrated for Gemini watermarks with exact pixel positioning (Tier 1/2 resolution support).
-- **Zero Dependencies** - Pure vanilla JavaScript with HTML5 Canvas API. No frameworks, no build tools.
-- **Batch Processing** - Upload and process multiple images simultaneously.
-- **Format Support** - Handles PNG, JPEG, and WEBP images.
-- **Easy Export** - Download processed images individually or all at once.
-
-## Quick Start
-
-### Option 1: Direct Usage (Recommended)
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/gemini-watermarkremover.git
-   cd gemini-watermarkremover
-   ```
-
-2. **Open in browser:**
-   - Simply double-click `index.html` or
-   - Right-click → "Open with" → Your preferred browser
-
-3. **Start removing watermarks:**
-   - Drag & drop images or click to upload
-   - Wait for processing (may take a few seconds for large images)
-   - Download your cleaned images!
-
-### Option 2: Local Server (For Development)
-
-```bash
-# Using Python
-python -m http.server 8000
-
-# Using Node.js
-npx serve
-
-# Using PHP
-php -S localhost:8000
-```
-
-Then navigate to `http://localhost:8000`
-
-## How It Works
-
-### Algorithm Overview
-
-The tool uses a sophisticated **texture synthesis** approach inspired by professional editing tools:
-
-1. **Mask Detection**: Automatically calculates watermark position based on image resolution:
-   - **Tier 1** (≤1024px): 48×48px watermark, 32px margin
-   - **Tier 2** (>1024px): 96×96px watermark, 64px margin
-
-2. **Onion Peel Healing**: Processes pixels from the boundary inward:
-   - Identifies the boundary between known and unknown pixels
-   - For each boundary pixel, searches surrounding area for best texture match
-   - Uses **Sum of Squared Differences (SSD)** to find optimal patch
-   - Iteratively fills the hole layer by layer
-
-3. **Context-Aware Matching**:
-   - 7×7 window context analysis
-   - 80px search radius with directional bias (prefers left/top over right/bottom)
-   - 40 random samples per pixel for optimal match
-   - Penalizes out-of-bounds and masked regions
-
-4. **Final Smoothing**: 3×3 Gaussian blur to eliminate pixel grain artifacts
-
-### Technical Specifications
-
-- **Language**: Vanilla JavaScript (ES6+)
-- **Canvas API**: `getImageData`, `putImageData` for pixel manipulation
-- **Data Structure**: `Uint8ClampedArray` for efficient RGBA manipulation
-- **Complexity**: O(n × m × s) where n = mask pixels, m = iterations, s = samples per pixel
-
-## Project Structure
-
-```
-gemini-watermarkremover/
-├── index.html          # Main HTML structure
-├── styles.css          # Notion-inspired UI styling
-├── app.js              # Core logic and healing algorithm
-├── README.md           # This file
-├── LICENSE             # MIT License
-└── .gitignore          # Git ignore rules
-```
-
-## UI Design
-
-The interface is built with a clean, **Notion-inspired** aesthetic:
-
-- **Minimalist Design**: Focus on content, not chrome
-- **Smooth Animations**: Gentle fade-in and slide-up effects
-- **Responsive Grid**: Adapts to any screen size
-- **Gallery View**: Card-based result display
-- **Drag & Drop**: Intuitive file upload
-
-## Configuration
-
-### Adjusting Watermark Detection
-
-Edit `app.js` to customize watermark positioning:
-
-```javascript
-// Line ~172-178
-const maxDimension = Math.max(width, height);
-const isHighRes = maxDimension > 1024;
-
-const watermarkSize = isHighRes ? 96 : 48;
-const margin = isHighRes ? 64 : 32;
-```
-
-### Tuning Healing Quality
-
-Modify the `smartHeal` function parameters:
-
-```javascript
-// Search radius (default: 80px)
-const searchRadius = 80;
-
-// Samples per pixel (default: 40)
-const samples = 40;
-
-// Context window size (default: 3 = 7×7)
-const radius = 3;
-```
-
-**Note**: Higher values = better quality but slower processing.
-
-## Limitations
-
-- **Best for simple backgrounds**: Works excellently on textures, gradients, and patterns. Complex scenes may show artifacts.
-- **Processing time**: Large images (>4K) may take 10-30 seconds depending on device.
-- **Memory usage**: Very large images may cause browser slowdown on low-end devices.
-- **Watermark specificity**: Currently optimized for Gemini's bottom-right watermark pattern.
-
-## Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Fork the repository**
-2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
-3. **Make your changes**
-4. **Test thoroughly** with various image types
-5. **Commit your changes**: `git commit -m 'Add amazing feature'`
-6. **Push to the branch**: `git push origin feature/amazing-feature`
-7. **Open a Pull Request**
-
-### Development Guidelines
-
-- Keep it dependency-free (pure vanilla JS)
-- Maintain offline-first architecture
-- Comment complex algorithms thoroughly
-- Test with multiple image formats and sizes
-- Follow existing code style
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Inspired by **Snapseed's Healing Brush** tool
-- Algorithm based on **PatchMatch** texture synthesis research
-- UI design inspired by **Notion's** clean aesthetic
-
-## Privacy & Ethics
-
-### Privacy Commitment
-
-- **Zero tracking**: No analytics, no cookies, no telemetry
-- **No uploads**: Images never leave your browser
-- **No storage**: Files are processed in memory only
-- **Open source**: Fully auditable code
-
-### Ethical Usage
-
-**Important**: This tool is provided for legitimate purposes only:
-
-- Removing watermarks from YOUR OWN images
-- Cleaning up images you have legal rights to modify
-- Educational and research purposes
-- DO NOT use to remove watermarks from copyrighted content
-- DO NOT use to circumvent content protection
-- DO NOT use for any illegal purposes
-
-**You are solely responsible for how you use this tool.** Respect intellectual property rights and creator attribution.
-
-## Known Issues
-
-- Very high resolution images (>8K) may cause browser memory warnings
-- Transparent watermarks may leave slight artifacts
-- Processing freezes UI thread (will be fixed with Web Workers in future update)
-
-## Roadmap
-
-- [ ] Web Worker support for non-blocking processing
-- [ ] Manual region selection tool
-- [ ] Multiple algorithm options (Exemplar-based, Diffusion)
-- [ ] Before/After comparison slider
-- [ ] Export settings (quality, format selection)
-- [ ] Progress indicator with time estimates
-- [ ] Dark mode support
-
-## Contact
-
-Have questions or suggestions? Feel free to:
-
-- Open an issue on GitHub
-- Submit a pull request
-- Star the repo if you find it useful!
-
-
----
-
-### Project 7: FitLife
+### Project 9: FitLife (2026) — Solo Contributor
 
 - **Slug**: `fitlife`
-- **Year**: 2026
-- **Role**: Solo Contributor
-- **Primary Category**: design
+- **Category**: design
 - **Categories**: design
-- **Featured on Homepage**: No
-- **Sort Order**: 6
-- **Short Description**: A Fitness App Designed in Figma
 - **Tech Stack**: Figma
-- **Live Demo / Deployment**: [https://www.figma.com/design/6FDRJiYJSGPcrBnSvbOEYU/Fitness-App?node-id=0-1&t=7x37vQmTKjNTSY3G-1](https://www.figma.com/design/6FDRJiYJSGPcrBnSvbOEYU/Fitness-App?node-id=0-1&t=7x37vQmTKjNTSY3G-1)
-- **Thumbnail Asset**: `assets/projects/fitlife/1.png`
+- **Live Site**: [https://www.figma.com/design/6FDRJiYJSGPcrBnSvbOEYU/Fitness-App?node-id=0-1&t=7x37vQmTKjNTSY3G-1](https://www.figma.com/design/6FDRJiYJSGPcrBnSvbOEYU/Fitness-App?node-id=0-1&t=7x37vQmTKjNTSY3G-1)
+- **Short Description**: A Fitness App Designed in Figma
 
 #### Complete Project README & Documentation (`fitlife/README.md`)
 
-# FitLife — Mobile Fitness & Habit Tracking UI/UX
-
-A health and fitness mobile experience designed in Figma, centered on daily habits, movement, workout tracking, and intuitive visual progress.
-
-## 📱 Project Overview
-
-**FitLife** is a mobile-first iOS/Android concept designed to bridge the gap between workout logging and daily lifestyle habits. Instead of intimidating charts and complex interfaces, FitLife focuses on clarity, momentum, and micro-rewards to help users build sustainable fitness habits.
-
-- **Role**: Solo Contributor (UI/UX Designer)
-- **Year**: 2026
-- **Category**: Mobile App Design / UI/UX
-- **Tooling**: Figma, Auto-Layout 5.0, Interactive Components, Smart Animate
-- **Figma Prototype**: [View Figma Design & Prototype](https://www.figma.com/design/6FDRJiYJSGPcrBnSvbOEYU/Fitness-App?node-id=0-1&t=7x37vQmTKjNTSY3G-1)
+<p>A health and fitness experience centered on habits, movement, and daily progress tracking.</p>
 
 ---
 
-## ✨ Core Features & Screens
-
-### 1. Daily Dashboard & Activity Rings
-- **Triple Activity Rings**: Visual progress tracker for Active Calories, Workout Minutes, and Stand/Movement Hours.
-- **Today's Focus**: Dynamic card showing next scheduled workout, hydration status, and remaining macro targets.
-- **Quick Logging**: Floating Action Menu for one-tap logging of water intake, quick walks, or custom exercises.
-
-### 2. Workout Planner & Exercise Library
-- **Categorized Routines**: Filterable catalog covering HIIT, Strength Training, Calisthenics, Yoga, and Mobility.
-- **Exercise Detail Sheets**: Visual guide showing primary and secondary muscle groups activated, step-by-step form cues, and recommended rep/set ranges.
-- **Rest Timer & Set Logger**: Active workout mode with high-contrast countdown timers and easy weight/rep increment controls.
-
-### 3. Nutrition & Macro Balance
-- **Calorie & Macro Budget**: Visual breakdown of Protein, Carbohydrates, and Fats with goal indicators.
-- **Hydration Tracker**: Interactive water bottle widget filling up as the user logs intake throughout the day.
-
-### 4. Streak Tracking & Personal Records (PRs)
-- **Consistency Calendar**: Heatmap-style monthly activity streak celebrating adherence over perfection.
-- **Milestone Badges**: Unlockable trophies for workout streaks, personal lifting records, and total distance achieved.
-
-### 5. Profile & Customization
-- **Biometric Hub**: Track weight changes, body fat percentage estimates, and historical performance graphs.
-- **Theme Support**: High-contrast Dark Mode optimized for gym environments and battery conservation on OLED screens.
-
----
-
-## 🎨 Design System & Visual Language
-
-- **Typography**: Clean, geometric sans-serif with distinct weight hierarchy (Bold 24-32pt headers, Regular 14-16pt body, Monospace numerical metrics).
-- **Color Palette**:
-  - Background: Deep Obsidian (`#121316`) and Midnight Slate (`#1A1D24`)
-  - Accent / Primary: Electric Lime (`#CCFF00`) for maximum legibility and energetic calls to action
-  - Secondary Accents: Radiant Cyan (`#00E5FF`) for hydration and Coral Flame (`#FF5252`) for calorie burn
-  - Neutral Surface: Soft Frosted Grays (`#252830`) with subtle border strokes
-- **Component Architecture**:
-  - Built using 100% Figma Auto-Layout with responsive resizing constraints.
-  - Interactive component variants with Smart Animate for seamless prototype transitions.
-  - Reusable icon library, metric chips, navigation bars, and modal sheets.
-
----
-
-## 🔗 Design Deliverables
-- Complete Figma source project with editable artboards and component library.
-- Interactive clickable prototype demonstrating full onboarding and daily workout logging flows.
-
-
----
-
-### Project 8: College Companion
+### Project 10: College Companion (2025) — Solo Contributor
 
 - **Slug**: `clg-comp`
-- **Year**: 2025
-- **Role**: Solo Contributor
-- **Primary Category**: oss
+- **Category**: oss
 - **Categories**: oss, software
-- **Featured on Homepage**: No
-- **Sort Order**: 7
-- **Short Description**: A completely offline academic management mobile app built with Capacitor and vanilla JavaScript.
 - **Tech Stack**: JavaScript, Campus Tools, Typescript, Java, Android Studio, HTML
-- **GitHub Repository**: [https://github.com/vikash11004/college-companion](https://github.com/vikash11004/college-companion)
-- **Live Demo / Deployment**: [https://github.com/vikash11004/college-companion/releases/download/v1.0.0/college-companion.apk](https://github.com/vikash11004/college-companion/releases/download/v1.0.0/college-companion.apk)
-- **Thumbnail Asset**: `assets/projects/clg-comp/1.png`
-- **Gallery Screenshots**: `assets/projects/clg-comp/1.png`, `assets/projects/clg-comp/2.png`, `assets/projects/clg-comp/3.png`, `assets/projects/clg-comp/4.png`, `assets/projects/clg-comp/5.png`, `assets/projects/clg-comp/6.png`, `assets/projects/clg-comp/7.png`
+- **GitHub**: [https://github.com/vikash11004/college-companion](https://github.com/vikash11004/college-companion)
+- **Live Site**: [https://github.com/vikash11004/college-companion/releases/download/v1.0.0/college-companion.apk](https://github.com/vikash11004/college-companion/releases/download/v1.0.0/college-companion.apk)
+- **Short Description**: A completely offline academic management mobile app built with Capacitor and vanilla JavaScript.
 
 #### Complete Project README & Documentation (`clg-comp/README.md`)
 
@@ -1640,23 +1451,16 @@ cd android
 ## Version: 2.0 (Offline)
 Built on August 11, 2025
 
-
 ---
 
-### Project 9: IPA
+### Project 11: IPA (2026) — Group Lead
 
 - **Slug**: `ipa`
-- **Year**: 2026
-- **Role**: Group Lead
-- **Primary Category**: web
+- **Category**: web
 - **Categories**: web, oss
-- **Featured on Homepage**: No
-- **Sort Order**: 8
-- **Short Description**: A multi-role workflow application for managing procurement requests with a hierarchical approval process. Built with PHP and MySQL.
 - **Tech Stack**: Javascript, HTML5, MySQL, PHP, FPDF
-- **GitHub Repository**: [https://github.com/vikash11004/ipa](https://github.com/vikash11004/ipa)
-- **Thumbnail Asset**: `assets/projects/ipa/1.png`
-- **Gallery Screenshots**: `assets/projects/ipa/1.png`
+- **GitHub**: [https://github.com/vikash11004/ipa](https://github.com/vikash11004/ipa)
+- **Short Description**: A multi-role workflow application for managing procurement requests with a hierarchical approval process. Built with PHP and MySQL.
 
 #### Complete Project README & Documentation (`ipa/README.md`)
 
@@ -1850,23 +1654,16 @@ For questions or support, please open an issue in the repository.
 
 **Note**: Remember to configure your `db.php` file with appropriate database credentials before deployment. Never commit sensitive credentials to version control.
 
-
 ---
 
-### Project 10: Resume Analyzer
+### Project 12: Resume Analyzer (2026) — Group Lead
 
 - **Slug**: `resume-analyzer`
-- **Year**: 2026
-- **Role**: Group Lead
-- **Primary Category**: web
+- **Category**: web
 - **Categories**: web, oss, software
-- **Featured on Homepage**: No
-- **Sort Order**: 9
-- **Short Description**: AI-powered dual-mode resume analyzer that provides personalized feedback for students and batch candidate screening for recruiters using Groq's Llama 3.3 model.
 - **Tech Stack**: JavaScript, HTML, CSS, Node.js, Express.js, MongoDB, Mongoose, Groq SDK, Multer, pdf-parse, mammoth, Bootstrap, jspdf
-- **GitHub Repository**: [https://github.com/vikash11004/resume-analyzer](https://github.com/vikash11004/resume-analyzer)
-- **Thumbnail Asset**: `assets/projects/resume/1.png`
-- **Gallery Screenshots**: `assets/projects/resume/1.png`
+- **GitHub**: [https://github.com/vikash11004/resume-analyzer](https://github.com/vikash11004/resume-analyzer)
+- **Short Description**: AI-powered dual-mode resume analyzer that provides personalized feedback for students and batch candidate screening for recruiters using Groq's Llama 3.3 model.
 
 #### Complete Project README & Documentation (`resume-analyzer/README.md`)
 

@@ -46,7 +46,7 @@ const DEFAULT_SITE_CONTENT = {
     primaryButtonText: 'View Work',
     secondaryButtonText: 'Download Resume',
     scrollCueText: 'About Me',
-    imageUrl: 'assets/images/profile.jpeg',
+    imageUrl: 'https://res.cloudinary.com/ucebpoei/image/upload/v1794061596/portfolio/wyj49gpobupba1ljmowh.png',
     imageAlt: 'Vikash Thyadi — Portrait'
   },
   about: {
@@ -2300,7 +2300,7 @@ function fillSiteContentForm(content) {
   ($('#brandResumeFileName') || {}).value = safe.brand.resumeFileName || '';
 
   const heroImg = $('#heroAssetPreviewImg');
-  if (heroImg) heroImg.src = safe.hero.imageUrl || 'assets/images/profile.jpeg';
+  if (heroImg) heroImg.src = safe.hero.imageUrl || 'assets/images/profile.png';
   const logoImg = $('#logoAssetPreviewImg');
   if (logoImg) logoImg.src = safe.brand.logoUrl || 'assets/images/logo1.png';
 

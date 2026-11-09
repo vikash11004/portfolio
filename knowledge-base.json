@@ -6,205 +6,224 @@
     "subtitle": "Highly motivated and curious engineering student.",
     "bio": "I'm a developer and designer who believes great software should feel inevitable intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces.",
     "location": "Andhra Pradesh, India",
-    "philosophy": "Great software should feel inevitable — intuitive, precise, and expressive. Every project combines the disciplined rigor of an engineer with the curiosity of a craftsman.",
-    "specialties": [
-      "Full-Stack Web Development",
-      "Retrieval-Augmented Generation (RAG) & AI Applications",
-      "UI/UX Design Systems & Brutalist Aesthetics",
-      "Privacy-Preserving Machine Learning",
-      "Offline-First Cross-Platform Mobile Applications",
-      "Real-Time Multiplayer & Distributed Architecture"
-    ]
+    "philosophy": "Great software should feel inevitable — intuitive, precise, and expressive. Every project combines the disciplined rigor of an engineer with the curiosity of a craftsman."
   },
   "education_and_milestones": [
     {
-      "institution": "Aditya Institute of Technology and Management (AITAM)",
-      "location": "Tekkali, Andhra Pradesh, India",
-      "degree": "B.Tech in Computer Science & Engineering (Specialization: Data Science)",
-      "period": "2023 — Present",
-      "cgpa": "7.99 / 10.0",
-      "focus_areas": [
-        "Web Development & Frontend Architecture",
-        "Data Analysis & Exploratory Data Science",
-        "Data Engineering & Distributed Systems",
-        "Artificial Intelligence & Large Language Models",
-        "Machine Learning & Statistical Modeling",
-        "Database Design (SQL & NoSQL)",
-        "System Architecture & Agile Methodologies"
-      ],
-      "detail": "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh\nCGPA: 7.99\nFocus Areas: Web Development, Data Analysis, Data Engineering, Artificial Intelligence, Machine Learning"
+      "year": "2023 — Present",
+      "title": "B.Tech in Computer Science & Engineering (Data Science)",
+      "detail": "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh<br>CGPA: 7.99",
+      "kind": "education",
+      "certificateUrl": "",
+      "featured": true
     },
     {
-      "title": "2nd Place — AITAM 24-Hour Hackathon",
-      "organization": "Aditya Institute of Technology and Management",
-      "period": "Achievements",
-      "type": "Hackathon Victory",
-      "detail": "Secured 2nd place in an intense 24-hour hackathon conducted by AITAM, conceiving, architecting, and delivering a functional software prototype under strict real-time constraints."
+      "year": "March 2026 - July 2026",
+      "title": "Service Now Internship by Smart Bridge",
+      "detail": "Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.",
+      "kind": "experience",
+      "certificateUrl": "https://drive.google.com/file/d/1sxJ8pw28dDIM0fBKchDZIfwGtgN7CjlY/view?usp=sharing",
+      "featured": true
     },
     {
-      "title": "Medal Winner — V Cube 7-Hour Rapid Hackathon",
-      "organization": "V Cube Software Solutions",
-      "period": "Achievements",
-      "type": "Hackathon Award",
-      "detail": "Awarded a medal at a 7-hour rapid hackathon conducted by V Cube Software Solutions for speed of execution, clean code standards, and seamless user experience."
+      "year": "2026",
+      "title": "Service Now CSA and CAD",
+      "detail": "ServiceNow Certified System Administrator (CSA) and Certified Application Developer (CAD) with expertise in platform administration, application development, scripting, ITSM, business rules, client scripts, and workflow automation.",
+      "kind": "certification",
+      "certificateUrl": "https://www.credly.com/users/23a51a4459-vikash-thyadi",
+      "featured": true
     },
     {
-      "title": "ServiceNow Certified System Administrator (CSA)",
-      "issuer": "ServiceNow",
-      "period": "Certifications",
-      "type": "Professional Certification",
-      "detail": "Validates enterprise platform administration, security management, workflow creation, service catalog setup, and platform governance on the ServiceNow platform."
+      "year": "2025",
+      "title": "NPTEL- Python For Data Science",
+      "detail": "Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.",
+      "kind": "certification",
+      "certificateUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs60/Course/NPTEL25CS60S43240072301211041.pdf",
+      "featured": true
     },
     {
-      "title": "ServiceNow Certified Application Developer (CAD)",
-      "issuer": "ServiceNow",
-      "period": "Certifications",
-      "type": "Professional Certification",
-      "detail": "Validates enterprise scoped application design, server/client scripting, business rules, script includes, UI actions, and REST/SOAP integrations."
+      "year": "2026",
+      "title": "NPTEL - Introduction to Large Language Models(LLMs)",
+      "detail": "Completed NPTEL certification in Introduction to Large Language Models (LLMs), covering LLM fundamentals, architecture, training, applications, and generative AI concepts.",
+      "kind": "certification",
+      "certificateUrl": "https://beta.nptel.ac.in/verify/NOC-WPQY-JR6N-AF5EQ",
+      "featured": true
     },
     {
-      "title": "NPTEL Python for Data Science",
-      "issuer": "NPTEL / IIT",
-      "period": "Certifications",
-      "type": "Academic Certification",
-      "detail": "Successfully completed NPTEL Python for Data Science, mastering Python for numerical computation, Pandas for data wrangling, data visualization, and applied ML fundamentals."
+      "year": "2026",
+      "title": "Geeks For Geeks - Data Structures and Algorithms and MERN",
+      "detail": "Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.",
+      "kind": "certification",
+      "certificateUrl": "https://media.geeksforgeeks.org/courses/certificates/195145b1c5994e76cd22e52e66dc76b4.pdf",
+      "featured": false
+    },
+    {
+      "year": "July 2026",
+      "title": "YUVA AI For All - Futureskills Prime and nasscomm",
+      "detail": "Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.",
+      "kind": "certification",
+      "certificateUrl": "https://drive.google.com/file/d/17Ou9icCaKkRSCGWBTfBn5YL-IIw_F3-y/view?usp=sharing",
+      "featured": false
+    },
+    {
+      "year": "2025 and 2026",
+      "title": "Web Development Certifications",
+      "detail": "This Here Contains Certifications of Different Courses",
+      "kind": "certification",
+      "certificateUrl": "https://drive.google.com/drive/folders/197HdnOedh4cjzu4LrfwFLy7oxLuSHmt3?usp=drive_link",
+      "featured": false
+    },
+    {
+      "year": "7th and 8th February 2026",
+      "title": "24 Hours Hackathon on Web In AITAM",
+      "detail": "Secured 2nd place in the 24-Hours Webathon Using AI, organized by the Department of Computer Science and Engineering (Data Science) at AITAM. Built Xpenso - A Expense Tracker",
+      "kind": "achievement",
+      "certificateUrl": "https://drive.google.com/file/d/1GM33anPdiQjF11bqANKPSaq9FjifCIWm/view?usp=drive_link",
+      "featured": true
+    },
+    {
+      "year": "28th February",
+      "title": "V Cube Software Solutions Pvt. Ltd",
+      "detail": "Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.",
+      "kind": "achievement",
+      "certificateUrl": "https://drive.google.com/file/d/1jHLNE2wibUxKqcH21g_WsBWNIErT92-4/view?usp=sharing",
+      "featured": true
+    },
+    {
+      "year": "2026",
+      "title": "OpenAI Codex Hackathon",
+      "detail": "Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.",
+      "kind": "achievement",
+      "certificateUrl": "https://namastedev.com/openai-namastedev-hackathon/certificate/BAAFA908192DD41C22BC8118",
+      "featured": true
+    },
+    {
+      "year": "January 5th and 6th",
+      "title": "National Level 24 Hours Hackathon By ANITS",
+      "detail": "Developed a Privacy-First AI-Powered Credit Scoring Banking MVP at the ANITS Hackathon, leveraging Machine Learning and Artificial Intelligence to assess creditworthiness and generate intelligent credit insights while prioritizing user data privacy, secure processing, and responsible financial decision-making.",
+      "kind": "achievement",
+      "certificateUrl": "https://drive.google.com/file/d/16_AZcg6oQO8C1dbtA2t0WkoJI06qqpIj/view?usp=sharing",
+      "featured": false
+    },
+    {
+      "year": "2026",
+      "title": "Build Battle Organized by Frontend Arena",
+      "detail": "Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop",
+      "kind": "achievement",
+      "certificateUrl": "https://d8it4huxumps7.cloudfront.net/lambda-pdfs/certificate-images/188496c0-1eac-4a86-83a7-c9d53e6cfd8d.pdf",
+      "featured": false
     }
   ],
-  "skills_taxonomy": {
-    "programming_languages": [
-      "JavaScript (ES6+)",
-      "TypeScript",
-      "Python 3.10+",
-      "C++",
-      "PHP (7.4+ / 8.x)",
-      "SQL",
-      "Java",
-      "HTML5",
-      "CSS3"
-    ],
-    "frontend_development": [
-      "React",
-      "Next.js",
-      "Vanilla JavaScript",
-      "Tailwind CSS",
-      "Bootstrap 5.3",
-      "Chart.js",
-      "DOMPurify",
-      "Marked.js",
-      "jsPDF",
-      "FPDF"
-    ],
-    "backend_and_realtime": [
-      "Node.js",
-      "Express.js",
-      "Socket.IO",
-      "FastAPI",
-      "Streamlit",
-      "LangChain",
-      "REST APIs",
-      "GraphQL",
-      "Multer",
-      "Helmet"
-    ],
-    "databases_and_storage": [
-      "Firebase Firestore (NoSQL)",
-      "MongoDB & Mongoose",
-      "MySQL",
-      "PostgreSQL",
-      "FAISS (Vector Index)",
-      "LocalStorage (Offline)",
-      "Cloudinary (Media CDN)"
-    ],
-    "ai_ml_and_data_science": [
-      "Groq Cloud API",
-      "LLaMA 3.3 70B Versatile",
-      "Sentence Transformers (all-MiniLM-L6-v2)",
-      "RAG (Retrieval-Augmented Generation)",
-      "Prompt Engineering",
-      "Pandas",
-      "Scikit-Learn (RandomForest)",
-      "Texture Synthesis / Inpainting"
-    ],
-    "cloud_devops_and_tools": [
-      "Firebase (Auth, Firestore, Hosting)",
-      "Cloudinary Media Storage",
-      "AWS",
-      "Vercel",
-      "Netlify",
-      "Render",
-      "Railway",
-      "Git & GitHub",
-      "Linux",
-      "Capacitor (Mobile packaging)",
-      "Android Studio"
-    ],
-    "design_and_craftsmanship": [
-      "Figma (Auto-Layout, Variants, Design Systems)",
-      "Refined Brutalism",
-      "Notion-inspired Aesthetics",
-      "Glassmorphism",
-      "Responsive Mobile-First Design",
-      "Micro-Animations & Transitions"
-    ]
-  },
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Python",
+    "C++",
+    "HTML",
+    "CSS",
+    "Bootstrap",
+    "PHP",
+    "Pandas",
+    "Power BI",
+    "MySQL",
+    "NoSQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Git",
+    "Figma",
+    "GraphQL",
+    "REST APIs",
+    "TailwindCSS",
+    "AWS",
+    "Firebase",
+    "Vercel",
+    "Linux"
+  ],
   "site_architecture": {
-    "design_style": "Refined Brutalism — stark typography, tactile dark borders (#1b1918), warm ivory canvas (#f4f1ea), plum theme accents (#2A2529), precise box-shadow offsets, cubic-bezier ease transitions, and interactive marquee capabilities ticker.",
-    "pages": [
-      {
-        "page_id": "home",
-        "sections": [
-          "Hero: Dual CTA ('View Work' and 'Download Resume'), dynamic typography, desk portrait with custom border framing, scroll indicator.",
-          "About: Personal bio, philosophy, working desk portrait, interactive education and hackathon milestone list.",
-          "Projects Preview: Selected work showcase highlighting featured projects with category badges, roles, and deep links.",
-          "Skills / Capabilities: Dynamic marquee ticker cycling through all 25+ technologies with a direct download button for the verified CV.",
-          "Contact: Social links (GitHub, LinkedIn, Instagram), anti-spam honeypot-protected form, instant validation status feedback."
-        ]
-      },
-      {
-        "page_id": "projects",
-        "features": "Full archive of all 10 projects with multi-category filtering ('All', 'Web App', 'Design', 'Open Source', 'Software'), responsive grid cards, role indicators, and slug-based routing."
-      },
-      {
-        "page_id": "project_detail",
-        "features": "Dynamic project showcase with custom hero header, metadata strip (role, year, category), full rendered Markdown documentation, tech stack tags, repository/live links, screenshot gallery, and bidirectional previous/next project navigation."
-      },
-      {
-        "page_id": "admin_cms",
-        "features": "Password-protected administrative control panel (admin.html & admin.js) featuring Project CRUD, Site Text & SEO settings, Photo Dropzones with Cloudinary direct unsigned uploads, and Live Knowledge Base Exporters."
-      }
-    ],
-    "ai_assistant_gven": {
-      "name": "GVEN",
-      "description": "Guided Virtual Extension of Vikash Thyadi — an interactive AI portfolio chatbot assistant embedded on the site.",
-      "primary_provider": "Groq Cloud API (model: llama-3.3-70b-versatile) with fallback to OpenRouter and built-in knowledge retrieval.",
-      "capabilities": [
-        "Answers in-depth technical questions about Vikash's projects, architecture decisions, and codebases.",
-        "Generates interactive resume download cards with instant fl_attachment PDF delivery directly inside the chat stream.",
-        "Explains certifications, academic journey at AITAM, hackathon victories, and tech stack proficiencies.",
-        "Guides recruiters and collaborators to contact channels and GitHub repositories."
-      ]
-    },
-    "media_and_cloud_storage": {
-      "provider": "Cloudinary",
-      "tier": "Free 25GB CDN Media Storage",
-      "configuration": "Upload preset set to Unsigned; 'Allow delivery of PDF and ZIP files' enabled in Cloudinary Console > Settings > Security for direct PDF downloads."
-    }
+    "design_style": "Refined Brutalism",
+    "ai_assistant": "GVEN (Guided Virtual Extension of Vikash Thyadi) powered by Groq LLaMA 3.3 70B",
+    "media_storage": "Cloudinary (25GB Free Tier CDN)"
   },
   "resume": {
     "url": "https://res.cloudinary.com/ucebpoei/image/upload/v1790170808/portfolio/eibnyyt4dli6txy1pthf.pdf",
-    "backup_url": "https://res.cloudinary.com/ucebpoei/image/upload/v1790084680/portfolio/ge3nxsl8q2o3mfawydm1.pdf",
-    "local_fallback": "assets/resume/VikashThyadi_Resume.pdf",
-    "file_name": "Vikash-Thyadi-Resume.pdf"
+    "fileName": "Vikash-Thyadi-Resume.pdf"
   },
   "contact": {
-    "name": "Vikash Thyadi",
-    "location": "Andhra Pradesh, India",
-    "github_url": "https://github.com/vikash11004",
-    "linkedin_url": "https://www.linkedin.com/in/vikashthyadi/",
-    "instagram_url": "https://www.instagram.com/vikash.thyadi/",
-    "subtext": "Have a project in mind, or just want to say hello? I'm always open to discussing new ideas and opportunities."
+    "headingLine1": "Let's Work",
+    "subtext": "Have a project in mind, or just want to say hello? I'm always open to discussing new ideas and opportunities.",
+    "githubText": "GitHub →",
+    "linkedinText": "LinkedIn →",
+    "githubUrl": "https://github.com/vikash11004",
+    "linkedinUrl": "https://www.linkedin.com/in/vikashthyadi/",
+    "recipientEmail": "",
+    "instagramText": "Instagram →",
+    "sectionLabel": "Get In Touch",
+    "web3formsKey": "",
+    "headingLine2": "Together",
+    "instagramUrl": "https://www.instagram.com/vikash.thyadi/"
   },
   "projects": [
+    {
+      "slug": "chrono-flow",
+      "title": "Chrono-Flow",
+      "role": "Solo Contributor",
+      "year": 2026,
+      "category": "web",
+      "categories": [
+        "web",
+        "design",
+        "oss"
+      ],
+      "featured": false,
+      "sort_order": 0,
+      "short_description": "A Pomodoro Clock",
+      "tech_stack": [
+        "Java Script",
+        "CSS",
+        "HTML"
+      ],
+      "live_url": "https://pomodoro.vikashthyadi.in/",
+      "github_url": "https://github.com/vikash11004/pomodoro",
+      "thumbnail_url": "https://res.cloudinary.com/ucebpoei/image/upload/v1793373362/portfolio/r5leeuqw5j7blbt1fd9e.png",
+      "screenshot_urls": [
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1793373401/portfolio/lhv2331txgxebodhvoyn.png"
+      ],
+      "readme_markdown": "# CHRONO-FLOW\n\nA self-contained, responsive focus workspace. The complete application—HTML, CSS, SVG icons, and vanilla JavaScript—is in **index.html**. No build step, framework, package installation, or API key is required.\n\n## Run\n\nOpen `index.html` in a modern browser, or serve this directory:\n\n```sh\npython -m http.server 8766 --bind 127.0.0.1\n```\n\nThen visit http://localhost:8766. For deployment, upload `index.html` to any static HTTPS host.\n\n## Included\n\n- Editable Pomodoro sessions, four-session cycles, auto-transition, daily focus history and streaks.\n- Local digital and sweeping analog clocks, searchable IANA world timezones, date-aware offsets.\n- Stopwatch with millisecond display, laps, split differences, fastest/slowest/average splits.\n- Countdown presets and manual hours, minutes, seconds.\n- Labeled one-time and recurring local alarms, editing, toggles, snooze, optional browser notifications.\n- Four Web Audio synthesized soundscapes, synthesized chimes, master volume.\n- Five Unsplash backgrounds, custom image URLs, 10/20/30-minute slideshow, blur and accent controls.\n- Persistent notes, focus mode, keyboard shortcuts, reduced-motion support and mobile navigation.\n\n## Behavior and browser requirements\n\nTimer deadlines and stopwatch state persist across reloads. An overdue Pomodoro completes once when the app resumes, then starts the next session if auto-start is enabled; absent time does not create artificial completed sessions. Focus totals count completed work sessions, not skipped sessions.\n\nThe app must remain open and the device awake for reliable alarms and audible alerts. It is not a background OS alarm service. Browsers can delay callbacks in suspended tabs. Recurring alarms tolerate up to two minutes of callback delay. Audio begins after a click or keyboard interaction; saved soundscapes resume on a click. Browser notifications require permission and browser support, typically HTTPS or localhost.\n\nPreferences, alarm schedules, notes, timer state, and daily statistics are stored in this browser's localStorage. Private browsing, storage clearing, or changing origin can remove or separate saved data. A visible notice appears when storage is unavailable. No user data is sent to an application backend. Unsplash photos and Google Fonts need network access; system fonts and an obsidian background provide fallbacks.\n\n## Shortcuts\n\nSpace starts/pauses the selected timer, R resets it, L records a stopwatch lap, F toggles focus mode, and Escape dismisses overlays or exits focus mode. Typing fields retain their normal keyboard behavior."
+    },
+    {
+      "slug": "codeprep",
+      "title": "CodePrep",
+      "role": "Solo Contributor",
+      "year": 2026,
+      "category": "web",
+      "categories": [
+        "web",
+        "design",
+        "oss",
+        "software"
+      ],
+      "featured": false,
+      "sort_order": 0,
+      "short_description": "A Coding Practice Workplace",
+      "tech_stack": [
+        "Python",
+        "JS",
+        "Render",
+        "Scrapling",
+        "Playwright"
+      ],
+      "live_url": "https://codeprep-a1zw.onrender.com/",
+      "github_url": "https://github.com/vikash11004/codeprep/",
+      "thumbnail_url": "https://res.cloudinary.com/ucebpoei/image/upload/v1794035637/portfolio/pfoqxgpasfdprwm6lrxg.jpg",
+      "screenshot_urls": [
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794035651/portfolio/uhximrufabqjxolnxixv.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794035669/portfolio/ijmdaek3dq6zjyaptsuq.jpg"
+      ],
+      "readme_markdown": "# CodePrep\n\nA local coding-practice workspace with a dark glass interface, public problem importing, real code execution, and help that stays hidden until you ask after a failed attempt.\n\n## Start\n\nRequirements: Node.js 22.12+ (Node 24 recommended), npm, and Python 3.10+ with venv/pip. On this Windows workspace, Chromium, GCC, Java, and the Scrapling Python environment have already been installed under `server/.tools`.\n\n```sh\nnpm run setup\n# Windows: install portable C/C++ and Java compilers without changing PATH\nnpm run setup:compilers\nnpm run dev\n```\n\nOpen http://127.0.0.1:5173. The API listens on 127.0.0.1:3001. `npm run build` followed by `npm start` serves the built app at http://127.0.0.1:3001.\n\nOn macOS/Linux, install Python 3.10+ (including venv/pip), g++, gcc, and JDK 21 with your system package manager. Set `CODEPREP_PYTHON_BIN`, `CODEPREP_CPP_BIN`, `CODEPREP_C_BIN`, `CODEPREP_JAVA_BIN`, and `CODEPREP_JAVAC_BIN` in `server/.env` if necessary. `npm run setup` installs Chromium, the JSON adapters, and Scrapling in a project-local virtual environment on all platforms. Compiler availability is detected; unavailable languages are disabled with a reason.\n\nNo MongoDB or AI key is required to import, edit, run, grade, save progress, or use the offline guides.\n\n## Practice flow\n\n1. Browse 390 problems or import a public URL/pasted statement.\n2. Review the extracted statement, examples, source, and test coverage before entering the workspace.\n3. Write code using the starter and the **I/O & tests** contract. Drafts are saved separately by problem and language.\n4. Run with **Run tests** or **Ctrl+Enter**. Results come from actual processes, never simulated AI execution.\n5. Inspect failed cases, edit, and try again. After a failure, optionally request a hint or explicitly confirm **Reveal & explain**.\n\nThe learning panel explains the approach, why it works, a walkthrough, code, complexity, and practical tips. Editing code or changing problems locks help again until that version has been run. The server independently enforces the failed-attempt, problem, code, language, and consent checks.\n\n## Execution and test coverage\n\n- JavaScript: Node.js; Python: Python 3; C/C++: GCC; Java: javac + JVM.\n- 74 problems have **18,733 distinct reference-checked cases** in total. Most have 256 cases; Climbing Stairs covers all 45 valid inputs. Cases include source examples, regressions, edge cases, and seeded generated inputs.\n- Expected values come from deterministic reference algorithms. Tests are selected by the server; requests cannot replace the official suite.\n- Special comparisons handle Two Sum index order, unordered answers, and nested anagram/subset groups. Numeric outputs have a small tolerance.\n- Other problems use their published examples and are explicitly marked **sample checks**. Passing samples never marks a problem fully accepted or solved.\n- Add up to 50 trusted custom input/output cases per run. These supplement the suite; they cannot weaken it or upgrade sample coverage.\n- The practice suites are not the source websites' hidden tests and do not prove optimal asymptotic complexity. Offline references favor readability in some cases and explain faster alternatives.\n\nFor JavaScript/Python, implement `solution(...)`. C++/Java use `class Solution` with a `solution(...)` method; the harness supplies main, JSON arguments, and output serialization. Read the starter signature: this app uses serialized arrays/JSON rather than automatically instantiating LeetCode ListNode/TreeNode or design-problem classes. For operation sequences, implement a function that processes the operations and returns their results. Heterogeneous/null-bearing values use JSON types where needed.\n\nC uses a full stdin/stdout program. For structured function problems, each argument is JSON on its own line and the answer must be JSON. Raw competitive-programming statements use their literal stdin/stdout format in every language. The **I/O & tests** tab shows the actual first input.\n\nCompilation, runtime exceptions, process exits, timeouts, and excessive output are reported. There are two concurrent execution slots, an 8-second function-suite deadline, a 30-second compile deadline, and bounded output. Raw stdin programs have a 2-second per-case deadline and a 45-second overall deadline. Java and Node have heap limits; native/Python execution is not OS-memory-sandboxed.\n\n**This is a trusted, single-user local runner. Submitted programs execute with your OS permissions in temporary directories. It is deliberately bound to loopback and must not be exposed as an untrusted public execution service. Public hosting requires an isolated worker/container judge with filesystem, network, CPU, and memory restrictions.** Child processes receive a reduced environment without API keys, but that is not a security sandbox.\n\n## Importing\n\nThe importer tries structured LeetCode data, static HTML/Next.js hydration (including GFG fields), **Scrapling browser-profile HTTP requests**, and then Playwright Chromium for JavaScript-rendered pages. Scrapling adds Chrome-style TLS/HTTP fingerprints for sites that reject the ordinary HTTP client; it only runs when the earlier paths cannot extract a complete statement. Successful imports display which path supplied the content. The shared parser handles generic articles/main content, standard and sample Input/Output sections, and Codeforces-style sample blocks.\n\nInstall or repair just this fallback with `npm run setup:scrapling`. It installs pinned Scrapling 0.5.1 and curl_cffi 0.17.0 under `server/.tools/scrapling-venv`; no extra Python browser download is required. Set `CODEPREP_SCRAPLING_ENABLED=false` to disable it, or `CODEPREP_SCRAPLING_PYTHON` to an absolute virtual-environment Python path. Missing/unavailable Scrapling continues to Playwright and the existing paste-statement recovery path. Its small curl-session adapter is version-specific; run the Python adapter tests before upgrading either dependency.\n\nAll network hops are checked for public HTTP(S) targets. Direct and Scrapling requests pin checked DNS addresses; redirects and browser requests are revalidated. Scrapling disables automatic redirects and environment proxies, verifies TLS certificates, caps decompressed bodies at 3 MB, and has a 25-second fallback deadline (up to four redirects). Its child process receives no API credentials. Browser service workers and WebSockets are blocked. Imports have size, request-count, and concurrency limits. There is no AI parsing and no third-party reader service.\n\n372 existing library entries were refreshed from public source statements. Some premium, unavailable, or legacy entries have no public examples; these show a paste/add-tests path instead of fabricated test answers. When live LeetCode access fails, an exact bundled source-link match may be used and is visibly labeled as a bundled fallback.\n\nNo importer can guarantee access to every page: login walls, CAPTCHA, paywalls, unavailable pages, and unfamiliar formats can require pasted text. Private hidden test suites cannot be scraped from a public statement. Always review an import, especially its examples and I/O contract.\n\n## Optional AI coaching\n\nCopy `server/.env.example` to `server/.env` if needed and set a valid `GROQ_API_KEY`. The default model is `llama-3.3-70b-versatile`, configurable with `LLM_MODEL`.\n\nOnly an explicitly requested hint or confirmed solution after a matching failed execution contacts Groq. Importing, starter code, test generation, and grading never contact AI. A coaching request sends the problem, attempted code, language, and up to five failed cases to the provider.\n\nAll 74 verified problems have authored offline hints and JavaScript reference explanations, used when the key is absent/rejected or the provider is unavailable. Each offline reference is executed against its full suite during tests. For arbitrary imported problems, optional AI coaching requires a working key. The current workspace's existing key was rejected during validation; replace it locally to enable live AI explanations. Do not commit keys.\n\n## Persistence\n\nSessions, progress, and imported problems are written atomically to `server/data/local/` (Git-ignored). Override the directory with `CODEPREP_DATA_DIR`. These files use local single-process storage, not a distributed database. Existing MongoDB history is not migrated automatically. Browser drafts and the session identifier are in localStorage; use the same browser profile to retain access to your progress.\n\n## Verification\n\n```sh\nnpm test          # parser, SSRF guards, source-example agreement, API gates,\n                  # all native languages, timeouts, browser rendering, Scrapling fallbacks,\n                  # and all 74 offline references against their full suites\nnpm run lint\nnpm run build\nnpm run test:imports # optional live LeetCode/GFG/CSES checks, including forced Scrapling fallback\n# Start npm run dev before this command:\nnpm run test:e2e   # desktop/mobile navigation, import preview, grading,\n                  # language switching, drafts, consent, accessible dialog close\n```\n\nE2E screenshots are saved in `test-results/`. The UI explanation response is mocked for repeatable E2E testing; server tests independently verify consent and offline fallback. Live source import checks were also performed against LeetCode, GeeksforGeeks, and CSES.\n\nScrapling tests cover fallback order, blocked/challenge pages, private redirects, DNS rebinding, response limits, and the actual installed Python adapter with network calls mocked. The Python adapter test is skipped if Scrapling is not installed; run setup first to include it. The explicit live checks depend on network/source availability and also verify that CSES input/output instructions and sidebar links do not become sample tests.\n\nMaintenance: `node server/scripts/refresh-catalog.js --missing-only` refreshes missing public statements; omit the flag to refresh the whole catalog. This is a manual maintenance task, not something triggered on every page load."
+    },
     {
       "slug": "f1-predict",
       "title": "F1 Predict",
@@ -232,6 +251,39 @@
       "readme_markdown": "# F1 PREDICT — Formula 1 Prediction League\n\nWelcome to **F1 PREDICT**, a Formula 1 Prediction League application. Predict the finishing order of every Grand Prix session, earn points, and compete on the season leaderboard.\n\n## Features\n\n- **Dashboard**: View upcoming races, recent results, and your prediction status.\n- **Races**: Browse the calendar, see session times, and access prediction builders.\n- **Prediction Builder**: Drag and drop drivers to build your predicted grid for Qualifying, Sprint, and Race sessions.\n- **Leaderboard**: Compete with other players and track your points across the season.\n- **Global Chat**: Talk with other players in real-time.\n\n## Tech Stack\n\nThis project is a client-side web application built with:\n- **HTML5** & **CSS3** (Custom properties, animations, and responsive layouts)\n- **Vanilla JavaScript** (ES6 modules for routing and UI logic)\n- **SheetJS** (Excel Export capabilities)\n- **Firebase** (Assumed for authentication and data, based on common structure)\n\n## Setup & Usage\n\nTo run the application locally:\n\n1. Clone this repository.\n2. Serve the directory using a local web server (e.g., using Python's `http.server`, Live Server extension in VS Code, or `npm` packages like `serve`).\n   ```bash\n   # Example using Python\n   python -m http.server 8000\n   ```\n3. Open your browser and navigate to `http://localhost:8000`.\n\n## Project Structure\n\n- `index.html`: The main entry point and app shell.\n- `/styles/`: Contains all CSS files (`base.css`, `components.css`, `layout.css`, `animations.css`).\n- `/js/`: Contains JavaScript modules handling authentication, dashboard, races, predictions, leaderboard, and UI routing."
     },
     {
+      "slug": "f1-prediction-leauge",
+      "title": "F1 Prediction Leauge",
+      "role": "Solo Contributor",
+      "year": 2026,
+      "category": "web",
+      "categories": [
+        "web",
+        "oss",
+        "software"
+      ],
+      "featured": true,
+      "sort_order": 0,
+      "short_description": "This is an Extension For My F1 Predict",
+      "tech_stack": [
+        "Java Script",
+        "CSS",
+        "HTML",
+        "Firebase"
+      ],
+      "live_url": null,
+      "github_url": "https://github.com/vikash11004/f1predict",
+      "thumbnail_url": "https://res.cloudinary.com/ucebpoei/image/upload/v1794033736/portfolio/qmhi9xpf3r1gpb9lnvrz.jpg",
+      "screenshot_urls": [
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794033819/portfolio/klgjyexp93ngiwcz5vc3.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794033820/portfolio/duffpb0btxsdrfaagzij.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794033840/portfolio/elq6qumkdayzxihwxsvz.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794033851/portfolio/uerzeyhyllz7e2sth9w3.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794033875/portfolio/euo3vtr25ypii9jiiuf8.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794033893/portfolio/p5w0qicas6lrxaa3mczh.jpg"
+      ],
+      "readme_markdown": "# F1 PREDICT — Formula 1 Prediction League\n\nA real-time Formula 1 prediction and community competition platform built for the **2026 F1 Season** (11 teams, 22 drivers, 24 circuits). Predict the top 10 finishing order for every session, earn accuracy and bonus points, create private leagues, and climb the leaderboard.\n\n---\n\n## Features\n\n- **Race Calendar & Dashboard**: Countdown to upcoming Grand Prix weekends, session schedules (Standard & Sprint), and recent score summaries.\n- **Interactive Prediction Builder**: Drag-and-drop or rank-order top 10 driver predictions for Qualifying, Sprint, and Race sessions with automatic deadline lockouts.\n- **Deterministic Scoring Engine**: Position-differential accuracy points plus stacked bonuses (P1 correct, Top 3, Top 5, and Perfect 10).\n- **Private Rooms / Leagues**: Host private leagues with capacity limits, secure bearer invite links, and dedicated room standings.\n- **Gamification & Player Hub**: Level up with XP, maintain prediction streaks, and unlock performance badges.\n- **Global Leaderboard & Statistics**: Track season points, individual session wins, and round-by-round point deltas.\n- **Admin Results Workspace**: Dry-run preview and atomic publishing pipeline for official session results.\n- **Data Export**: Export user predictions, session outcomes, and standings directly to Excel (`.xlsx`) via SheetJS.\n\n---\n\n## Tech Stack\n\n- **Frontend**: Vanilla JavaScript (ES6 modules), HTML5, custom modular CSS (\"Paddock\" telemetry theme).\n- **Backend & Database**: Firebase Authentication, Cloud Firestore (real-time updates, strict security rules).\n- **Serverless**: Cloud Functions v2 (Node.js 22) for room operations, results publishing, and XP reconciliation.\n- **Utilities**: SheetJS for Excel exports, Playwright for automated UI smoke tests.\n\n---\n\n## Getting Started\n\n### 1. Static Local Server\nServe the app with any local web server:\n\n```bash\n# Using Python\npython -m http.server 8000\n\n# Or using npx serve\nnpx serve . -p 8000\n```\nOpen `http://localhost:8000` in your browser.\n\n### 2. Full Local Emulation (Optional)\nTo run with local Firebase Auth, Firestore, and Cloud Functions:\n\n```bash\nnpm install\nnpx firebase emulators:start --only auth,firestore,functions\n```\nVisit `http://localhost:8000/?emulators=1` to connect the app to local emulators.\n\n---\n\n## Project Structure\n\n```\n├── assets/          # Custom SVG icons, race telemetry graphics & local fonts\n├── docs/            # Architecture specs, security model, and room runbooks\n├── functions/       # Cloud Functions v2 (callable API, triggers, scoring)\n├── js/              # Client application modules (auth, predictions, rooms, UI)\n├── styles/          # Paddock design system (base, components, layout, animations)\n├── tests/           # Unit, integration (emulator), and Playwright UI tests\n├── firebase.json    # Firebase project & emulator configuration\n├── firestore.rules  # Firestore access control & security rules\n└── index.html       # App entry point & Content Security Policy (CSP)\n```\n\n---\n\n## Testing\n\n```bash\n# Run unit tests\nnpm run test:unit\n\n# Run Playwright browser UI smoke tests\nnpm run test:ui\n```\n\n---\n\n## License\n\nThis project is licensed under the MIT License."
+    },
+    {
       "slug": "xpenso",
       "title": "Xpenso",
       "role": "Project Lead",
@@ -255,9 +307,9 @@
         "Llama 3.1 70 B-versatile",
         "GROQ Cloud API"
       ],
-      "live_url": null,
+      "live_url": "https://xpenso.vikashthyadi.in/",
       "github_url": "https://github.com/vikash11004/xpenso",
-      "thumbnail_url": "assets/projects/xpenso/thumbnail.png",
+      "thumbnail_url": "https://res.cloudinary.com/ucebpoei/image/upload/v1793373657/portfolio/elsac0fedoacajsc4cen.png",
       "screenshot_urls": [
         "assets/projects/xpenso/landing.jpeg",
         "assets/projects/xpenso/dashboard.jpeg",
@@ -266,7 +318,8 @@
         "assets/projects/xpenso/settings.jpeg",
         "assets/projects/xpenso/smart alerts.jpeg",
         "assets/projects/xpenso/visual reports.jpeg",
-        "assets/projects/xpenso/456.png"
+        "assets/projects/xpenso/456.png",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1793373684/portfolio/bm54dur4mdu9hxv61xg2.png"
       ],
       "readme_markdown": "# Xpenso\n\nAn AI-powered student expense tracker built for students and first-time budgeters.\nTrack income, expenses, budgets, and spending insights with Firebase + Groq AI. \n\n---\n\n## Features\n\n* Real-time dashboard for income, expenses, balance, and transactions\n* Budget category management with filters and sorting\n* Income stream tracking\n* Interactive charts and reports using Chart.js\n* Smart financial alerts\n* AI-generated spending insights using Groq + LLaMA 3.3\n* Firebase Authentication (Email/Password + Google)\n* Responsive design for desktop and mobile\n\n---\n\n## Tech Stack\n\n### Frontend\n\n* HTML5\n* Tailwind CSS\n* Vanilla JavaScript\n\n### Backend / Database\n\n* Firebase Firestore\n\n### Authentication\n\n* Firebase Auth\n\n### AI\n\n* Groq Cloud API\n* LLaMA 3.3 70B Versatile\n\n### Charts\n\n* Chart.js\n\n### Hosting\n\n* Firebase Hosting\n* Vercel\n* Netlify\n* GitHub Pages\n\n---\n\n## Project Structure\n\n```bash\nxpenso/\n├── index.html\n├── signin.html\n├── signup.html\n├── dashboard.html\n├── budgetcategories.html\n├── incomestreams.html\n├── visualreports.html\n├── smartalerts.html\n├── settings.html\n│\n├── config.example.js\n├── config.js\n├── firebase-config.js\n├── auth.js\n├── db.js\n├── ai-service.js\n├── app.js\n├── theme.js\n├── global.css\n│\n├── .gitignore\n└── README.md\n```\n\n---\n\n## Installation\n\n### 1. Clone the Repository\n\n```bash\ngit clone https://github.com/YOUR_USERNAME/xpenso.git\ncd xpenso\n```\n\n### 2. Create Config File\n\n```bash\ncp config.example.js config.js\n```\n\n### 3. Add Firebase and Groq Credentials\n\nOpen `config.js` and add your credentials.\n\n---\n\n## Running the Project\n\n### Using Python\n\n```bash\npython -m http.server 5500\n```\n\n### Using Node.js\n\n```bash\nnpx serve .\n```\n\nThen open:\n\n```txt\nhttp://localhost:5500\n```\n\n---\n\n# Firebase Setup\n\n## Create Firebase Project\n\n1. Open Firebase Console\n2. Create a new project\n3. Disable Google Analytics if not needed\n\n---\n\n## Enable Authentication\n\nEnable:\n\n* Email/Password\n* Google Sign-In\n\n---\n\n## Create Firestore Database\n\n1. Open Firestore Database\n2. Create database\n3. Start in test mode\n4. Select your region\n\n---\n\n## Firebase Config Example\n\n```javascript\nfirebase: {\n    apiKey: \"YOUR_API_KEY\",\n    authDomain: \"your-project.firebaseapp.com\",\n    projectId: \"your-project\",\n    storageBucket: \"your-project.appspot.com\",\n    messagingSenderId: \"123456789\",\n    appId: \"YOUR_APP_ID\"\n}\n```\n\n---\n\n## Recommended Firestore Rules\n\n```javascript\nrules_version = '2';\n\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write:\n      if request.auth != null &&\n         request.auth.uid == userId;\n    }\n  }\n}\n```\n\n---\n\n# Groq AI Setup\n\n1. Create a Groq account\n2. Generate an API key\n3. Add it to `config.js`\n\nExample:\n\n```javascript\ngroq: {\n    apiKey: \"YOUR_GROQ_API_KEY\",\n    apiUrl: \"https://api.groq.com/openai/v1/chat/completions\",\n    model: \"llama-3.3-70b-versatile\"\n}\n```\n\n---\n\n# Usage\n\n| Page                    | Purpose            |\n| ----------------------- | ------------------ |\n| `index.html`            | Landing page       |\n| `signup.html`           | User registration  |\n| `signin.html`           | User login         |\n| `dashboard.html`        | Expense dashboard  |\n| `budgetcategories.html` | Budget management  |\n| `incomestreams.html`    | Income tracking    |\n| `visualreports.html`    | Charts and reports |\n| `smartalerts.html`      | Spending alerts    |\n| `settings.html`         | User settings      |\n\n---\n\n# Firestore Data Structure\n\n```bash\nusers/{uid}/\n├── transactions/\n├── budgetCategories/\n├── alerts/\n└── aiInsights/\n```\n\n---\n\n# Contributing\n\n```bash\n# Fork the repository\n\n# Create a branch\ngit checkout -b feature/your-feature\n\n# Commit changes\ngit commit -m \"Add feature\"\n\n# Push branch\ngit push origin feature/your-feature\n```\n\nCreate a Pull Request after pushing your changes.\n\n---\n\n# License\n\nThis project is licensed under the MIT License.\n\n---\n\nBuilt for students who want clarity in the storm of money, spending, survival, and ambition."
     },
@@ -281,7 +334,7 @@
         "oss",
         "software"
       ],
-      "featured": true,
+      "featured": false,
       "sort_order": 2,
       "short_description": "A Multiplayer Bingo Game",
       "tech_stack": [
@@ -296,7 +349,7 @@
       ],
       "live_url": "https://bingo-game-cagr.onrender.com/",
       "github_url": "https://github.com/vikash11004/bingo-game",
-      "thumbnail_url": "assets/projects/bingo/thumbnail.jpg",
+      "thumbnail_url": "https://res.cloudinary.com/ucebpoei/image/upload/v1794035832/portfolio/jtodrfqojekk3phmyzyx.jpg",
       "screenshot_urls": [
         "assets/projects/bingo/landing.jpg",
         "assets/projects/bingo/setupgrid.jpg",
@@ -304,7 +357,10 @@
         "assets/projects/bingo/gameroom.jpg",
         "assets/projects/bingo/gameplay.jpg",
         "assets/projects/bingo/rematch.jpg",
-        "assets/projects/bingo/gameover.jpg"
+        "assets/projects/bingo/gameover.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794035875/portfolio/cadqzcrdyeyau8w4emjx.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794036016/portfolio/ymvtvmqj2mbl9agtvm4k.jpg",
+        "https://res.cloudinary.com/ucebpoei/image/upload/v1794036058/portfolio/xayftznmqqg7ewvmqgnm.jpg"
       ],
       "readme_markdown": "# Multiplayer Bingo Game\n\nA real-time multiplayer Bingo game built with Node.js, Express, Socket.IO, and Tailwind CSS.\n\n## Features\n\n- **Real-time multiplayer gameplay** - Two players can play simultaneously\n- **Custom grid setup** - Players create their own 5x5 Bingo grids\n- **Turn-based gameplay** - Players take turns selecting numbers\n- **Live game state sync** - All actions are synchronized in real-time\n- **Winner detection** - Automatic detection of winning patterns (rows, columns, diagonals)\n- **Session leaderboard** - Track wins across multiple games\n- **Responsive design** - Works on desktop and mobile devices\n\n## Installation\n\n1. **Clone or download the project**\n2. **Install dependencies:**\n   ```bash\n   npm install\n   ```\n\n## Running the Game\n\n1. **Start the server:**\n   ```bash\n   npm start\n   ```\n   \n   For development with auto-restart:\n   ```bash\n   npm run dev\n   ```\n\n2. **Open your browser and navigate to:**\n   ```\n   http://localhost:3000\n   ```\n\n## How to Play\n\n1. **Create a Game:**\n   - Enter your name\n   - Click \"Create Game\"\n   - Share the generated game code with another player\n\n2. **Join a Game:**\n   - Enter your name\n   - Enter the game code provided by the game creator\n   - Click \"Join\"\n\n3. **Setup Your Grid:**\n   - Click cells in your preferred order to place numbers 1-25\n   - Submit your grid when complete\n   - Wait for the other player to finish setup\n\n4. **Play the Game:**\n   - Take turns selecting numbers from the pool\n   - Numbers are automatically marked on both players' grids\n   - First player to complete a row, column, or diagonal wins!\n\n## Technical Details\n\n### Server-side (Node.js)\n- **Express.js** - Web server framework\n- **Socket.IO** - Real-time communication\n- **Game logic** - Turn management, winner detection, room management\n\n### Client-side\n- **Vanilla JavaScript** - Game interface and logic\n- **Socket.IO Client** - Real-time communication with server\n- **Tailwind CSS** - Styling and responsive design\n\n### Game Rules\n- 5x5 Bingo grid\n- Players arrange numbers 1-25 in any order they choose\n- Win conditions: Complete any row, column, or diagonal\n- Turn-based number selection from a shared pool\n\n## Project Structure\n\n```\nbingo-multiplayer/\n├── server.js              # Node.js server with game logic\n├── package.json           # Dependencies and scripts\n├── public/                # Client-side files\n│   ├── index.html        # Main HTML file\n│   ├── script.js         # Client-side JavaScript\n│   └── styles.css        # CSS styles\n└── README.md             # This file\n```\n\n## Debugging Features\n\n- Console logging for all major game events\n- Error handling for network issues\n- Input validation for player names and game codes\n- Connection status indicators\n\n## Dependencies\n\n- **express**: ^4.18.2 - Web framework\n- **socket.io**: ^4.7.2 - Real-time communication\n- **nodemon**: ^3.0.1 (dev) - Auto-restart during development\n\n## Browser Compatibility\n\n- Modern browsers with ES6+ support\n- WebSocket support required for real-time features\n- Responsive design works on mobile and desktop"
     },
@@ -319,7 +375,7 @@
         "oss",
         "software"
       ],
-      "featured": true,
+      "featured": false,
       "sort_order": 3,
       "short_description": "Regulatory-Aware Financial Navigation System with RAG-Powered Chatbot",
       "tech_stack": [
@@ -364,31 +420,6 @@
       "readme_markdown": "# Privacy-First Credit Scoring MVP\n\n## 🎯 Core Philosophy\n\nThis system calculates credit scores from transaction data WITHOUT storing or analyzing:\n- ❌ Transaction descriptions (e.g., \"Starbucks\", \"Rent to John\")\n- ❌ User IDs or personal identifiers\n- ❌ Transaction IDs (no tracking)\n- ❌ Merchant categories (e.g., \"dining\", \"entertainment\")\n\n**What we DO analyze:**\n- ✅ Behavioral patterns (income stability, spending volatility)\n- ✅ Cashflow health (credits vs debits)\n- ✅ Financial discipline (balance trends, savings)\n- ✅ Transaction consistency (timing patterns)\n\n## 🔐 Privacy Guarantees\n\n### What Gets Destroyed\nWhen you upload transaction data with columns like:\n```\ntxn_id, user_id, description, type, category, amount, balance\n```\n\nOur sanitization pipeline **permanently removes**:\n- `txn_id` → DESTROYED\n- `user_id` → DESTROYED  \n- `description` → DESTROYED\n- `category` → DESTROYED\n\n### What Remains\nOnly behavioral signals:\n- `type` (credit/debit)\n- `amount` (converted to behavioral buckets)\n- `balance` (converted to behavioral buckets)\n\n### Why This Works\n\n**Traditional credit scoring:**\n- \"You spent $50 at Starbucks 20 times\" → Infers lifestyle\n- \"You paid rent to John Doe\" → Identifies landlord\n- User_ID links all transactions → Full identity graph\n\n**Our approach:**\n- \"Regular small debits with consistent timing\" → Behavioral pattern\n- \"Large monthly debit with low volatility\" → Rent-like behavior (but we don't KNOW it's rent)\n- No IDs → No identity graph possible\n\n### No Reverse Mapping\n\nOnce data is sanitized, you CANNOT:\n- Identify which merchant was visited\n- Link transactions back to individuals\n- Infer what was purchased\n- Reconstruct spending narratives\n\n**This is irreversible by design.**\n\n## 🚀 Quick Start (< 5 Minutes)\n\n### 1. Install Dependencies\n```bash\npip install -r requirements.txt\n```\n\n### 2. Train the Model (First Time Only)\n```bash\npython src/model/train.py\n```\n\nThis generates:\n- `credit_model.pkl` (RandomForest model)\n- `behavioral_features.csv` (training features)\n\n### 3. Start API Server\n```bash\npython src/api/app.py\n```\n\nServer starts at: `http://localhost:8000`\nAPI docs at: `http://localhost:8000/docs`\n\n### 4. Test with Sample Data\n```bash\n# Option A: Use curl\ncurl -X POST \"http://localhost:8000/full-pipeline\" \\\n  -F \"file=@data/raw/transactions.csv\" \\\n  -F \"n_synthetic=1000\"\n\n# Option B: Use Python\npython -c \"\nimport requests\nwith open('data/raw/transactions.csv', 'rb') as f:\n    response = requests.post('http://localhost:8000/full-pipeline', files={'file': f})\n    print(response.json())\n\"\n```\n\n## 📊 API Endpoints\n\n### POST /upload\nUpload transaction CSV file.\n```bash\ncurl -X POST \"http://localhost:8000/upload\" -F \"file=@transactions.csv\"\n```\n\n### POST /generate-synthetic\nGenerate privacy-safe synthetic data.\n```bash\ncurl -X POST \"http://localhost:8000/generate-synthetic?n_synthetic=1000\"\n```\n\n### POST /credit-score\nCalculate credit score with explanation.\n```bash\ncurl -X POST \"http://localhost:8000/credit-score\"\n```\n\n### POST /full-pipeline\nComplete pipeline in one call.\n```bash\ncurl -X POST \"http://localhost:8000/full-pipeline\" -F \"file=@transactions.csv\"\n```\n\n## 📁 Project Structure\n\n```\ncredit_score_mvp/\n├── data/\n│   ├── raw/                    # Original transactions (WITH identifiers)\n│   │   └── transactions.csv    # Sample: txn_id, user_id, description, etc.\n│   └── synthetic/              # Generated synthetic data (NO identifiers)\n│       └── synthetic_transactions.csv\n│\n├── src/\n│   ├── privacy/\n│   │   └── sanitize_and_synthesize.py  # Destroys identifiers, generates synthetic\n│   │\n│   ├── features/\n│   │   └── behavioral_features.py      # Extracts 10 behavioral features\n│   │\n│   ├── model/\n│   │   ├── train.py                    # Trains RandomForest credit model\n│   │   ├── score.py                    # Predicts credit scores (300-900)\n│   │   └── explain.py                  # Human-readable explanations\n│   │\n│   └── api/\n│       └── app.py                      # FastAPI server\n│\n├── requirements.txt\n├── README.md\n└── credit_model.pkl                    # Trained model (generated)\n```\n\n## 🧠 How It Works\n\n### Step 1: Privacy Sanitization\n```python\n# Input: transactions WITH identifiers\ndf = pd.read_csv('transactions.csv')\n# Columns: txn_id, user_id, description, type, category, amount, balance\n\n# Sanitize: DESTROY identifiers\nsanitizer = PrivacySanitizer()\nsanitized = sanitizer.sanitize(df)\n# Columns: type, amount, balance (ONLY)\n# ❌ txn_id, user_id, description, category → PERMANENTLY REMOVED\n```\n\n### Step 2: Synthetic Data Generation\n```python\n# Generate 1000 synthetic transactions with ±15% noise\nsynthetic_df = sanitizer.generate_synthetic(sanitized, n_synthetic=1000)\n# Result: 1000 transactions preserving behavioral patterns, but NO identities\n```\n\n### Step 3: Behavioral Feature Extraction\n```python\nextractor = BehavioralFeatureExtractor()\nfeatures = extractor.extract_features(synthetic_df)\n# Outputs 10 features:\n# - income_stability (inverse of coefficient of variation)\n# - expense_volatility (std/mean of debits)\n# - savings_discipline (balance trend slope)\n# - cashflow_health (credit/debit ratio)\n# - transaction_consistency (timing regularity)\n# - liquidity_stress (low balance frequency)\n# - spending_aggression (large debit frequency)\n# - avg_balance, total_transactions, credit_debit_ratio\n```\n\n### Step 4: Credit Scoring\n```python\nscorer = CreditScorer('credit_model.pkl')\nresult = scorer.score(features)\n# Returns:\n# {\n#   'credit_score': 748,\n#   'risk_level': 'Low Risk',\n#   'risk_emoji': '🟢',\n#   'top_features': [...],\n#   'model_confidence': 0.85\n# }\n```\n\n### Step 5: Explanation Generation\n```python\nexplainer = CreditExplainer()\nexplanation = explainer.generate_explanation(\n    credit_score=748,\n    risk_level='Low Risk',\n    features=features,\n    top_features=result['top_features']\n)\n# Returns human-readable text:\n# \"Your credit score reflects good financial behavior. Consistent income \n#  patterns and predictable spending habits. Your financial profile shows \n#  growing account balance, with healthy income-to-expense ratio...\"\n```\n\n## 🎯 Credit Score Ranges\n\n| Score Range | Risk Level | Emoji | Description |\n|-------------|-----------|-------|-------------|\n| 800-900 | Excellent | 🌟 | Outstanding financial behavior |\n| 700-799 | Low Risk | 🟢 | Strong financial patterns |\n| 600-699 | Moderate Risk | 🟡 | Acceptable behavior with room for improvement |\n| 500-599 | High Risk | 🟠 | Concerning patterns detected |\n| 300-499 | Very High Risk | 🔴 | Significant financial challenges |\n\n## 🔬 Behavioral Features Explained\n\n1. **income_stability** (0-1): How consistent is income?\n   - Calculated as: `1 / (1 + coefficient_of_variation)`\n   - High = Predictable income (good)\n   - Low = Irregular income (concerning)\n\n2. **expense_volatility** (0-1+): How variable are expenses?\n   - Calculated as: `std_dev(debits) / mean(debits)`\n   - Low = Predictable spending (good)\n   - High = Erratic spending (concerning)\n\n3. **savings_discipline** (-1 to +1): Is balance growing or shrinking?\n   - Calculated as: `slope of balance trend`\n   - Positive = Growing savings (good)\n   - Negative = Depleting funds (concerning)\n\n4. **cashflow_health** (0-2+): Income vs expenses ratio\n   - Calculated as: `total_credits / total_debits`\n   - >1.5 = Strong surplus (good)\n   - <1.1 = Barely breaking even (concerning)\n\n5. **transaction_consistency** (0-1): How regular are transaction timings?\n   - Calculated from: `time gaps between transactions`\n   - High = Regular patterns (good)\n   - Low = Irregular activity (neutral/concerning)\n\n6. **liquidity_stress** (0-1): How often is balance low?\n   - Calculated as: `frequency of balance < 20th percentile`\n   - Low = Consistently liquid (good)\n   - High = Frequent low-balance periods (concerning)\n\n7. **spending_aggression** (0-1): How often are large debits made?\n   - Calculated as: `frequency of debits > 80th percentile`\n   - Low = Controlled spending (good)\n   - High = Frequent large purchases (concerning)\n\n## 🤔 Why This Approach?\n\n### Traditional Credit Scoring Problems\n1. **Identity Leakage**: \"User_ID 12345 spent at Starbucks\" → Full consumer graph\n2. **Merchant Inference**: \"Category: Dining\" → Lifestyle profiling\n3. **Transaction Tracking**: \"txn_id links to previous purchases\" → Surveillance\n4. **Personal Identifiers**: \"Name, SSN, Address\" → Privacy nightmare\n\n### Our Solution\n1. **No Identifiers**: Impossible to link back to individuals\n2. **No Semantics**: Cannot infer what/where/from whom\n3. **Behavioral Only**: Patterns reveal creditworthiness WITHOUT surveillance\n4. **Synthetic Data**: Even behavioral patterns are noise-injected (±15%)\n\n### Why Behavioral Data ≠ Surveillance\n**Surveillance:**\n- \"John Doe bought coffee at Starbucks on 5th Ave at 8:32 AM\"\n- Tracks WHO, WHAT, WHERE, WHEN\n- Enables profiling, targeting, discrimination\n\n**Our Approach:**\n- \"Regular small debits with low volatility\"\n- Analyzes HOW (behavior), not WHO/WHAT/WHERE\n- Cannot reverse engineer identities or transactions\n\n### Ethical Considerations\n\n**This system is designed to be:**\n1. **Defensible**: Can explain to regulators why privacy is preserved\n2. **Minimal**: Only collects what's needed (behavioral patterns)\n3. **Explainable**: Users understand WHY they got their score\n4. **Non-discriminatory**: No demographics, locations, or lifestyle signals\n\n**This system will NEVER:**\n1. Store transaction descriptions\n2. Link transactions to individuals\n3. Infer merchant identities\n4. Enable reverse lookups\n\n## 🧪 Testing\n\n### Unit Tests (Future)\n```bash\npytest tests/\n```\n\n### Manual Testing\n```bash\n# 1. Generate synthetic data\npython src/privacy/sanitize_and_synthesize.py\n\n# 2. Extract features\npython src/features/behavioral_features.py\n\n# 3. Train model\npython src/model/train.py\n\n# 4. Calculate score\npython src/model/score.py\n```\n\n## 🛡️ Security Considerations\n\n1. **Data Retention**: Raw transaction data (WITH identifiers) should be deleted immediately after sanitization\n2. **Model Updates**: Retrain periodically on fresh synthetic data\n3. **API Security**: Add authentication (not included in MVP)\n4. **Audit Logging**: Log predictions (scores) but NOT input data\n\n## 📝 License\n\nMIT License - Use freely, but understand privacy implications.\n\n## 🤝 Contributing\n\nThis is an MVP. Improvements welcome:\n- [ ] Add authentication to API\n- [ ] Improve feature engineering\n- [ ] Add model versioning\n- [ ] Create dashboard UI\n- [ ] Add automated tests\n- [ ] Benchmark against traditional credit models\n\n## ⚠️ Disclaimer\n\nThis is a PROTOTYPE for demonstrating privacy-preserving credit scoring. NOT intended for production use without:\n1. Regulatory approval\n2. Extensive testing\n3. Security hardening\n4. Legal review\n\n---\n\n**Built with privacy as the foundation, not an afterthought.**"
     },
     {
-      "slug": "geminiwatermarkremover",
-      "title": "Gemini Watermark Remover",
-      "role": "AI image utility",
-      "year": 2026,
-      "category": "web",
-      "categories": [
-        "web",
-        "software"
-      ],
-      "featured": false,
-      "sort_order": 5,
-      "short_description": "Gemini Watermark Remover project",
-      "tech_stack": [
-        "AI Tools",
-        "Image Processing"
-      ],
-      "live_url": null,
-      "github_url": null,
-      "thumbnail_url": "assets/projects/geminiwatermarkremover/1.png",
-      "screenshot_urls": [
-        "assets/projects/geminiwatermarkremover/1.png"
-      ],
-      "readme_markdown": "# Gemini Watermark Remover\n\nA privacy-first, fully offline browser-based tool for intelligently removing Gemini watermarks from images using advanced texture synthesis algorithms.\n\n![License](https://img.shields.io/badge/license-MIT-blue.svg)\n![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)\n![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)\n![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)\n\n## Features\n\n- **100% Offline Processing** - All operations happen in your browser. No server uploads, no API calls, no data leaves your device.\n- **Smart Texture Healing** - Uses Snapseed-style patch-based inpainting with intelligent texture synthesis.\n- **Precision Targeting** - Specifically calibrated for Gemini watermarks with exact pixel positioning (Tier 1/2 resolution support).\n- **Zero Dependencies** - Pure vanilla JavaScript with HTML5 Canvas API. No frameworks, no build tools.\n- **Batch Processing** - Upload and process multiple images simultaneously.\n- **Format Support** - Handles PNG, JPEG, and WEBP images.\n- **Easy Export** - Download processed images individually or all at once.\n\n## Quick Start\n\n### Option 1: Direct Usage (Recommended)\n\n1. **Clone the repository:**\n   ```bash\n   git clone https://github.com/yourusername/gemini-watermarkremover.git\n   cd gemini-watermarkremover\n   ```\n\n2. **Open in browser:**\n   - Simply double-click `index.html` or\n   - Right-click → \"Open with\" → Your preferred browser\n\n3. **Start removing watermarks:**\n   - Drag & drop images or click to upload\n   - Wait for processing (may take a few seconds for large images)\n   - Download your cleaned images!\n\n### Option 2: Local Server (For Development)\n\n```bash\n# Using Python\npython -m http.server 8000\n\n# Using Node.js\nnpx serve\n\n# Using PHP\nphp -S localhost:8000\n```\n\nThen navigate to `http://localhost:8000`\n\n## How It Works\n\n### Algorithm Overview\n\nThe tool uses a sophisticated **texture synthesis** approach inspired by professional editing tools:\n\n1. **Mask Detection**: Automatically calculates watermark position based on image resolution:\n   - **Tier 1** (≤1024px): 48×48px watermark, 32px margin\n   - **Tier 2** (>1024px): 96×96px watermark, 64px margin\n\n2. **Onion Peel Healing**: Processes pixels from the boundary inward:\n   - Identifies the boundary between known and unknown pixels\n   - For each boundary pixel, searches surrounding area for best texture match\n   - Uses **Sum of Squared Differences (SSD)** to find optimal patch\n   - Iteratively fills the hole layer by layer\n\n3. **Context-Aware Matching**:\n   - 7×7 window context analysis\n   - 80px search radius with directional bias (prefers left/top over right/bottom)\n   - 40 random samples per pixel for optimal match\n   - Penalizes out-of-bounds and masked regions\n\n4. **Final Smoothing**: 3×3 Gaussian blur to eliminate pixel grain artifacts\n\n### Technical Specifications\n\n- **Language**: Vanilla JavaScript (ES6+)\n- **Canvas API**: `getImageData`, `putImageData` for pixel manipulation\n- **Data Structure**: `Uint8ClampedArray` for efficient RGBA manipulation\n- **Complexity**: O(n × m × s) where n = mask pixels, m = iterations, s = samples per pixel\n\n## Project Structure\n\n```\ngemini-watermarkremover/\n├── index.html          # Main HTML structure\n├── styles.css          # Notion-inspired UI styling\n├── app.js              # Core logic and healing algorithm\n├── README.md           # This file\n├── LICENSE             # MIT License\n└── .gitignore          # Git ignore rules\n```\n\n## UI Design\n\nThe interface is built with a clean, **Notion-inspired** aesthetic:\n\n- **Minimalist Design**: Focus on content, not chrome\n- **Smooth Animations**: Gentle fade-in and slide-up effects\n- **Responsive Grid**: Adapts to any screen size\n- **Gallery View**: Card-based result display\n- **Drag & Drop**: Intuitive file upload\n\n## Configuration\n\n### Adjusting Watermark Detection\n\nEdit `app.js` to customize watermark positioning:\n\n```javascript\n// Line ~172-178\nconst maxDimension = Math.max(width, height);\nconst isHighRes = maxDimension > 1024;\n\nconst watermarkSize = isHighRes ? 96 : 48;\nconst margin = isHighRes ? 64 : 32;\n```\n\n### Tuning Healing Quality\n\nModify the `smartHeal` function parameters:\n\n```javascript\n// Search radius (default: 80px)\nconst searchRadius = 80;\n\n// Samples per pixel (default: 40)\nconst samples = 40;\n\n// Context window size (default: 3 = 7×7)\nconst radius = 3;\n```\n\n**Note**: Higher values = better quality but slower processing.\n\n## Limitations\n\n- **Best for simple backgrounds**: Works excellently on textures, gradients, and patterns. Complex scenes may show artifacts.\n- **Processing time**: Large images (>4K) may take 10-30 seconds depending on device.\n- **Memory usage**: Very large images may cause browser slowdown on low-end devices.\n- **Watermark specificity**: Currently optimized for Gemini's bottom-right watermark pattern.\n\n## Contributing\n\nContributions are welcome! Here's how you can help:\n\n1. **Fork the repository**\n2. **Create a feature branch**: `git checkout -b feature/amazing-feature`\n3. **Make your changes**\n4. **Test thoroughly** with various image types\n5. **Commit your changes**: `git commit -m 'Add amazing feature'`\n6. **Push to the branch**: `git push origin feature/amazing-feature`\n7. **Open a Pull Request**\n\n### Development Guidelines\n\n- Keep it dependency-free (pure vanilla JS)\n- Maintain offline-first architecture\n- Comment complex algorithms thoroughly\n- Test with multiple image formats and sizes\n- Follow existing code style\n\n## License\n\nThis project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.\n\n## Acknowledgments\n\n- Inspired by **Snapseed's Healing Brush** tool\n- Algorithm based on **PatchMatch** texture synthesis research\n- UI design inspired by **Notion's** clean aesthetic\n\n## Privacy & Ethics\n\n### Privacy Commitment\n\n- **Zero tracking**: No analytics, no cookies, no telemetry\n- **No uploads**: Images never leave your browser\n- **No storage**: Files are processed in memory only\n- **Open source**: Fully auditable code\n\n### Ethical Usage\n\n**Important**: This tool is provided for legitimate purposes only:\n\n- Removing watermarks from YOUR OWN images\n- Cleaning up images you have legal rights to modify\n- Educational and research purposes\n- DO NOT use to remove watermarks from copyrighted content\n- DO NOT use to circumvent content protection\n- DO NOT use for any illegal purposes\n\n**You are solely responsible for how you use this tool.** Respect intellectual property rights and creator attribution.\n\n## Known Issues\n\n- Very high resolution images (>8K) may cause browser memory warnings\n- Transparent watermarks may leave slight artifacts\n- Processing freezes UI thread (will be fixed with Web Workers in future update)\n\n## Roadmap\n\n- [ ] Web Worker support for non-blocking processing\n- [ ] Manual region selection tool\n- [ ] Multiple algorithm options (Exemplar-based, Diffusion)\n- [ ] Before/After comparison slider\n- [ ] Export settings (quality, format selection)\n- [ ] Progress indicator with time estimates\n- [ ] Dark mode support\n\n## Contact\n\nHave questions or suggestions? Feel free to:\n\n- Open an issue on GitHub\n- Submit a pull request\n- Star the repo if you find it useful!"
-    },
-    {
       "slug": "fitlife",
       "title": "FitLife",
       "role": "Solo Contributor",
@@ -407,7 +438,7 @@
       "github_url": null,
       "thumbnail_url": "assets/projects/fitlife/1.png",
       "screenshot_urls": [],
-      "readme_markdown": "# FitLife — Mobile Fitness & Habit Tracking UI/UX\n\nA health and fitness mobile experience designed in Figma, centered on daily habits, movement, workout tracking, and intuitive visual progress.\n\n## 📱 Project Overview\n\n**FitLife** is a mobile-first iOS/Android concept designed to bridge the gap between workout logging and daily lifestyle habits. Instead of intimidating charts and complex interfaces, FitLife focuses on clarity, momentum, and micro-rewards to help users build sustainable fitness habits.\n\n- **Role**: Solo Contributor (UI/UX Designer)\n- **Year**: 2026\n- **Category**: Mobile App Design / UI/UX\n- **Tooling**: Figma, Auto-Layout 5.0, Interactive Components, Smart Animate\n- **Figma Prototype**: [View Figma Design & Prototype](https://www.figma.com/design/6FDRJiYJSGPcrBnSvbOEYU/Fitness-App?node-id=0-1&t=7x37vQmTKjNTSY3G-1)\n\n---\n\n## ✨ Core Features & Screens\n\n### 1. Daily Dashboard & Activity Rings\n- **Triple Activity Rings**: Visual progress tracker for Active Calories, Workout Minutes, and Stand/Movement Hours.\n- **Today's Focus**: Dynamic card showing next scheduled workout, hydration status, and remaining macro targets.\n- **Quick Logging**: Floating Action Menu for one-tap logging of water intake, quick walks, or custom exercises.\n\n### 2. Workout Planner & Exercise Library\n- **Categorized Routines**: Filterable catalog covering HIIT, Strength Training, Calisthenics, Yoga, and Mobility.\n- **Exercise Detail Sheets**: Visual guide showing primary and secondary muscle groups activated, step-by-step form cues, and recommended rep/set ranges.\n- **Rest Timer & Set Logger**: Active workout mode with high-contrast countdown timers and easy weight/rep increment controls.\n\n### 3. Nutrition & Macro Balance\n- **Calorie & Macro Budget**: Visual breakdown of Protein, Carbohydrates, and Fats with goal indicators.\n- **Hydration Tracker**: Interactive water bottle widget filling up as the user logs intake throughout the day.\n\n### 4. Streak Tracking & Personal Records (PRs)\n- **Consistency Calendar**: Heatmap-style monthly activity streak celebrating adherence over perfection.\n- **Milestone Badges**: Unlockable trophies for workout streaks, personal lifting records, and total distance achieved.\n\n### 5. Profile & Customization\n- **Biometric Hub**: Track weight changes, body fat percentage estimates, and historical performance graphs.\n- **Theme Support**: High-contrast Dark Mode optimized for gym environments and battery conservation on OLED screens.\n\n---\n\n## 🎨 Design System & Visual Language\n\n- **Typography**: Clean, geometric sans-serif with distinct weight hierarchy (Bold 24-32pt headers, Regular 14-16pt body, Monospace numerical metrics).\n- **Color Palette**:\n  - Background: Deep Obsidian (`#121316`) and Midnight Slate (`#1A1D24`)\n  - Accent / Primary: Electric Lime (`#CCFF00`) for maximum legibility and energetic calls to action\n  - Secondary Accents: Radiant Cyan (`#00E5FF`) for hydration and Coral Flame (`#FF5252`) for calorie burn\n  - Neutral Surface: Soft Frosted Grays (`#252830`) with subtle border strokes\n- **Component Architecture**:\n  - Built using 100% Figma Auto-Layout with responsive resizing constraints.\n  - Interactive component variants with Smart Animate for seamless prototype transitions.\n  - Reusable icon library, metric chips, navigation bars, and modal sheets.\n\n---\n\n## 🔗 Design Deliverables\n- Complete Figma source project with editable artboards and component library.\n- Interactive clickable prototype demonstrating full onboarding and daily workout logging flows."
+      "readme_markdown": "<p>A health and fitness experience centered on habits, movement, and daily progress tracking.</p>"
     },
     {
       "slug": "clg-comp",

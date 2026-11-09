@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="visual-system.css?v=2">
   <link rel="stylesheet" href="portfolio-theme.css?v=3">
   <link rel="icon" id="siteFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preload" as="image" id="heroImagePreload" href="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1794061596/portfolio/wyj49gpobupba1ljmowh.png" fetchpriority="high">
 </head>
 <body>
   <a class="skip-link" href="#hero">Skip to content</a>
@@ -64,7 +65,7 @@
         </div>
         <div class="hero__image-wrapper reveal-right">
           <div class="portrait-orbit" aria-hidden="true"></div>
-          <img src="assets/images/profile.jpeg" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager">
+          <img src="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1794061596/portfolio/wyj49gpobupba1ljmowh.png" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">
           <div class="hero__image-border"></div>
           <div class="portrait-note"><span class="portrait-note__star" aria-hidden="true">✳</span><span>ENGINEER BY MIND.<br>CREATOR BY NATURE.</span></div>
           <span class="portrait-caption">01 / THE PERSON BEHIND THE PIXELS</span>
@@ -362,7 +363,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="milestones.js?v=2"></script>
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=26"></script>
   <script src="design.js?v=5"></script>
 </body>
 </html>

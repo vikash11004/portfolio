@@ -34,9 +34,14 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  await page.route('**/*', route => {
+  await page.route('**/*', async route => {
     const url = route.request().url();
     if (url.startsWith(origin)) return route.continue();
+    if (url.includes('cloudinary.com')) {
+      const file = path.resolve(root, 'assets/images/profile.png');
+      const content = await readFile(file);
+      return route.fulfill({ contentType: 'image/png', body: content });
+    }
     if (url.includes('firestore.googleapis.com') && url.endsWith('/projects')) return route.fulfill({ json: { documents: projects.map(p => ({ name: `projects/local/documents/projects/${p.slug}`, fields: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, field(v)])) })) } });
     if (url.includes('/site_content/')) return route.fulfill({ json: { fields: {} } });
     return route.abort();

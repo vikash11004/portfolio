@@ -49,49 +49,123 @@ try {
   await page.goto(origin);
   await page.waitForFunction(() => document.querySelectorAll('#featuredGrid .project-card').length >= 2);
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await page.evaluate(() => document.fonts.check('16px "Cabinet Grotesk"') && document.fonts.check('16px "Stardom"')), true, 'Requested fonts load locally');
+  assert.equal(await page.evaluate(() => document.fonts.check('16px "Riso DM Sans"') && document.fonts.check('16px "Riso Fraunces"')), true, 'Requested fonts load locally');
   assert.deepEqual(await page.evaluate(() => {
     const css = getComputedStyle(document.documentElement);
     return ['--ink', '--muted', '--highlight', '--paper'].map(name => css.getPropertyValue(name).trim());
-  }), ['#11120d', '#565449', '#d8cfbc', '#fffbf4']);
+  }), ['#1a1a1a', '#6b6560', '#eee1c8', '#faf7f2']);
   const resumeBtnStyle = await page.locator('#skillsResumeBtn').evaluate(el => {
     const cs = getComputedStyle(el);
     return { bg: cs.backgroundColor, color: cs.color };
   });
   assert.notEqual(resumeBtnStyle.bg, resumeBtnStyle.color, 'Download resume button text must contrast with its background');
-  assert.equal(resumeBtnStyle.color, 'rgb(255, 251, 244)', 'Download resume button text must be visible paper color');
+  assert.equal(resumeBtnStyle.color, 'rgb(26, 26, 26)', 'Download resume button uses dark ink on paper');
   await page.waitForTimeout(1700);
   const out = process.env.SCREENSHOT_DIR || path.join(tmpdir(), 'portfolio-design');
   await mkdir(out, { recursive: true });
-  for (const [width, height] of [[1440, 900], [1440, 700], [1920, 1080], [768, 1024], [390, 844], [320, 568]]) {
+  const viewports = process.env.DESIGN_VIEWPORTS ? JSON.parse(process.env.DESIGN_VIEWPORTS) : [[1440, 900], [1440, 700], [1280, 720], [1920, 1080], [2560, 1440], [1024, 768], [820, 1180], [768, 1024], [430, 932], [390, 844], [360, 640], [320, 568]];
+  for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow at ${width}`);
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(out, `home-${width}-${height}.png`) });
+    const overflow = await page.evaluate(() => [...document.querySelectorAll('#page-home h1, #page-home h2, #page-home h3, #page-home h4, #page-home p, .navbar, .hero__cta-row')].filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width && (r.left < -.5 || r.right > innerWidth + .5);
+    }).map(el => ({ class: el.className, text: el.textContent.slice(0, 50), width: el.getBoundingClientRect().width })));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow at ${width}: ${JSON.stringify(overflow)}`);
     const cta = await page.locator('#heroPrimaryBtn').boundingBox();
     assert.ok(cta.y + cta.height < height, `Hero action fits at ${width}`);
     assert.equal(await page.locator('#heroImage').evaluate(img => img.naturalWidth > 0), true);
+    const portraitGeometry = () => page.locator('#heroImage').evaluate(img => {
+      const rect = img.getBoundingClientRect();
+      const css = getComputedStyle(img);
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, position: css.objectPosition, fit: css.objectFit, src: img.src };
+    });
+    const themedPortrait = await portraitGeometry();
+    await page.evaluate(() => { document.querySelector('link[href^="risograph.css"]').disabled = true; });
+    await page.waitForTimeout(1700);
+    assert.deepEqual(await portraitGeometry(), themedPortrait, 'Portrait placement, sizing and source are unchanged');
+    await page.evaluate(() => { document.querySelector('link[href^="risograph.css"]').disabled = false; });
+    await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(out, `home-${width}-${height}.png`) });
     for (const id of ['about', 'experience', 'projects-preview', 'skills', 'contact']) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       await page.waitForTimeout(900);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${id} overflow at ${width}`);
-      if (width === 1440 || width === 390) await page.locator(`#${id}`).screenshot({ path: path.join(out, `${id}-${width}.png`) });
+      const clipped = await page.locator(`#${id}`).evaluate(section => [...section.querySelectorAll('h2, h3, h4, p, .education-item__detail')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent.slice(0, 60)));
+      assert.deepEqual(clipped, [], `Text fits its container in ${id} at ${width}`);
+      if ([1440, 390, 320].includes(width)) await page.locator(`#${id}`).screenshot({ path: path.join(out, `${id}-${width}.png`), style: '.navbar, .reading-progress, .skip-link, .ai-chat-toggle-btn { visibility: hidden !important; }' });
     }
   }
+  const checkRoute = async name => {
+    for (const [width, height] of [[1440, 900], [820, 1180], [390, 844], [320, 568]]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: path.join(out, `${name}-${width}.png`), fullPage: true });
+      const overflow = await page.locator('.page.active').evaluate(section => [...section.querySelectorAll('*')].filter(el => {
+        const r = el.getBoundingClientRect();
+        return r.width && (r.left < -.5 || r.right > innerWidth + .5);
+      }).slice(0, 12).map(el => el.className));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${name} overflow at ${width}: ${JSON.stringify(overflow)}`);
+      const clipped = await page.locator('.page.active').evaluate(section => [...section.querySelectorAll('h1, h2, h3, h4, p')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent.slice(0, 60)));
+      assert.deepEqual(clipped, [], `${name} text fits at ${width}`);
+      await page.screenshot({ path: path.join(out, `${name}-${width}.png`) });
+    }
+  };
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.locator('#featuredCtaText').click();
   await page.waitForTimeout(1200);
   assert.equal(await page.locator('#page-projects').evaluate(el => el.classList.contains('active')), true);
-  await page.screenshot({ path: path.join(out, 'projects.png') });
+  await checkRoute('projects');
   await page.locator('#projectsGrid .project-card').first().click();
   await page.waitForTimeout(1200);
   assert.equal(await page.locator('#page-detail').evaluate(el => el.classList.contains('active')), true);
-  await page.screenshot({ path: path.join(out, 'detail.png') });
+  await checkRoute('detail');
   await page.evaluate(() => { location.hash = '#milestones/certification'; });
   await page.waitForTimeout(1000);
   assert.equal(await page.locator('#page-milestones').evaluate(el => el.classList.contains('active')), true);
-  await page.screenshot({ path: path.join(out, 'certifications.png') });
+  await checkRoute('certifications');
+  await page.goto(origin);
+  await page.waitForFunction(() => document.querySelectorAll('#featuredGrid .project-card').length >= 2);
+  await page.evaluate(() => {
+    siteContentState.about.educationItems = ['education', 'experience', 'certification', 'achievement'].flatMap(kind => [
+      { kind, title: `Featured ${kind}`, detail: 'Featured test entry', featured: true, certificateUrl: 'https://example.com/verification' },
+      { kind, title: `Additional ${kind}`, detail: 'Archive test entry', featured: false }
+    ]);
+    renderAboutEducationItems(siteContentState.about.educationItems);
+  });
+  for (const [kind, list] of Object.entries({ education: 'aboutEducationList', experience: 'experienceList', certification: 'certificationList', achievement: 'achievementList' })) {
+    assert.equal(await page.locator(`#${list} .education-item`).count(), 1);
+    await page.locator(`#more-${kind}`).click();
+    await page.waitForTimeout(700);
+    assert.equal(await page.locator('#milestoneArchiveList .education-item').count(), 2);
+    assert.equal(await page.locator('#milestoneArchiveList .education-item__title a').getAttribute('href'), 'https://example.com/verification');
+    await page.evaluate(() => { location.hash = '#home'; });
+    await page.waitForTimeout(700);
+  }
+  await page.evaluate(() => {
+    siteContentState.about.educationItems = siteContentState.about.educationItems.filter(item => item.featured);
+    renderAboutEducationItems(siteContentState.about.educationItems);
+  });
+  assert.equal(await page.locator('.milestone-more:visible').count(), 0, 'Show More disappears when no additional items exist');
+  for (const [width, height] of [[390, 844], [667, 375]]) {
+    await page.setViewportSize({ width, height });
+    await page.locator('#navToggle').click();
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator('#navLinks').evaluate(el => el.classList.contains('open')), true);
+    const contact = await page.locator('#navContactLabel').boundingBox();
+    assert.ok(contact.y + contact.height <= height, 'Mobile navigation fits short screens');
+    await page.locator('#navHomeLabel').click();
+    assert.equal(await page.locator('#navLinks').evaluate(el => el.classList.contains('open')), false);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.locator('#featuredCtaText').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(700);
+  assert.equal(await page.locator('#page-projects').evaluate(el => el.classList.contains('active')), true, 'See All works with keyboard');
   await page.goto(`${origin}/login.html`);
+  assert.equal(await page.locator('link[href^="risograph.css"]').count(), 0, 'Public theme does not reach sign-in');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(700);
   for (const width of [1440, 390, 320]) {
@@ -103,7 +177,7 @@ try {
   await page.goto(origin);
   assert.equal(await page.locator('.hero__image').evaluate(el => getComputedStyle(el).animationName), 'none');
   assert.deepEqual(errors, []);
-  console.log(`Passed: six home viewport sizes, hero/media visibility, all sections, project/archive routes, login and reduced motion. Screenshots: ${out}`);
+  console.log(`Passed: ${viewports.length} home viewport sizes, unchanged portrait geometry, section text fit, four route widths, all Show More categories, mobile menus, keyboard navigation, login isolation and reduced motion. Screenshots: ${out}`);
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

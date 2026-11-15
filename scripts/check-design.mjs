@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const seed = { window: {} };
 vm.runInNewContext(await readFile(path.join(root, 'projects-data.js'), 'utf8'), seed);
 const thumbnails = { xpenso: 'assets/projects/xpenso/thumbnail.png', finpath: 'assets/projects/finpath/1.png', 'resume-analyzer': 'assets/projects/resume/1.png' };
-const projects = seed.window.PORTFOLIO_PROJECT_SEED.filter(p => thumbnails[p.slug]).map(p => ({ ...p, featured: true, thumbnail_url: thumbnails[p.slug], screenshot_urls: [], description_html: '<h2>Project overview</h2><p>Local visual test content.</p>' }));
+const projects = seed.window.PORTFOLIO_PROJECT_SEED.filter(p => thumbnails[p.slug]).map((p, index) => ({ ...p, featured: true, working: index === 1, thumbnail_url: thumbnails[p.slug], screenshot_urls: [], description_html: '<h2>Project overview</h2><p>Local visual test content.</p>' }));
 assert.ok(projects.length >= 2);
 const field = value => typeof value === 'boolean' ? { booleanValue: value } : typeof value === 'number' ? { integerValue: String(value) } : Array.isArray(value) ? { arrayValue: { values: value.map(field) } } : { stringValue: String(value ?? '') };
 const server = createServer(async (req, res) => {
@@ -63,6 +63,19 @@ try {
   await page.waitForTimeout(1700);
   const out = process.env.SCREENSHOT_DIR || path.join(tmpdir(), 'portfolio-design');
   await mkdir(out, { recursive: true });
+  const checkProjectDividers = async selector => {
+    const rows = await page.locator(selector).evaluate(grid => {
+      const groups = new Map();
+      for (const card of grid.querySelectorAll(':scope > .project-card')) {
+        const top = Math.round(card.getBoundingClientRect().top);
+        const bottoms = groups.get(top) || [];
+        bottoms.push(card.querySelector('.project-card__content').getBoundingClientRect().bottom);
+        groups.set(top, bottoms);
+      }
+      return [...groups.values()];
+    });
+    for (const bottoms of rows) assert.ok(Math.max(...bottoms) - Math.min(...bottoms) < 1, `${selector} dividers align with mixed badges and description lengths: ${bottoms}`);
+  };
   const viewports = process.env.DESIGN_VIEWPORTS ? JSON.parse(process.env.DESIGN_VIEWPORTS) : [[1440, 900], [1440, 700], [1280, 720], [1920, 1080], [2560, 1440], [1024, 768], [820, 1180], [768, 1024], [430, 932], [390, 844], [360, 640], [320, 568]];
   for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
@@ -95,6 +108,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${id} overflow at ${width}`);
       const clipped = await page.locator(`#${id}`).evaluate(section => [...section.querySelectorAll('h2, h3, h4, p, .education-item__detail')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent.slice(0, 60)));
       assert.deepEqual(clipped, [], `Text fits its container in ${id} at ${width}`);
+      if (id === 'projects-preview') await checkProjectDividers('#featuredGrid');
       if ([1440, 390, 320].includes(width)) await page.locator(`#${id}`).screenshot({ path: path.join(out, `${id}-${width}.png`), style: '.navbar, .reading-progress, .skip-link, .ai-chat-toggle-btn { visibility: hidden !important; }' });
     }
   }
@@ -102,6 +116,7 @@ try {
     for (const [width, height] of [[1440, 900], [820, 1180], [390, 844], [320, 568]]) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(500);
+      if (name === 'projects') await checkProjectDividers('#projectsGrid');
       await page.screenshot({ path: path.join(out, `${name}-${width}.png`), fullPage: true });
       const overflow = await page.locator('.page.active').evaluate(section => [...section.querySelectorAll('*')].filter(el => {
         const r = el.getBoundingClientRect();

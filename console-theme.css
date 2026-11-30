@@ -59,10 +59,45 @@ form[data-dirty='true'] .workspace-save-state { color: var(--accent); font-weigh
 .admin-project-item:hover { background: #fffbf4; border-color: #565449; }
 .admin-project-item.is-editing { background: #d8cfbc; border-color: #565449; }
 .admin-project-item__featured-pill { background: var(--highlight); color: var(--accent-strong); }
-.admin-asset-card, .admin-storage-config, .gven-log-card, .gven-stat-card { background: var(--paper); border-color: var(--line); border-radius: 6px; box-shadow: none; }
+.admin-asset-card, .admin-storage-config { background: var(--paper); border-color: var(--line); border-radius: 6px; box-shadow: none; }
 .admin-asset-preview-box { background: #d8cfbc; border-color: var(--line); border-radius: 4px; }
-.admin-storage-config__summary, .gven-log-card__header { background: #d8cfbc; color: var(--ink); }
-.gven-log-answer-row { background: #fffbf4; }
+.admin-storage-config__summary { background: #d8cfbc; color: var(--ink); }
+
+/* --- GVEN Chat Logs High-Contrast Theme --- */
+.gven-log-count-badge { background: var(--accent); color: var(--paper); border-radius: 999px; padding: 2px 7px; font: 700 11px/1 var(--font-body); }
+.gven-stat-card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; }
+.gven-stat-card__number { color: var(--accent); font: 600 28px/1.1 var(--font-body); letter-spacing: -0.02em; }
+.gven-stat-card__label { color: var(--muted); font: 500 11px/1.4 var(--font-body); text-transform: uppercase; letter-spacing: 0.05em; }
+.gven-logs-search-input, .gven-logs-filter-select { background: var(--paper) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 4px !important; font: 400 14px/1.5 var(--font-body) !important; }
+.gven-logs-search-input:focus, .gven-logs-filter-select:focus { outline: 2px solid var(--accent) !important; outline-offset: 2px !important; border-color: var(--accent) !important; box-shadow: none !important; }
+.gven-logs-search-icon { color: var(--muted); }
+.gven-logs-empty, .gven-logs-loading { background: var(--paper); border: 1px dashed var(--line); color: var(--muted); border-radius: 6px; padding: 48px 24px; text-align: center; }
+.gven-logs-empty h3 { color: var(--ink); font: 600 20px var(--font-body); margin: 0 0 8px; }
+.gven-logs-empty p, .gven-logs-loading span { color: var(--muted); font: 400 14px var(--font-body); margin: 0; }
+.gven-log-card { background: var(--paper) !important; border: 1px solid var(--line) !important; border-left: 4px solid var(--accent) !important; border-radius: 6px !important; padding: 0 !important; overflow: hidden; box-shadow: 0 2px 8px #11120d06 !important; }
+.gven-log-card:hover { border-color: #565449 !important; border-left-color: var(--accent) !important; }
+.gven-log-card__header { background: #d8cfbc !important; color: var(--ink) !important; padding: 12px 18px !important; margin-bottom: 0 !important; border-bottom: 1px solid var(--line) !important; }
+.gven-log-card__time { color: var(--ink) !important; font: 600 12px var(--font-body) !important; opacity: .85; }
+.gven-log-badge { font: 600 11px var(--font-body) !important; letter-spacing: 0.02em !important; border-radius: 4px !important; padding: 3px 8px !important; text-transform: none !important; }
+.gven-log-badge--session { background: var(--paper) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
+.gven-log-badge--cloud { background: #fde8e4 !important; color: #9c2813 !important; border: 1px solid #f8b4a6 !important; }
+.gven-log-badge--builtin { background: #e0edfd !important; color: #174ea6 !important; border: 1px solid #a8cdfc !important; }
+.gven-log-badge--gemini { background: #f1eafd !important; color: #5b21b6 !important; border: 1px solid #d8b4fe !important; }
+.gven-log-entry { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.gven-log-question-row { background: #f5efe6 !important; border: 1px solid #dfd6c6 !important; border-radius: 6px !important; padding: 14px 16px !important; }
+.gven-log-answer-row { background: #faf7f0 !important; border: 1px solid #dfd6c6 !important; border-left: 3px solid var(--accent) !important; border-radius: 6px !important; padding: 14px 16px !important; }
+.gven-log-row-label { font: 700 11px var(--font-body) !important; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.gven-log-row-label--user { color: #1d4ed8 !important; }
+.gven-log-row-label--gven { color: #b43418 !important; }
+.gven-log-row-content { color: var(--ink) !important; font: 400 15px/1.6 var(--font-body) !important; word-break: break-word; white-space: pre-wrap; }
+.gven-log-row-content strong, .gven-log-row-content p, .gven-log-row-content ul, .gven-log-row-content ol { color: var(--ink) !important; }
+.gven-log-row-content a { color: #b43418 !important; text-decoration: underline; }
+.gven-log-row-content code { background: #eae2d3 !important; color: var(--ink) !important; padding: 2px 6px; border-radius: 3px; font-family: var(--font-mono); font-size: 13px; }
+.gven-log-row-content pre { background: #eae2d3 !important; color: var(--ink) !important; padding: 12px; border-radius: 4px; overflow-x: auto; }
+.gven-log-device-meta { color: var(--muted) !important; border-top: 1px solid var(--line) !important; background: #faf7f0 !important; padding: 10px 18px !important; margin-top: 0 !important; font: 500 11px var(--font-mono) !important; display: flex; gap: 18px; flex-wrap: wrap; }
+.gven-log-card__actions .admin-btn { background: transparent; color: var(--ink) !important; border: 1px solid transparent; padding: 4px 10px; min-height: 28px; font-size: 11px; }
+.gven-log-card__actions .admin-btn:hover { background: var(--paper) !important; border-color: var(--line) !important; }
+.gven-log-card__actions .btn-delete-log:hover { background: #fee2e2 !important; border-color: #fca5a5 !important; }
 .admin-footer { border-color: var(--line); color: var(--muted); font-size: 10px; }
 .login-body { background: var(--accent-strong); color: var(--paper); }
 .login-bg-grid { background-image: none; border-left: 1px solid #fffbf415; border-right: 1px solid #fffbf415; inset-inline: 8%; }

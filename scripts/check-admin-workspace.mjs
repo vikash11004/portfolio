@@ -127,6 +127,44 @@ try {
   await page.locator('.workspace-section-select').selectOption('education');
   await page.evaluate(() => renderEducationItems([]));
   assert.equal(await page.locator('[data-collection="education"] .collection-empty').isVisible(), true);
+
+  // GVEN Chat Logs high-contrast check
+  await page.evaluate(() => {
+    document.querySelector('[data-tab="gvenLogsTab"]').click();
+    const list = document.querySelector('#gvenLogsList');
+    list.innerHTML = `
+      <div class="gven-log-card" data-log-id="test-log-1">
+        <div class="gven-log-card__header">
+          <div class="gven-log-card__meta">
+            <span class="gven-log-card__time">Today, 2:30 PM</span>
+            <span class="gven-log-badge gven-log-badge--session">Session #1</span>
+            <span class="gven-log-badge gven-log-badge--cloud">cloud</span>
+          </div>
+        </div>
+        <div class="gven-log-entry">
+          <div class="gven-log-question-row">
+            <div class="gven-log-row-label gven-log-row-label--user">Visitor Question</div>
+            <div class="gven-log-row-content">What projects has Vikash worked on?</div>
+          </div>
+          <div class="gven-log-answer-row">
+            <div class="gven-log-row-label gven-log-row-label--gven">GVEN Response</div>
+            <div class="gven-log-row-content">Vikash has built many high impact AI and software projects.</div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  const userText = page.locator('.gven-log-question-row .gven-log-row-content');
+  const gvenText = page.locator('.gven-log-answer-row .gven-log-row-content');
+  assert.equal(await userText.isVisible(), true);
+  assert.equal(await gvenText.isVisible(), true);
+  const userTextColor = await userText.evaluate(el => window.getComputedStyle(el).color);
+  const questionRowBg = await page.locator('.gven-log-question-row').evaluate(el => window.getComputedStyle(el).backgroundColor);
+  const answerRowBg = await page.locator('.gven-log-answer-row').evaluate(el => window.getComputedStyle(el).backgroundColor);
+  assert.notEqual(userTextColor, questionRowBg, 'Log content text color must not match row background');
+  assert.notEqual(userTextColor, answerRowBg, 'Log content text color must not match row background');
+  assert.equal(userTextColor, 'rgb(17, 18, 13)', 'Log content text is ink/dark high contrast');
+
   assert.deepEqual(errors, []);
   console.log(`Passed: section isolation, preserved controls/drafts, ordering, category moves, featured state, add/remove, hidden-field validation, empty states and four responsive widths. Screenshots: ${shots}`);
 } finally {

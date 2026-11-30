@@ -3919,7 +3919,7 @@ ol {
 .gven-log-row-content {
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--ivory);
+  color: var(--ink);
   word-break: break-word;
   white-space: pre-wrap;
 }

@@ -2078,53 +2078,173 @@ function getDownloadableResumeUrl(rawUrl, fileName) {
 
 function formatChatMarkdown(text) {
   if (!text) return '';
-  let html = text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  const lines = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  const output = [];
+  let i = 0;
 
-  // Markdown links: [text](url) — attach download attribute if it targets a resume or pdf
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, rawUrl) => {
-    const isDoc = /\.pdf(\?.*)?$/i.test(rawUrl) || /resume|cv|download/i.test(label);
-    const downloadAttr = isDoc ? ` download="Vikash-Thyadi-Resume.pdf"` : '';
-    return `<a href="${rawUrl}" target="_blank" rel="noopener noreferrer"${downloadAttr}>${label}</a>`;
-  });
-
-  // Bold **text**
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-
-  // Italic *text*
-  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-
-  // Bullet points
-  const lines = html.split('\n');
-  let inList = false;
-  let formattedLines = [];
-
-  lines.forEach(line => {
-    const trimmed = line.trim();
-    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-      if (!inList) {
-        formattedLines.push('<ul>');
-        inList = true;
+  function inlineFormat(str) {
+    if (!str) return '';
+    let s = str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, rawUrl) => {
+      const cleanUrl = String(rawUrl || '').trim();
+      if (!/^https?:\/\/|^mailto:|^tel:|^[#\/]/i.test(cleanUrl)) {
+        return label;
       }
-      formattedLines.push(`<li>${trimmed.substring(2)}</li>`);
-    } else {
-      if (inList) {
-        formattedLines.push('</ul>');
-        inList = false;
-      }
-      if (trimmed) {
-        formattedLines.push(`<p>${line}</p>`);
-      }
-    }
-  });
-
-  if (inList) {
-    formattedLines.push('</ul>');
+      const isDoc = /\.pdf(\?.*)?$/i.test(cleanUrl) || /resume|cv|download/i.test(label);
+      const downloadAttr = isDoc ? ' download="Vikash-Thyadi-Resume.pdf"' : '';
+      return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer"${downloadAttr}>${label}</a>`;
+    });
+    s = s.replace(/`([^`]+)`/g, '<code class="ai-chat-inline-code">$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    return s;
   }
 
-  return formattedLines.join('');
+  function parseTableCells(rowStr) {
+    let clean = rowStr.trim();
+    if (clean.startsWith('|')) clean = clean.slice(1);
+    if (clean.endsWith('|')) clean = clean.slice(0, -1);
+    const escaped = clean.replace(/\\\|/g, '\uE000');
+    return escaped.split('|').map(c => inlineFormat(c.replace(/\uE000/g, '|').trim()));
+  }
+
+  function getTableAlignments(sepStr) {
+    let clean = sepStr.trim();
+    if (clean.startsWith('|')) clean = clean.slice(1);
+    if (clean.endsWith('|')) clean = clean.slice(0, -1);
+    return clean.split('|').map(part => {
+      const p = part.trim();
+      const left = p.startsWith(':');
+      const right = p.endsWith(':');
+      if (left && right) return 'center';
+      if (right) return 'right';
+      if (left) return 'left';
+      return '';
+    });
+  }
+
+  function isTableSeparator(line) {
+    const trimmed = line.trim();
+    return /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?$/.test(trimmed);
+  }
+
+  function isTableRow(line) {
+    const trimmed = line.trim();
+    return trimmed.includes('|') && (trimmed.startsWith('|') || trimmed.endsWith('|') || /\|.+\|/.test(trimmed));
+  }
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // 1. Fenced Code Block
+    if (trimmed.startsWith('```')) {
+      const codeLines = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+        i++;
+      }
+      i++; // skip closing ```
+      output.push(`<pre class="ai-chat-code-block"><code>${codeLines.join('\n')}</code></pre>`);
+      continue;
+    }
+
+    // 2. Table: Check if this line is a table row AND next line is a table separator
+    if (isTableRow(line) && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const headers = parseTableCells(line);
+      const aligns = getTableAlignments(lines[i + 1]);
+      i += 2; // skip header and separator
+      const rows = [];
+      while (i < lines.length && isTableRow(lines[i]) && lines[i].trim() !== '') {
+        rows.push(parseTableCells(lines[i]));
+        i++;
+      }
+      let tableHtml = '<div class="ai-chat-table-wrapper"><table class="ai-chat-table"><thead><tr>';
+      headers.forEach((h, colIdx) => {
+        const alignStyle = aligns[colIdx] ? ` style="text-align: ${aligns[colIdx]};"` : '';
+        tableHtml += `<th${alignStyle}>${h}</th>`;
+      });
+      tableHtml += '</tr></thead><tbody>';
+      rows.forEach(r => {
+        tableHtml += '<tr>';
+        for (let col = 0; col < headers.length; col++) {
+          const alignStyle = aligns[col] ? ` style="text-align: ${aligns[col]};"` : '';
+          tableHtml += `<td${alignStyle}>${r[col] !== undefined ? r[col] : ''}</td>`;
+        }
+        tableHtml += '</tr>';
+      });
+      tableHtml += '</tbody></table></div>';
+      output.push(tableHtml);
+      continue;
+    }
+
+    // 3. Headings (# to ######)
+    const headingMatch = trimmed.match(/^(#{1,6})\s*(.+)$/);
+    if (headingMatch) {
+      const count = headingMatch[1].length;
+      const tag = count <= 2 ? 'h3' : count === 3 ? 'h4' : 'h5';
+      output.push(`<${tag} class="ai-chat-heading ai-chat-heading--${tag}">${inlineFormat(headingMatch[2])}</${tag}>`);
+      i++;
+      continue;
+    }
+
+    // 4. Horizontal Rule
+    if (/^(?:---|\*\*\*|___)\s*$/.test(trimmed)) {
+      output.push('<hr class="ai-chat-hr">');
+      i++;
+      continue;
+    }
+
+    // 5. Blockquote
+    if (trimmed.startsWith('> ') || trimmed === '>') {
+      const quoteLines = [];
+      while (i < lines.length && (lines[i].trim().startsWith('> ') || lines[i].trim() === '>')) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        i++;
+      }
+      output.push(`<blockquote class="ai-chat-blockquote">${quoteLines.map(inlineFormat).join('<br>')}</blockquote>`);
+      continue;
+    }
+
+    // 6. Unordered List (- or *)
+    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      const items = [];
+      while (i < lines.length && (lines[i].trim().startsWith('- ') || lines[i].trim().startsWith('* '))) {
+        items.push(lines[i].trim().slice(2));
+        i++;
+      }
+      output.push(`<ul class="ai-chat-list">${items.map(it => `<li>${inlineFormat(it)}</li>`).join('')}</ul>`);
+      continue;
+    }
+
+    // 7. Ordered List (1. or 1) )
+    if (/^\d+[\.)]\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^\d+[\.)]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+[\.)]\s+/, ''));
+        i++;
+      }
+      output.push(`<ol class="ai-chat-list ai-chat-list--ordered">${items.map(it => `<li>${inlineFormat(it)}</li>`).join('')}</ol>`);
+      continue;
+    }
+
+    // 8. Empty lines
+    if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    // 9. Regular Paragraph
+    output.push(`<p>${inlineFormat(line)}</p>`);
+    i++;
+  }
+
+  return output.join('');
 }
 
 function queryLiveKnowledgeBase(userQuery) {
@@ -2449,7 +2569,14 @@ async function callCloudAiProvider(userQuery, kb) {
 Answer concisely, warmly, and accurately using strictly the verified portfolio knowledge base provided below.
 If asked about downloading his resume or CV, mention that his verified resume PDF can be downloaded directly right here in the widget.
 If asked about contact or hiring, provide his email (${kb.contact.email}) and links.
-Use clear markdown formatting (**bold**, *italic*, - bullet lists). Keep answers direct and helpful.
+
+Formatting & Style Rules for Chat:
+- Structure your response cleanly for a compact chat interface.
+- Use **bold** for key names, titles, technologies, and metrics.
+- For bulleted or numbered information, use standard markdown bullet points (- ) or ordered lists (1. , 2. ).
+- For section headings, use ### Heading or bold text (**Section**). Avoid oversized # or ## title banners.
+- When presenting tabular comparisons, project summaries, or structured multi-column data, create well-formed standard Markdown tables (| Col 1 | Col 2 |\\n|---|---|) with a header row, divider row, and data rows. Keep tables concise (2-4 columns) so they fit comfortably in the chat window.
+- Keep answers direct, friendly, and complete without truncated markdown.
 
 --- LIVE PORTFOLIO KNOWLEDGE BASE ---
 ${exportKnowledgeBaseAsMarkdown(kb, userQuery)}`;
@@ -2750,7 +2877,14 @@ function initAiChatbot() {
 Answer concisely, warmly, and accurately using strictly the verified portfolio knowledge base provided below.
 If asked about downloading his resume or CV, mention that his verified resume PDF can be downloaded directly right here in the widget.
 If asked about contact or hiring, provide his email (${kb.contact.email}) and links.
-Use clear markdown formatting (**bold**, *italic*, - bullet lists). Keep answers direct and helpful.
+
+Formatting & Style Rules for Chat:
+- Structure your response cleanly for a compact chat interface.
+- Use **bold** for key names, titles, technologies, and metrics.
+- For bulleted or numbered information, use standard markdown bullet points (- ) or ordered lists (1. , 2. ).
+- For section headings, use ### Heading or bold text (**Section**). Avoid oversized # or ## title banners.
+- When presenting tabular comparisons, project summaries, or structured multi-column data, create well-formed standard Markdown tables (| Col 1 | Col 2 |\\n|---|---|) with a header row, divider row, and data rows. Keep tables concise (2-4 columns) so they fit comfortably in the chat window.
+- Keep answers direct, friendly, and complete without truncated markdown.
 
 --- LIVE PORTFOLIO KNOWLEDGE BASE ---
 ${exportKnowledgeBaseAsMarkdown(kb, q)}`;

@@ -94,6 +94,22 @@ form[data-dirty='true'] .workspace-save-state { color: var(--accent); font-weigh
 .gven-log-row-content a { color: #b43418 !important; text-decoration: underline; }
 .gven-log-row-content code { background: #eae2d3 !important; color: var(--ink) !important; padding: 2px 6px; border-radius: 3px; font-family: var(--font-mono); font-size: 13px; }
 .gven-log-row-content pre { background: #eae2d3 !important; color: var(--ink) !important; padding: 12px; border-radius: 4px; overflow-x: auto; }
+.gven-log-row-content .ai-chat-heading { color: var(--ink) !important; font-weight: 700; margin: 12px 0 6px; }
+.gven-log-row-content .ai-chat-heading:first-child { margin-top: 0; }
+.gven-log-row-content .ai-chat-heading--h3 { font-size: 16px; }
+.gven-log-row-content .ai-chat-heading--h4 { font-size: 14px; }
+.gven-log-row-content .ai-chat-heading--h5 { font-size: 13px; text-transform: uppercase; color: var(--muted); }
+.gven-log-row-content .ai-chat-table-wrapper { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.gven-log-row-content .ai-chat-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.gven-log-row-content .ai-chat-table th { background: #eae2d3; color: var(--ink); font-weight: 700; padding: 6px 12px; border-bottom: 2px solid var(--line); border-right: 1px solid var(--line); }
+.gven-log-row-content .ai-chat-table th:last-child { border-right: none; }
+.gven-log-row-content .ai-chat-table td { padding: 6px 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); color: var(--ink); }
+.gven-log-row-content .ai-chat-table td:last-child { border-right: none; }
+.gven-log-row-content .ai-chat-table tr:last-child td { border-bottom: none; }
+.gven-log-row-content .ai-chat-table tr:nth-child(even) td { background: #faf7f0; }
+.gven-log-row-content .ai-chat-blockquote { border-left: 3px solid var(--accent); margin: 8px 0; padding: 6px 12px; color: var(--muted); background: #f5efe6; border-radius: 0 4px 4px 0; font-style: italic; }
+.gven-log-row-content .ai-chat-hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.gven-log-row-content .ai-chat-list--ordered li { list-style: decimal; }
 .gven-log-device-meta { color: var(--muted) !important; border-top: 1px solid var(--line) !important; background: #faf7f0 !important; padding: 10px 18px !important; margin-top: 0 !important; font: 500 11px var(--font-mono) !important; display: flex; gap: 18px; flex-wrap: wrap; }
 .gven-log-card__actions .admin-btn { background: transparent; color: var(--ink) !important; border: 1px solid transparent; padding: 4px 10px; min-height: 28px; font-size: 11px; }
 .gven-log-card__actions .admin-btn:hover { background: var(--paper) !important; border-color: var(--line) !important; }

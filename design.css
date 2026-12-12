@@ -267,10 +267,11 @@ h2 { font-weight: 500 !important; letter-spacing: -.055em !important; }
 .education-item__title a:hover, .education-item__title a:focus-visible { color: var(--orange); text-decoration-color: currentColor; }
 .custom-cursor { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-active, .cursor-active a, .cursor-active button, .cursor-active [role="button"], .cursor-active .project-card { cursor: none; }
-  .cursor-active .custom-cursor { display: block; width: 48px; height: 48px; border: 0; border-radius: 0; background: transparent; opacity: 1; transition: none; filter: drop-shadow(0 1px 1px #080808) drop-shadow(0 0 1px #080808); }
-  .custom-cursor img { width: 100%; height: 100%; transform-origin: 7.5px 5.25px; transition: transform .12s ease; }
-  .custom-cursor.is-pressed img { transform: scale(.9); }
+  .cursor-active, .cursor-active *:not(input):not(textarea):not(select):not([contenteditable]) { cursor: none !important; }
+  .cursor-active .custom-cursor { display: block; width: 27px; height: 34px; border: 0; border-radius: 0; background: transparent; opacity: 1; transition: none; filter: drop-shadow(0 0 1px rgba(250, 247, 242, 0.92)) drop-shadow(0 1px 2px rgba(26, 26, 26, 0.14)); }
+  .custom-cursor img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 1.5px 1.5px; transition: transform .12s ease; }
+  .custom-cursor.is-link img { transform: scale(1.06); }
+  .custom-cursor.is-pressed img { transform: scale(.88); }
   .custom-cursor span { display: none !important; }
 }
 @media (max-width: 1100px) { .about__right { gap: 32px; } .milestone-column + .milestone-column { padding-left: 28px; } }

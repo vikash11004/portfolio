@@ -60,6 +60,23 @@ try {
   });
   assert.notEqual(resumeBtnStyle.bg, resumeBtnStyle.color, 'Download resume button text must contrast with its background');
   assert.equal(resumeBtnStyle.color, 'rgb(26, 26, 26)', 'Download resume button uses dark ink on paper');
+  await page.mouse.move(320, 240);
+  await page.waitForTimeout(100);
+  const cursorCheck = await page.evaluate(() => {
+    const img = document.querySelector('.custom-cursor img');
+    const box = document.querySelector('.custom-cursor')?.getBoundingClientRect();
+    return {
+      naturalWidth: img?.naturalWidth || 0,
+      src: img?.getAttribute('src'),
+      active: document.body.classList.contains('cursor-active'),
+      width: box?.width || 0,
+      height: box?.height || 0
+    };
+  });
+  assert.ok(cursorCheck.naturalWidth > 0, 'Custom cursor image loads');
+  assert.equal(cursorCheck.src, 'assets/images/cursor-pointer.png');
+  assert.equal(cursorCheck.active, true, 'Custom cursor activates on pointer move');
+  assert.ok(cursorCheck.width > 0 && cursorCheck.height > 0, 'Custom cursor renders visibly');
   await page.waitForTimeout(1700);
   const out = process.env.SCREENSHOT_DIR || path.join(tmpdir(), 'portfolio-design');
   await mkdir(out, { recursive: true });

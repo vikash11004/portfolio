@@ -14,15 +14,16 @@
     cursorFrame = 0;
   };
   document.addEventListener('pointermove', event => {
-    if (!cursor || !cursor.querySelector('img')?.naturalWidth || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch' || event.target.closest('input, textarea, select, [contenteditable], :disabled')) {
+    const targetEl = event.target instanceof Element ? event.target : null;
+    if (!cursor || !cursor.querySelector('img')?.naturalWidth || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch' || targetEl?.closest('input, textarea, select, [contenteditable], :disabled')) {
       resetCursor();
       return;
     }
     pointerX = event.clientX;
     pointerY = event.clientY;
-    cursor.classList.toggle('is-link', !!event.target.closest('a, button, [role="button"]'));
+    cursor.classList.toggle('is-link', !!targetEl?.closest('a, button, [role="button"]'));
     if (!cursorFrame) cursorFrame = requestAnimationFrame(() => {
-      cursor.style.transform = `translate3d(${pointerX - 7.5}px, ${pointerY - 5.25}px, 0)`;
+      cursor.style.transform = `translate3d(${pointerX - 1.5}px, ${pointerY - 1.5}px, 0)`;
       document.body.classList.add('cursor-active');
       cursorFrame = 0;
     });

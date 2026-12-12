@@ -3,115 +3,123 @@
     "name": "Vikash Thyadi",
     "label": "Developer & Designer",
     "title": "Vikash Thyadi",
-    "subtitle": "Highly motivated and curious engineering student.",
-    "bio": "I'm a developer and designer who believes great software should feel inevitable intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces.",
+    "subtitle": "Computer Science student specializing in Data Science, with interests in software development, AI and enterprise applications.",
+    "bio": "I love to build software with a focus on functionality, simplicity, and design. I'm always exploring new technologies and finding better ways to solve problems.",
     "location": "Andhra Pradesh, India",
     "philosophy": "Great software should feel inevitable — intuitive, precise, and expressive. Every project combines the disciplined rigor of an engineer with the curiosity of a craftsman."
   },
   "education_and_milestones": [
     {
-      "year": "2023 — Present",
       "title": "B.Tech in Computer Science & Engineering (Data Science)",
-      "detail": "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh<br>CGPA: 7.99",
       "kind": "education",
       "certificateUrl": "",
+      "year": "2023 — Present",
+      "detail": "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh<br>CGPA: 7.97",
       "featured": true
     },
     {
+      "featured": true,
+      "certificateUrl": "https://drive.google.com/file/d/1sxJ8pw28dDIM0fBKchDZIfwGtgN7CjlY/view?usp=sharing",
+      "detail": "Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.",
       "year": "March 2026 - July 2026",
       "title": "Service Now Internship by Smart Bridge",
-      "detail": "Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.",
-      "kind": "experience",
-      "certificateUrl": "https://drive.google.com/file/d/1sxJ8pw28dDIM0fBKchDZIfwGtgN7CjlY/view?usp=sharing",
-      "featured": true
+      "kind": "experience"
     },
     {
-      "year": "2026",
-      "title": "Service Now CSA and CAD",
       "detail": "ServiceNow Certified System Administrator (CSA) and Certified Application Developer (CAD) with expertise in platform administration, application development, scripting, ITSM, business rules, client scripts, and workflow automation.",
+      "title": "Service Now CSA and CAD",
       "kind": "certification",
+      "featured": true,
       "certificateUrl": "https://www.credly.com/users/23a51a4459-vikash-thyadi",
-      "featured": true
+      "year": "2026"
     },
     {
-      "year": "2025",
-      "title": "NPTEL- Python For Data Science",
-      "detail": "Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.",
+      "kind": "certification",
+      "certificateUrl": "https://drive.google.com/file/d/1pUU2QEJ0vQbOpBCiGzTo6VvW1lk3nPFJ/view?usp=drive_link",
+      "detail": "Completed the Java Full Stack TalentNext Course by Wipro, gaining knowledge of Java programming, object-oriented concepts, backend development, frontend technologies, database management, and full-stack application development.",
+      "featured": true,
+      "year": "July 2026 - October 2026",
+      "title": "Java Full Stack TalentNext Course By Wipro"
+    },
+    {
       "kind": "certification",
       "certificateUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs60/Course/NPTEL25CS60S43240072301211041.pdf",
-      "featured": true
+      "detail": "Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.",
+      "featured": false,
+      "year": "2025",
+      "title": "NPTEL- Python For Data Science"
     },
     {
-      "year": "2026",
-      "title": "NPTEL - Introduction to Large Language Models(LLMs)",
       "detail": "Completed NPTEL certification in Introduction to Large Language Models (LLMs), covering LLM fundamentals, architecture, training, applications, and generative AI concepts.",
       "kind": "certification",
       "certificateUrl": "https://beta.nptel.ac.in/verify/NOC-WPQY-JR6N-AF5EQ",
-      "featured": true
-    },
-    {
+      "featured": true,
       "year": "2026",
-      "title": "Geeks For Geeks - Data Structures and Algorithms and MERN",
-      "detail": "Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.",
-      "kind": "certification",
-      "certificateUrl": "https://media.geeksforgeeks.org/courses/certificates/195145b1c5994e76cd22e52e66dc76b4.pdf",
-      "featured": false
+      "title": "NPTEL - Introduction to Large Language Models(LLMs)"
     },
     {
-      "year": "July 2026",
-      "title": "YUVA AI For All - Futureskills Prime and nasscomm",
-      "detail": "Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.",
+      "featured": false,
+      "title": "Geeks For Geeks - Data Structures and Algorithms and MERN",
       "kind": "certification",
+      "year": "2026",
+      "detail": "Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.",
+      "certificateUrl": "https://media.geeksforgeeks.org/courses/certificates/195145b1c5994e76cd22e52e66dc76b4.pdf"
+    },
+    {
+      "title": "YUVA AI For All - Futureskills Prime and nasscomm",
+      "year": "July 2026",
+      "kind": "certification",
+      "detail": "Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.",
       "certificateUrl": "https://drive.google.com/file/d/17Ou9icCaKkRSCGWBTfBn5YL-IIw_F3-y/view?usp=sharing",
       "featured": false
     },
     {
-      "year": "2025 and 2026",
-      "title": "Web Development Certifications",
-      "detail": "This Here Contains Certifications of Different Courses",
-      "kind": "certification",
+      "featured": false,
       "certificateUrl": "https://drive.google.com/drive/folders/197HdnOedh4cjzu4LrfwFLy7oxLuSHmt3?usp=drive_link",
-      "featured": false
+      "title": "Web Development Certifications",
+      "kind": "certification",
+      "detail": "This Here Contains Certifications of Different Courses",
+      "year": "2025 and 2026"
     },
     {
-      "year": "7th and 8th February 2026",
-      "title": "24 Hours Hackathon on Web In AITAM",
       "detail": "Secured 2nd place in the 24-Hours Webathon Using AI, organized by the Department of Computer Science and Engineering (Data Science) at AITAM. Built Xpenso - A Expense Tracker",
+      "title": "24 Hours Hackathon on Web In AITAM",
+      "year": "7th and 8th February 2026",
       "kind": "achievement",
-      "certificateUrl": "https://drive.google.com/file/d/1GM33anPdiQjF11bqANKPSaq9FjifCIWm/view?usp=drive_link",
-      "featured": true
+      "featured": true,
+      "certificateUrl": "https://drive.google.com/file/d/1GM33anPdiQjF11bqANKPSaq9FjifCIWm/view?usp=drive_link"
     },
     {
-      "year": "28th February",
-      "title": "V Cube Software Solutions Pvt. Ltd",
-      "detail": "Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.",
-      "kind": "achievement",
       "certificateUrl": "https://drive.google.com/file/d/1jHLNE2wibUxKqcH21g_WsBWNIErT92-4/view?usp=sharing",
-      "featured": true
+      "detail": "Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.",
+      "title": "V Cube Software Solutions Pvt. Ltd",
+      "year": "28th February",
+      "featured": true,
+      "kind": "achievement"
     },
     {
-      "year": "2026",
-      "title": "OpenAI Codex Hackathon",
-      "detail": "Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.",
       "kind": "achievement",
-      "certificateUrl": "https://namastedev.com/openai-namastedev-hackathon/certificate/BAAFA908192DD41C22BC8118",
-      "featured": true
+      "featured": true,
+      "year": "2026",
+      "detail": "Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.",
+      "title": "OpenAI Codex Hackathon",
+      "certificateUrl": "https://namastedev.com/openai-namastedev-hackathon/certificate/BAAFA908192DD41C22BC8118"
     },
     {
-      "year": "January 5th and 6th",
-      "title": "National Level 24 Hours Hackathon By ANITS",
       "detail": "Developed a Privacy-First AI-Powered Credit Scoring Banking MVP at the ANITS Hackathon, leveraging Machine Learning and Artificial Intelligence to assess creditworthiness and generate intelligent credit insights while prioritizing user data privacy, secure processing, and responsible financial decision-making.",
       "kind": "achievement",
+      "featured": false,
       "certificateUrl": "https://drive.google.com/file/d/16_AZcg6oQO8C1dbtA2t0WkoJI06qqpIj/view?usp=sharing",
-      "featured": false
+      "title": "National Level 24 Hours Hackathon By ANITS",
+      "year": "January 5th and 6th"
     },
     {
-      "year": "2026",
-      "title": "Build Battle Organized by Frontend Arena",
-      "detail": "Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop",
       "kind": "achievement",
+      "year": "2026",
+      "detail": "Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop",
+      "featured": false,
       "certificateUrl": "https://d8it4huxumps7.cloudfront.net/lambda-pdfs/certificate-images/188496c0-1eac-4a86-83a7-c9d53e6cfd8d.pdf",
-      "featured": false
+      "title": "Build Battle Organized by Frontend Arena"
     }
   ],
   "skills": [
@@ -152,18 +160,18 @@
     "fileName": "Vikash-Thyadi-Resume.pdf"
   },
   "contact": {
-    "headingLine1": "Let's Work",
-    "subtext": "Have a project in mind, or just want to say hello? I'm always open to discussing new ideas and opportunities.",
-    "githubText": "GitHub →",
-    "linkedinText": "LinkedIn →",
     "githubUrl": "https://github.com/vikash11004",
+    "subtext": "Have a project in mind, or just want to say hello? I'm always open to discussing new ideas and opportunities.",
+    "headingLine1": "Let's Work",
+    "web3formsKey": "",
+    "linkedinText": "LinkedIn →",
     "linkedinUrl": "https://www.linkedin.com/in/vikashthyadi/",
     "recipientEmail": "",
-    "instagramText": "Instagram →",
     "sectionLabel": "Get In Touch",
-    "web3formsKey": "",
+    "instagramUrl": "https://www.instagram.com/vikash.thyadi/",
     "headingLine2": "Together",
-    "instagramUrl": "https://www.instagram.com/vikash.thyadi/"
+    "instagramText": "Instagram →",
+    "githubText": "GitHub →"
   },
   "projects": [
     {
@@ -251,8 +259,8 @@
       "readme_markdown": "# F1 PREDICT — Formula 1 Prediction League\n\nWelcome to **F1 PREDICT**, a Formula 1 Prediction League application. Predict the finishing order of every Grand Prix session, earn points, and compete on the season leaderboard.\n\n## Features\n\n- **Dashboard**: View upcoming races, recent results, and your prediction status.\n- **Races**: Browse the calendar, see session times, and access prediction builders.\n- **Prediction Builder**: Drag and drop drivers to build your predicted grid for Qualifying, Sprint, and Race sessions.\n- **Leaderboard**: Compete with other players and track your points across the season.\n- **Global Chat**: Talk with other players in real-time.\n\n## Tech Stack\n\nThis project is a client-side web application built with:\n- **HTML5** & **CSS3** (Custom properties, animations, and responsive layouts)\n- **Vanilla JavaScript** (ES6 modules for routing and UI logic)\n- **SheetJS** (Excel Export capabilities)\n- **Firebase** (Assumed for authentication and data, based on common structure)\n\n## Setup & Usage\n\nTo run the application locally:\n\n1. Clone this repository.\n2. Serve the directory using a local web server (e.g., using Python's `http.server`, Live Server extension in VS Code, or `npm` packages like `serve`).\n   ```bash\n   # Example using Python\n   python -m http.server 8000\n   ```\n3. Open your browser and navigate to `http://localhost:8000`.\n\n## Project Structure\n\n- `index.html`: The main entry point and app shell.\n- `/styles/`: Contains all CSS files (`base.css`, `components.css`, `layout.css`, `animations.css`).\n- `/js/`: Contains JavaScript modules handling authentication, dashboard, races, predictions, leaderboard, and UI routing."
     },
     {
-      "slug": "f1-prediction-leauge",
-      "title": "F1 Prediction Leauge",
+      "slug": "f1-prediction-league",
+      "title": "F1 Prediction League",
       "role": "Solo Contributor",
       "year": 2026,
       "category": "web",
@@ -392,7 +400,7 @@
       "screenshot_urls": [
         "assets/projects/finpath/1.png"
       ],
-      "readme_markdown": "# 🏦 FinPath AI\n\n**Regulatory-Aware Financial Navigation System with RAG-Powered Chatbot**\n\nFinPath AI simplifies complex banking and financial processes into clear, structured, step-by-step guidance. It is powered by a Retrieval-Augmented Generation (RAG) pipeline using FAISS vector search and Llama 3 via Groq.\n\n---\n\n## Features\n\n- **RAG Pipeline** — Retrieves relevant knowledge chunks from locally stored financial process documents using FAISS + Sentence Transformers.\n- **Structured Responses** — Every answer follows a consistent format: Overview, Step-by-Step Process, Required Documents, Eligibility, Timeline, and Common Mistakes.\n- **Context-Grounded** — Responses are based ONLY on the retrieved knowledge base. No hallucination.\n- **Streaming Chat** — Real-time token streaming for a responsive chat experience.\n- **Product-Aware** — Users select a financial product (Savings Account, Personal Loan, KYC) to scope their queries.\n- **Profile-Aware** — Supports Salaried, Self-Employed, and Student user profiles.\n- **Suggested Actions** — Quick-action buttons for common follow-up queries.\n\n---\n\n## Tech Stack\n\n| Component         | Technology                              |\n| ----------------- | --------------------------------------- |\n| Frontend          | Streamlit                               |\n| Vector Database   | FAISS (faiss-cpu)                       |\n| Embeddings        | sentence-transformers/all-MiniLM-L6-v2  |\n| LLM               | Llama 3 70B (via Groq API)              |\n| Framework         | LangChain                               |\n| Language          | Python 3.10+                            |\n\n---\n\n## Project Structure\n\n```\nfinpath_ai/\n├── app.py                 # Streamlit frontend\n├── rag_pipeline.py        # RAG: load, chunk, embed, index, retrieve\n├── llm_service.py         # LLM service layer (Groq API + system prompt)\n├── data/\n│   ├── savings_account.txt\n│   ├── personal_loan.txt\n│   └── kyc.txt\n├── faiss_index/           # Auto-generated FAISS index files\n├── .env                   # API key configuration\n├── requirements.txt\n└── README.md\n```\n\n---\n\n## Quick Start\n\n### 1. Clone & Navigate\n\n```bash\ncd finpath_ai\n```\n\n### 2. Create Virtual Environment (Recommended)\n\n```bash\npython -m venv venv\nvenv\\Scripts\\activate        # Windows\n# source venv/bin/activate   # macOS/Linux\n```\n\n### 3. Install Dependencies\n\n```bash\npip install -r requirements.txt\n```\n\n### 4. Configure API Key\n\nGet a **free** Groq API key from [https://console.groq.com](https://console.groq.com).\n\nEdit the `.env` file:\n\n```env\nGROQ_API_KEY=gsk_your_actual_key_here\n```\n\n### 5. Run the Application\n\n```bash\nstreamlit run app.py\n```\n\nThe app will open at `http://localhost:8501`.\n\n---\n\n## How It Works\n\n```\nUser Question\n      │\n      ▼\n┌─────────────┐\n│  Product +   │\n│  Query       │\n│  Enrichment  │\n└──────┬──────┘\n       │\n       ▼\n┌─────────────┐      ┌──────────────┐\n│   FAISS      │◄────│  Knowledge   │\n│   Vector     │     │  Base (.txt) │\n│   Search     │     └──────────────┘\n└──────┬──────┘\n       │ Top-4 Chunks\n       ▼\n┌─────────────┐\n│  System      │\n│  Prompt +    │\n│  Context +   │\n│  User Query  │\n└──────┬──────┘\n       │\n       ▼\n┌─────────────┐\n│  Llama 3     │\n│  (via Groq)  │\n└──────┬──────┘\n       │\n       ▼\n  Structured Response\n```\n\n1. User selects a financial product and asks a question.\n2. The query is enriched with product context and sent to FAISS.\n3. Top 4 relevant knowledge chunks are retrieved.\n4. Chunks are injected into the system prompt alongside the user question.\n5. Llama 3 generates a structured, context-grounded response.\n6. Response is streamed to the Streamlit chat interface.\n\n---\n\n## Knowledge Base\n\nAdd new financial products by creating `.txt` files in the `data/` directory following this format:\n\n```\nProduct: [Product Name]\n\nOverview:\n...\n\nEligibility Criteria:\n...\n\nRequired Documents:\n...\n\nStep-by-Step Process:\n1.\n2.\n3.\n\nTimeline:\n...\n\nCommon Rejection Reasons:\n...\n```\n\nAfter adding new files, **delete the `faiss_index/` folder** and restart the app to rebuild the index.\n\n---\n\n## Configuration\n\nAll configuration is managed via the `.env` file:\n\n| Variable          | Default              | Description                     |\n| ----------------- | -------------------- | ------------------------------- |\n| `GROQ_API_KEY`    | *(required)*         | Your Groq API key               |\n| `LLM_MODEL`       | `llama3-70b-8192`    | Groq model identifier           |\n| `LLM_TEMPERATURE` | `0.2`                | Response creativity (0.0–1.0)   |\n| `LLM_MAX_TOKENS`  | `1024`               | Max tokens in response          |\n\n---\n\n## License\n\nThis project is for educational and demonstration purposes.\n\n---\n\n*Built with precision for the intersection of AI and financial services.*"
+      "readme_markdown": "# FinPath AI\n\nA local dashboard for Indian banking questions, bank-specific process guides and saved conversations. The interface, artwork, search index and reviewed content ship with the application.\n\n## Run\n\nOn Windows, double-click **Start FinPath.cmd** with Python 3.10 or newer installed. It opens the dashboard in your browser. Keep the launcher window open while using the app.\n\nFrom this directory on any platform:\n\n```sh\npython app.py --open\n```\n\nThe default address is [Open FinPath](http://127.0.0.1:8765). Use `--port 9000` to choose another local port. With `--open`, the launcher can choose a free port if the requested one is occupied. No package installation or model download is required.\n\n## Workspace\n\n- **Dashboard** opens the assistant, directory, topic collections and your recent chats.\n- **Bank directory** covers the 12 public-sector and 21 domestic private-sector banks in the RBI directory, plus AU, Equitas, Ujjivan, DBS India, HSBC India and Standard Chartered India. Each profile links to its official sources.\n- **Process library** covers accounts and KYC, deposits and savings, payments, cards and digital banking, loans, service issues, NRI and forex, and business banking. Bank-specific coverage varies by product.\n- **AI assistant** accepts a bank in the question or the bank selector. Follow-up questions use the current conversation. The source chips open the underlying official material.\n- **Chat history** lets you search and reopen saved threads. Conversation settings let you rename, archive or restore a chat. Export a conversation as JSON from its chat header. Ctrl/Cmd K searches banks, guides and chats together.\n\n## Knowledge and answers\n\nThe November 24, 2026 edition contains curated summaries of bank documents and official guidance. Bank names and classifications were checked against the [RBI bank directory](https://rbi.org.in/scripts/banklinks.aspx). Each guide includes its own source. Pricing and terms can change after review. For deposit rate questions the assistant links to the issuer so the user can select the right tenure, customer type and effective date.\n\n`data/banks.json` contains bank profiles and issuer-specific guides. `data/processes.json` contains wider process guides and worked bank examples. The local relevance index rebuilds in memory on startup. To update coverage, edit the records, review the linked sources, update the review date in `rag_pipeline.py` and restart. Earlier unsourced text files are retained for reference and excluded from retrieval.\n\nLibrary answers work offline. To enable synthesis through Groq, configure `GROQ_API_KEY` in a local `.env` file or environment variable. `LLM_MODEL`, `LLM_TEMPERATURE` and `LLM_MAX_TOKENS` are optional. When enabled, Groq receives the question, matching evidence and up to five previous exchanges from that chat. If the service is unavailable, FinPath returns a labelled library answer. Set `FINPATH_OFFLINE=1` in the process environment to force local answering.\n\n## Conversation storage\n\nSQLite stores completed questionâ€“answer pairs and source snapshots in `var/workspace.sqlite3`. The persistent, HTTP-only workspace cookie associates a browser profile with its conversations. Use the same browser profile and hostname when returning. Clearing the cookie loses browser access to that workspace. Set `FINPATH_DB` to choose a different database location. The server binds to loopback for local use.\n\nRun the regression checks from this directory with `python -m unittest discover -s tests`."
     },
     {
       "slug": "flowfin",

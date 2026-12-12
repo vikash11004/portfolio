@@ -78,25 +78,40 @@ async function syncFallbackFiles() {
     console.error('Could not find DEFAULT_SITE_CONTENT range in script.js');
   }
 
-  // 2b. Keep index.html hero image and preload tag in sync
+  // 2b. Keep index.html hero image, logo image, and preload tags in sync
   const indexPath = path.join(rootDir, 'index.html');
-  if (fs.existsSync(indexPath) && liveContent?.hero?.imageUrl) {
+  if (fs.existsSync(indexPath)) {
     let indexHtml = fs.readFileSync(indexPath, 'utf-8');
-    const heroUrl = liveContent.hero.imageUrl.includes('cloudinary.com') && !liveContent.hero.imageUrl.includes('/upload/f_auto')
-      ? liveContent.hero.imageUrl.replace('/upload/', '/upload/f_auto,q_auto,w_1200/')
-      : liveContent.hero.imageUrl;
-    indexHtml = indexHtml.replace(
-      /<img src="[^"]*" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage"[^>]*>/,
-      `<img src="${heroUrl}" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">`
-    );
-    if (indexHtml.includes('id="heroImagePreload"')) {
+    if (liveContent?.hero?.imageUrl) {
+      const heroUrl = liveContent.hero.imageUrl.includes('cloudinary.com') && !liveContent.hero.imageUrl.includes('/upload/f_auto')
+        ? liveContent.hero.imageUrl.replace('/upload/', '/upload/f_auto,q_auto,w_1200/')
+        : liveContent.hero.imageUrl;
       indexHtml = indexHtml.replace(
-        /<link rel="preload" as="image" id="heroImagePreload" href="[^"]*" fetchpriority="high">/,
-        `<link rel="preload" as="image" id="heroImagePreload" href="${heroUrl}" fetchpriority="high">`
+        /<img src="[^"]*" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage"[^>]*>/,
+        `<img src="${heroUrl}" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">`
       );
+      if (indexHtml.includes('id="heroImagePreload"')) {
+        indexHtml = indexHtml.replace(
+          /<link rel="preload" as="image" id="heroImagePreload" href="[^"]*" fetchpriority="high">/,
+          `<link rel="preload" as="image" id="heroImagePreload" href="${heroUrl}" fetchpriority="high">`
+        );
+      }
+    }
+    if (liveContent?.brand?.logoUrl) {
+      const logoUrl = liveContent.brand.logoUrl;
+      indexHtml = indexHtml.replace(
+        /<img class="navbar__logo-image" id="siteLogoImage" src="[^"]*"[^>]*>/,
+        `<img class="navbar__logo-image" id="siteLogoImage" src="${logoUrl}" alt="${liveContent.brand.name || 'Vikash Thyadi'}" onerror="this.onerror=null;this.src='assets/images/logo1.png'">`
+      );
+      if (indexHtml.includes('id="siteLogoPreload"')) {
+        indexHtml = indexHtml.replace(
+          /<link rel="preload" as="image" id="siteLogoPreload" href="[^"]*" fetchpriority="high">/,
+          `<link rel="preload" as="image" id="siteLogoPreload" href="${logoUrl}" fetchpriority="high">`
+        );
+      }
     }
     fs.writeFileSync(indexPath, indexHtml, 'utf-8');
-    console.log('Updated hero image and preload tag in index.html.');
+    console.log('Updated hero image, logo image, and preload tags in index.html.');
   }
 
   // 3. Update knowledge-base.json with comprehensive master schema

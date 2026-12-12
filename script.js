@@ -23,35 +23,148 @@ const SITE_CONTENT_ROW_ID = 'portfolio_site';
 const SITE_CONTENT_SYNC_KEY = 'portfolio-site-content-sync';
 
 const DEFAULT_SITE_CONTENT = {
-  "aiConfig": {
-    "groqModel": "llama-3.3-70b-versatile",
-    "provider": "proxy",
-    "customEndpoint": "",
-    "geminiApiKey": "",
-    "proxyUrl": "https://gven-ai-proxy.vikashthyadi1104.workers.dev/",
-    "groqApiKey": "",
-    "customModel": "",
-    "customApiKey": "",
-    "openrouterApiKey": ""
+  "about": {
+    "learningTitle": "Education & Experience",
+    "careerTitle": "Certifications & Achievements",
+    "headingLine2": "Experience",
+    "imageUrl": "assets/images/about.jpeg",
+    "bio": "I love to build software with a focus on functionality, simplicity, and design. I'm always exploring new technologies and finding better ways to solve problems.",
+    "educationItems": [
+      {
+        "title": "B.Tech in Computer Science & Engineering (Data Science)",
+        "kind": "education",
+        "certificateUrl": "",
+        "year": "2023 — Present",
+        "detail": "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh<br>CGPA: 7.97",
+        "featured": true
+      },
+      {
+        "featured": true,
+        "certificateUrl": "https://drive.google.com/file/d/1sxJ8pw28dDIM0fBKchDZIfwGtgN7CjlY/view?usp=sharing",
+        "detail": "Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.",
+        "year": "March 2026 - July 2026",
+        "title": "Service Now Internship by Smart Bridge",
+        "kind": "experience"
+      },
+      {
+        "detail": "ServiceNow Certified System Administrator (CSA) and Certified Application Developer (CAD) with expertise in platform administration, application development, scripting, ITSM, business rules, client scripts, and workflow automation.",
+        "title": "Service Now CSA and CAD",
+        "kind": "certification",
+        "featured": true,
+        "certificateUrl": "https://www.credly.com/users/23a51a4459-vikash-thyadi",
+        "year": "2026"
+      },
+      {
+        "kind": "certification",
+        "certificateUrl": "https://drive.google.com/file/d/1pUU2QEJ0vQbOpBCiGzTo6VvW1lk3nPFJ/view?usp=drive_link",
+        "detail": "Completed the Java Full Stack TalentNext Course by Wipro, gaining knowledge of Java programming, object-oriented concepts, backend development, frontend technologies, database management, and full-stack application development.",
+        "featured": true,
+        "year": "July 2026 - October 2026",
+        "title": "Java Full Stack TalentNext Course By Wipro"
+      },
+      {
+        "kind": "certification",
+        "certificateUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs60/Course/NPTEL25CS60S43240072301211041.pdf",
+        "detail": "Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.",
+        "featured": false,
+        "year": "2025",
+        "title": "NPTEL- Python For Data Science"
+      },
+      {
+        "detail": "Completed NPTEL certification in Introduction to Large Language Models (LLMs), covering LLM fundamentals, architecture, training, applications, and generative AI concepts.",
+        "kind": "certification",
+        "certificateUrl": "https://beta.nptel.ac.in/verify/NOC-WPQY-JR6N-AF5EQ",
+        "featured": true,
+        "year": "2026",
+        "title": "NPTEL - Introduction to Large Language Models(LLMs)"
+      },
+      {
+        "featured": false,
+        "title": "Geeks For Geeks - Data Structures and Algorithms and MERN",
+        "kind": "certification",
+        "year": "2026",
+        "detail": "Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.",
+        "certificateUrl": "https://media.geeksforgeeks.org/courses/certificates/195145b1c5994e76cd22e52e66dc76b4.pdf"
+      },
+      {
+        "title": "YUVA AI For All - Futureskills Prime and nasscomm",
+        "year": "July 2026",
+        "kind": "certification",
+        "detail": "Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.",
+        "certificateUrl": "https://drive.google.com/file/d/17Ou9icCaKkRSCGWBTfBn5YL-IIw_F3-y/view?usp=sharing",
+        "featured": false
+      },
+      {
+        "featured": false,
+        "certificateUrl": "https://drive.google.com/drive/folders/197HdnOedh4cjzu4LrfwFLy7oxLuSHmt3?usp=drive_link",
+        "title": "Web Development Certifications",
+        "kind": "certification",
+        "detail": "This Here Contains Certifications of Different Courses",
+        "year": "2025 and 2026"
+      },
+      {
+        "detail": "Secured 2nd place in the 24-Hours Webathon Using AI, organized by the Department of Computer Science and Engineering (Data Science) at AITAM. Built Xpenso - A Expense Tracker",
+        "title": "24 Hours Hackathon on Web In AITAM",
+        "year": "7th and 8th February 2026",
+        "kind": "achievement",
+        "featured": true,
+        "certificateUrl": "https://drive.google.com/file/d/1GM33anPdiQjF11bqANKPSaq9FjifCIWm/view?usp=drive_link"
+      },
+      {
+        "certificateUrl": "https://drive.google.com/file/d/1jHLNE2wibUxKqcH21g_WsBWNIErT92-4/view?usp=sharing",
+        "detail": "Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.",
+        "title": "V Cube Software Solutions Pvt. Ltd",
+        "year": "28th February",
+        "featured": true,
+        "kind": "achievement"
+      },
+      {
+        "kind": "achievement",
+        "featured": true,
+        "year": "2026",
+        "detail": "Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.",
+        "title": "OpenAI Codex Hackathon",
+        "certificateUrl": "https://namastedev.com/openai-namastedev-hackathon/certificate/BAAFA908192DD41C22BC8118"
+      },
+      {
+        "detail": "Developed a Privacy-First AI-Powered Credit Scoring Banking MVP at the ANITS Hackathon, leveraging Machine Learning and Artificial Intelligence to assess creditworthiness and generate intelligent credit insights while prioritizing user data privacy, secure processing, and responsible financial decision-making.",
+        "kind": "achievement",
+        "featured": false,
+        "certificateUrl": "https://drive.google.com/file/d/16_AZcg6oQO8C1dbtA2t0WkoJI06qqpIj/view?usp=sharing",
+        "title": "National Level 24 Hours Hackathon By ANITS",
+        "year": "January 5th and 6th"
+      },
+      {
+        "kind": "achievement",
+        "year": "2026",
+        "detail": "Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop",
+        "featured": false,
+        "certificateUrl": "https://d8it4huxumps7.cloudfront.net/lambda-pdfs/certificate-images/188496c0-1eac-4a86-83a7-c9d53e6cfd8d.pdf",
+        "title": "Build Battle Organized by Frontend Arena"
+      }
+    ],
+    "imageAlt": "Vikash working at desk",
+    "headingLine1": "Education &",
+    "careerLabel": "Professional Journey",
+    "sectionLabel": "Background"
   },
   "contact": {
-    "headingLine1": "Let's Work",
-    "subtext": "Have a project in mind, or just want to say hello? I'm always open to discussing new ideas and opportunities.",
-    "githubText": "GitHub →",
-    "linkedinText": "LinkedIn →",
     "githubUrl": "https://github.com/vikash11004",
+    "subtext": "Have a project in mind, or just want to say hello? I'm always open to discussing new ideas and opportunities.",
+    "headingLine1": "Let's Work",
+    "web3formsKey": "",
+    "linkedinText": "LinkedIn →",
     "linkedinUrl": "https://www.linkedin.com/in/vikashthyadi/",
     "recipientEmail": "",
-    "instagramText": "Instagram →",
     "sectionLabel": "Get In Touch",
-    "web3formsKey": "",
+    "instagramUrl": "https://www.instagram.com/vikash.thyadi/",
     "headingLine2": "Together",
-    "instagramUrl": "https://www.instagram.com/vikash.thyadi/"
+    "instagramText": "Instagram →",
+    "githubText": "GitHub →"
   },
   "skills": {
-    "resumeButtonText": "Download Resume",
-    "headingLine1": "Tools & Technologies",
     "sectionLabel": "Capabilities",
+    "headingLine2": "I Work With",
     "items": [
       "JavaScript",
       "TypeScript",
@@ -80,172 +193,67 @@ const DEFAULT_SITE_CONTENT = {
       "Vercel",
       "Linux"
     ],
-    "headingLine2": "I Work With"
-  },
-  "seo": {
-    "faviconEmoji": "⚡",
-    "homeTitle": "Vikash Thyadi — Portfolio",
-    "detailTitleTemplate": "{project} — Vikash Thyadi",
-    "projectsTitle": "Projects — Vikash Thyadi",
-    "description": "Vikash Thyadi — Developer & Designer. A refined brutalist portfolio showcasing projects, skills, and creative work.",
-    "themeColor": "#2A2529"
-  },
-  "navbar": {
-    "homeLabel": "Home",
-    "contactLabel": "Contact",
-    "projectsLabel": "Projects"
-  },
-  "footer": {
-    "backToTopLabel": "↑ Back to Top",
-    "copyright": "© 2026 Vikash Thyadi. All rights reserved."
-  },
-  "hero": {
-    "titleLine2": "Thyadi",
-    "imageUrl": "https://res.cloudinary.com/ucebpoei/image/upload/v1794061596/portfolio/wyj49gpobupba1ljmowh.png",
-    "label": "Developer & Designer",
-    "scrollCueText": "About Me",
-    "imageAlt": "Vikash Thyadi — Portrait",
-    "subtitle": "Highly motivated and curious engineering student.",
-    "primaryButtonText": "View Work",
-    "secondaryButtonText": "Download Resume",
-    "statementLine1": "Thoughtful code.",
-    "statementLine2": "Meaningful experiences.",
-    "titleLine1": "Vikash"
-  },
-  "brand": {
-    "logoUrl": "assets/images/logo1.png",
-    "resumeUrl": "https://res.cloudinary.com/ucebpoei/image/upload/v1790170808/portfolio/eibnyyt4dli6txy1pthf.pdf",
-    "resumeFileName": "Vikash-Thyadi-Resume.pdf",
-    "name": "Vikash Thyadi"
+    "headingLine1": "Tools & Technologies",
+    "resumeButtonText": "Download Resume"
   },
   "projectsPreview": {
     "titleLine1": "Featured",
-    "ctaText": "See All Projects",
+    "titleLine2": "Projects",
     "sectionLabel": "Selected Work",
-    "titleLine2": "Projects"
+    "ctaText": "See All Projects"
   },
-  "about": {
-    "learningTitle": "Education & Experience",
-    "bio": "I'm a developer and designer who believes great software should feel inevitable intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces.",
-    "careerLabel": "Professional Journey",
-    "sectionLabel": "Background",
-    "headingLine2": "Experience",
-    "imageUrl": "assets/images/about.jpeg",
-    "headingLine1": "Education &",
-    "educationItems": [
-      {
-        "year": "2023 — Present",
-        "title": "B.Tech in Computer Science & Engineering (Data Science)",
-        "detail": "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh<br>CGPA: 7.99",
-        "kind": "education",
-        "certificateUrl": "",
-        "featured": true
-      },
-      {
-        "year": "March 2026 - July 2026",
-        "title": "Service Now Internship by Smart Bridge",
-        "detail": "Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.",
-        "kind": "experience",
-        "certificateUrl": "https://drive.google.com/file/d/1sxJ8pw28dDIM0fBKchDZIfwGtgN7CjlY/view?usp=sharing",
-        "featured": true
-      },
-      {
-        "year": "2026",
-        "title": "Service Now CSA and CAD",
-        "detail": "ServiceNow Certified System Administrator (CSA) and Certified Application Developer (CAD) with expertise in platform administration, application development, scripting, ITSM, business rules, client scripts, and workflow automation.",
-        "kind": "certification",
-        "certificateUrl": "https://www.credly.com/users/23a51a4459-vikash-thyadi",
-        "featured": true
-      },
-      {
-        "year": "2025",
-        "title": "NPTEL- Python For Data Science",
-        "detail": "Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.",
-        "kind": "certification",
-        "certificateUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs60/Course/NPTEL25CS60S43240072301211041.pdf",
-        "featured": true
-      },
-      {
-        "year": "2026",
-        "title": "NPTEL - Introduction to Large Language Models(LLMs)",
-        "detail": "Completed NPTEL certification in Introduction to Large Language Models (LLMs), covering LLM fundamentals, architecture, training, applications, and generative AI concepts.",
-        "kind": "certification",
-        "certificateUrl": "https://beta.nptel.ac.in/verify/NOC-WPQY-JR6N-AF5EQ",
-        "featured": true
-      },
-      {
-        "year": "2026",
-        "title": "Geeks For Geeks - Data Structures and Algorithms and MERN",
-        "detail": "Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.",
-        "kind": "certification",
-        "certificateUrl": "https://media.geeksforgeeks.org/courses/certificates/195145b1c5994e76cd22e52e66dc76b4.pdf",
-        "featured": false
-      },
-      {
-        "year": "July 2026",
-        "title": "YUVA AI For All - Futureskills Prime and nasscomm",
-        "detail": "Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.",
-        "kind": "certification",
-        "certificateUrl": "https://drive.google.com/file/d/17Ou9icCaKkRSCGWBTfBn5YL-IIw_F3-y/view?usp=sharing",
-        "featured": false
-      },
-      {
-        "year": "2025 and 2026",
-        "title": "Web Development Certifications",
-        "detail": "This Here Contains Certifications of Different Courses",
-        "kind": "certification",
-        "certificateUrl": "https://drive.google.com/drive/folders/197HdnOedh4cjzu4LrfwFLy7oxLuSHmt3?usp=drive_link",
-        "featured": false
-      },
-      {
-        "year": "7th and 8th February 2026",
-        "title": "24 Hours Hackathon on Web In AITAM",
-        "detail": "Secured 2nd place in the 24-Hours Webathon Using AI, organized by the Department of Computer Science and Engineering (Data Science) at AITAM. Built Xpenso - A Expense Tracker",
-        "kind": "achievement",
-        "certificateUrl": "https://drive.google.com/file/d/1GM33anPdiQjF11bqANKPSaq9FjifCIWm/view?usp=drive_link",
-        "featured": true
-      },
-      {
-        "year": "28th February",
-        "title": "V Cube Software Solutions Pvt. Ltd",
-        "detail": "Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.",
-        "kind": "achievement",
-        "certificateUrl": "https://drive.google.com/file/d/1jHLNE2wibUxKqcH21g_WsBWNIErT92-4/view?usp=sharing",
-        "featured": true
-      },
-      {
-        "year": "2026",
-        "title": "OpenAI Codex Hackathon",
-        "detail": "Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.",
-        "kind": "achievement",
-        "certificateUrl": "https://namastedev.com/openai-namastedev-hackathon/certificate/BAAFA908192DD41C22BC8118",
-        "featured": true
-      },
-      {
-        "year": "January 5th and 6th",
-        "title": "National Level 24 Hours Hackathon By ANITS",
-        "detail": "Developed a Privacy-First AI-Powered Credit Scoring Banking MVP at the ANITS Hackathon, leveraging Machine Learning and Artificial Intelligence to assess creditworthiness and generate intelligent credit insights while prioritizing user data privacy, secure processing, and responsible financial decision-making.",
-        "kind": "achievement",
-        "certificateUrl": "https://drive.google.com/file/d/16_AZcg6oQO8C1dbtA2t0WkoJI06qqpIj/view?usp=sharing",
-        "featured": false
-      },
-      {
-        "year": "2026",
-        "title": "Build Battle Organized by Frontend Arena",
-        "detail": "Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop",
-        "kind": "achievement",
-        "certificateUrl": "https://d8it4huxumps7.cloudfront.net/lambda-pdfs/certificate-images/188496c0-1eac-4a86-83a7-c9d53e6cfd8d.pdf",
-        "featured": false
-      }
-    ],
-    "careerTitle": "Certifications & Achievements",
-    "imageAlt": "Vikash working at desk"
+  "aiConfig": {
+    "customEndpoint": "",
+    "openrouterApiKey": "",
+    "customModel": "",
+    "proxyUrl": "https://gven-ai-proxy.vikashthyadi1104.workers.dev/",
+    "groqModel": "llama-3.3-70b-versatile",
+    "provider": "proxy",
+    "groqApiKey": "",
+    "customApiKey": "",
+    "geminiApiKey": ""
+  },
+  "seo": {
+    "homeTitle": "Vikash Thyadi — Portfolio",
+    "description": "Vikash Thyadi — Developer & Designer. A refined brutalist portfolio showcasing projects, skills, and creative work.",
+    "detailTitleTemplate": "{project} — Vikash Thyadi",
+    "themeColor": "#2A2529",
+    "projectsTitle": "Projects — Vikash Thyadi",
+    "faviconEmoji": "⚡"
+  },
+  "brand": {
+    "resumeUrl": "https://res.cloudinary.com/ucebpoei/image/upload/v1790170808/portfolio/eibnyyt4dli6txy1pthf.pdf",
+    "resumeFileName": "Vikash-Thyadi-Resume.pdf",
+    "logoUrl": "https://res.cloudinary.com/ucebpoei/image/upload/v1797085856/portfolio/kkm99sdvo1wobu6yhl5h.png",
+    "name": "Vikash Thyadi"
+  },
+  "navbar": {
+    "contactLabel": "Contact",
+    "projectsLabel": "Projects",
+    "homeLabel": "Home"
   },
   "projectsPage": {
-    "sectionLabel": "Archive",
-    "subtitle": "A collection of work spanning web applications, design systems, creative coding, and open-source contributions.",
+    "titleLine1": "All",
     "titleLine2": "Projects",
-    "titleLine1": "All"
+    "subtitle": "A collection of work spanning web applications, design systems, creative coding, and open-source contributions.",
+    "sectionLabel": "Archive"
+  },
+  "hero": {
+    "secondaryButtonText": "Download Resume",
+    "titleLine1": "Vikash",
+    "titleLine2": "Thyadi",
+    "primaryButtonText": "View Work",
+    "statementLine1": "Data Science & AI",
+    "imageAlt": "Vikash Thyadi — Portrait",
+    "scrollCueText": "About Me",
+    "label": "Developer & Designer",
+    "statementLine2": "Software Development",
+    "subtitle": "Computer Science student specializing in Data Science, with interests in software development, AI and enterprise applications.",
+    "imageUrl": "https://res.cloudinary.com/ucebpoei/image/upload/v1797085816/portfolio/repmysqtwbswefq3jbyx.gif"
+  },
+  "footer": {
+    "copyright": "© 2026 Vikash Thyadi. All rights reserved.",
+    "backToTopLabel": "↑ Back to Top"
   }
 };
 
@@ -495,6 +503,12 @@ function startLiveSync() {
       if (snap.exists) {
         const data = snap.data() || {};
         siteContentState = deepMerge(DEFAULT_SITE_CONTENT, data.content || {});
+        try {
+          localStorage.setItem(SITE_CONTENT_SYNC_KEY, JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            content: siteContentState
+          }));
+        } catch (_) { }
       } else {
         siteContentState = deepMerge(DEFAULT_SITE_CONTENT, {});
       }

@@ -11,12 +11,12 @@
 - **Name**: Vikash Thyadi
 - **Title**: Developer & Designer
 - **Location**: Andhra Pradesh, India
-- **Bio**: I'm a developer and designer who believes great software should feel inevitable intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces.
+- **Bio**: I love to build software with a focus on functionality, simplicity, and design. I'm always exploring new technologies and finding better ways to solve problems.
 
 ## 2. Education & Milestones
 ### 1. 2023 — Present: B.Tech in Computer Science & Engineering (Data Science)
 Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh
-CGPA: 7.99
+CGPA: 7.97
 
 ### 2. March 2026 - July 2026: Service Now Internship by Smart Bridge
 Successfully completed the LastMile Program – ServiceNow Administrator & Developer Skills, demonstrating applied skills through hands-on exercises and a capstone project.
@@ -24,34 +24,37 @@ Successfully completed the LastMile Program – ServiceNow Administrator & Devel
 ### 3. 2026: Service Now CSA and CAD
 ServiceNow Certified System Administrator (CSA) and Certified Application Developer (CAD) with expertise in platform administration, application development, scripting, ITSM, business rules, client scripts, and workflow automation.
 
-### 4. 2025: NPTEL- Python For Data Science
+### 4. July 2026 - October 2026: Java Full Stack TalentNext Course By Wipro
+Completed the Java Full Stack TalentNext Course by Wipro, gaining knowledge of Java programming, object-oriented concepts, backend development, frontend technologies, database management, and full-stack application development.
+
+### 5. 2025: NPTEL- Python For Data Science
 Completed NPTEL certification in Python for Data Science, covering Python programming, data manipulation, analysis, and foundational data science concepts.
 
-### 5. 2026: NPTEL - Introduction to Large Language Models(LLMs)
+### 6. 2026: NPTEL - Introduction to Large Language Models(LLMs)
 Completed NPTEL certification in Introduction to Large Language Models (LLMs), covering LLM fundamentals, architecture, training, applications, and generative AI concepts.
 
-### 6. 2026: Geeks For Geeks - Data Structures and Algorithms and MERN
+### 7. 2026: Geeks For Geeks - Data Structures and Algorithms and MERN
 Completed GeeksforGeeks training in Data Structures & Algorithms (DSA) and MERN Stack Development, covering problem-solving, core data structures, algorithms, and full-stack web development using MongoDB, Express.js, React.js, and Node.js.
 
-### 7. July 2026: YUVA AI For All - Futureskills Prime and nasscomm
+### 8. July 2026: YUVA AI For All - Futureskills Prime and nasscomm
 Completed the NASSCOM Yuva AI for All program, gaining foundational knowledge of Artificial Intelligence, Machine Learning, Generative AI, and their real-world applications.
 
-### 8. 2025 and 2026: Web Development Certifications
+### 9. 2025 and 2026: Web Development Certifications
 This Here Contains Certifications of Different Courses
 
-### 9. 7th and 8th February 2026: 24 Hours Hackathon on Web In AITAM
+### 10. 7th and 8th February 2026: 24 Hours Hackathon on Web In AITAM
 Secured 2nd place in the 24-Hours Webathon Using AI, organized by the Department of Computer Science and Engineering (Data Science) at AITAM. Built Xpenso - A Expense Tracker
 
-### 10. 28th February: V Cube Software Solutions Pvt. Ltd
+### 11. 28th February: V Cube Software Solutions Pvt. Ltd
 Won a Medal in This Hackathon where we developed a RAG-based Financial and Banking Application during training at VCube, leveraging Retrieval-Augmented Generation (RAG) to provide intelligent financial information retrieval, contextual responses, and AI-powered banking assistance.
 
-### 11. 2026: OpenAI Codex Hackathon
+### 12. 2026: OpenAI Codex Hackathon
 Participated in the OpenAI Codex Hackathon, where I developed CodePrep, an AI-powered coding preparation platform designed to help users improve programming skills through intelligent practice, personalized learning, and AI-assisted problem-solving.
 
-### 12. January 5th and 6th: National Level 24 Hours Hackathon By ANITS
+### 13. January 5th and 6th: National Level 24 Hours Hackathon By ANITS
 Developed a Privacy-First AI-Powered Credit Scoring Banking MVP at the ANITS Hackathon, leveraging Machine Learning and Artificial Intelligence to assess creditworthiness and generate intelligent credit insights while prioritizing user data privacy, secure processing, and responsible financial decision-making.
 
-### 13. 2026: Build Battle Organized by Frontend Arena
+### 14. 2026: Build Battle Organized by Frontend Arena
 Participated in a Virtual Hackathon in Build Battle organized by Frontend Arena and Unstop
 
 ## 3. Skills & Technologies
@@ -278,16 +281,16 @@ To run the application locally:
 
 ---
 
-### Project 4: F1 Prediction Leauge (2026) — Solo Contributor
+### Project 4: F1 Prediction League (2026) — Solo Contributor
 
-- **Slug**: `f1-prediction-leauge`
+- **Slug**: `f1-prediction-league`
 - **Category**: web
 - **Categories**: web, oss, software
 - **Tech Stack**: Java Script, CSS, HTML, Firebase
 - **GitHub**: [https://github.com/vikash11004/f1predict](https://github.com/vikash11004/f1predict)
 - **Short Description**: This is an Extension For My F1 Predict
 
-#### Complete Project README & Documentation (`f1-prediction-leauge/README.md`)
+#### Complete Project README & Documentation (`f1-prediction-league/README.md`)
 
 # F1 PREDICT — Formula 1 Prediction League
 
@@ -787,198 +790,43 @@ bingo-multiplayer/
 
 #### Complete Project README & Documentation (`finpath/README.md`)
 
-# 🏦 FinPath AI
+# FinPath AI
 
-**Regulatory-Aware Financial Navigation System with RAG-Powered Chatbot**
+A local dashboard for Indian banking questions, bank-specific process guides and saved conversations. The interface, artwork, search index and reviewed content ship with the application.
 
-FinPath AI simplifies complex banking and financial processes into clear, structured, step-by-step guidance. It is powered by a Retrieval-Augmented Generation (RAG) pipeline using FAISS vector search and Llama 3 via Groq.
+## Run
 
----
+On Windows, double-click **Start FinPath.cmd** with Python 3.10 or newer installed. It opens the dashboard in your browser. Keep the launcher window open while using the app.
 
-## Features
+From this directory on any platform:
 
-- **RAG Pipeline** — Retrieves relevant knowledge chunks from locally stored financial process documents using FAISS + Sentence Transformers.
-- **Structured Responses** — Every answer follows a consistent format: Overview, Step-by-Step Process, Required Documents, Eligibility, Timeline, and Common Mistakes.
-- **Context-Grounded** — Responses are based ONLY on the retrieved knowledge base. No hallucination.
-- **Streaming Chat** — Real-time token streaming for a responsive chat experience.
-- **Product-Aware** — Users select a financial product (Savings Account, Personal Loan, KYC) to scope their queries.
-- **Profile-Aware** — Supports Salaried, Self-Employed, and Student user profiles.
-- **Suggested Actions** — Quick-action buttons for common follow-up queries.
-
----
-
-## Tech Stack
-
-| Component         | Technology                              |
-| ----------------- | --------------------------------------- |
-| Frontend          | Streamlit                               |
-| Vector Database   | FAISS (faiss-cpu)                       |
-| Embeddings        | sentence-transformers/all-MiniLM-L6-v2  |
-| LLM               | Llama 3 70B (via Groq API)              |
-| Framework         | LangChain                               |
-| Language          | Python 3.10+                            |
-
----
-
-## Project Structure
-
-```
-finpath_ai/
-├── app.py                 # Streamlit frontend
-├── rag_pipeline.py        # RAG: load, chunk, embed, index, retrieve
-├── llm_service.py         # LLM service layer (Groq API + system prompt)
-├── data/
-│   ├── savings_account.txt
-│   ├── personal_loan.txt
-│   └── kyc.txt
-├── faiss_index/           # Auto-generated FAISS index files
-├── .env                   # API key configuration
-├── requirements.txt
-└── README.md
+```sh
+python app.py --open
 ```
 
----
+The default address is [Open FinPath](http://127.0.0.1:8765). Use `--port 9000` to choose another local port. With `--open`, the launcher can choose a free port if the requested one is occupied. No package installation or model download is required.
 
-## Quick Start
+## Workspace
 
-### 1. Clone & Navigate
+- **Dashboard** opens the assistant, directory, topic collections and your recent chats.
+- **Bank directory** covers the 12 public-sector and 21 domestic private-sector banks in the RBI directory, plus AU, Equitas, Ujjivan, DBS India, HSBC India and Standard Chartered India. Each profile links to its official sources.
+- **Process library** covers accounts and KYC, deposits and savings, payments, cards and digital banking, loans, service issues, NRI and forex, and business banking. Bank-specific coverage varies by product.
+- **AI assistant** accepts a bank in the question or the bank selector. Follow-up questions use the current conversation. The source chips open the underlying official material.
+- **Chat history** lets you search and reopen saved threads. Conversation settings let you rename, archive or restore a chat. Export a conversation as JSON from its chat header. Ctrl/Cmd K searches banks, guides and chats together.
 
-```bash
-cd finpath_ai
-```
+## Knowledge and answers
 
-### 2. Create Virtual Environment (Recommended)
+The November 24, 2026 edition contains curated summaries of bank documents and official guidance. Bank names and classifications were checked against the [RBI bank directory](https://rbi.org.in/scripts/banklinks.aspx). Each guide includes its own source. Pricing and terms can change after review. For deposit rate questions the assistant links to the issuer so the user can select the right tenure, customer type and effective date.
 
-```bash
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS/Linux
-```
+`data/banks.json` contains bank profiles and issuer-specific guides. `data/processes.json` contains wider process guides and worked bank examples. The local relevance index rebuilds in memory on startup. To update coverage, edit the records, review the linked sources, update the review date in `rag_pipeline.py` and restart. Earlier unsourced text files are retained for reference and excluded from retrieval.
 
-### 3. Install Dependencies
+Library answers work offline. To enable synthesis through Groq, configure `GROQ_API_KEY` in a local `.env` file or environment variable. `LLM_MODEL`, `LLM_TEMPERATURE` and `LLM_MAX_TOKENS` are optional. When enabled, Groq receives the question, matching evidence and up to five previous exchanges from that chat. If the service is unavailable, FinPath returns a labelled library answer. Set `FINPATH_OFFLINE=1` in the process environment to force local answering.
 
-```bash
-pip install -r requirements.txt
-```
+## Conversation storage
 
-### 4. Configure API Key
+SQLite stores completed questionâ€“answer pairs and source snapshots in `var/workspace.sqlite3`. The persistent, HTTP-only workspace cookie associates a browser profile with its conversations. Use the same browser profile and hostname when returning. Clearing the cookie loses browser access to that workspace. Set `FINPATH_DB` to choose a different database location. The server binds to loopback for local use.
 
-Get a **free** Groq API key from [https://console.groq.com](https://console.groq.com).
-
-Edit the `.env` file:
-
-```env
-GROQ_API_KEY=gsk_your_actual_key_here
-```
-
-### 5. Run the Application
-
-```bash
-streamlit run app.py
-```
-
-The app will open at `http://localhost:8501`.
-
----
-
-## How It Works
-
-```
-User Question
-      │
-      ▼
-┌─────────────┐
-│  Product +   │
-│  Query       │
-│  Enrichment  │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────┐      ┌──────────────┐
-│   FAISS      │◄────│  Knowledge   │
-│   Vector     │     │  Base (.txt) │
-│   Search     │     └──────────────┘
-└──────┬──────┘
-       │ Top-4 Chunks
-       ▼
-┌─────────────┐
-│  System      │
-│  Prompt +    │
-│  Context +   │
-│  User Query  │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────┐
-│  Llama 3     │
-│  (via Groq)  │
-└──────┬──────┘
-       │
-       ▼
-  Structured Response
-```
-
-1. User selects a financial product and asks a question.
-2. The query is enriched with product context and sent to FAISS.
-3. Top 4 relevant knowledge chunks are retrieved.
-4. Chunks are injected into the system prompt alongside the user question.
-5. Llama 3 generates a structured, context-grounded response.
-6. Response is streamed to the Streamlit chat interface.
-
----
-
-## Knowledge Base
-
-Add new financial products by creating `.txt` files in the `data/` directory following this format:
-
-```
-Product: [Product Name]
-
-Overview:
-...
-
-Eligibility Criteria:
-...
-
-Required Documents:
-...
-
-Step-by-Step Process:
-1.
-2.
-3.
-
-Timeline:
-...
-
-Common Rejection Reasons:
-...
-```
-
-After adding new files, **delete the `faiss_index/` folder** and restart the app to rebuild the index.
-
----
-
-## Configuration
-
-All configuration is managed via the `.env` file:
-
-| Variable          | Default              | Description                     |
-| ----------------- | -------------------- | ------------------------------- |
-| `GROQ_API_KEY`    | *(required)*         | Your Groq API key               |
-| `LLM_MODEL`       | `llama3-70b-8192`    | Groq model identifier           |
-| `LLM_TEMPERATURE` | `0.2`                | Response creativity (0.0–1.0)   |
-| `LLM_MAX_TOKENS`  | `1024`               | Max tokens in response          |
-
----
-
-## License
-
-This project is for educational and demonstration purposes.
-
----
-
-*Built with precision for the intersection of AI and financial services.*
+Run the regression checks from this directory with `python -m unittest discover -s tests`.
 
 ---
 

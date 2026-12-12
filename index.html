@@ -14,7 +14,41 @@
   <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" id="siteFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-  <link rel="preload" as="image" id="heroImagePreload" href="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1794061596/portfolio/wyj49gpobupba1ljmowh.png" fetchpriority="high">
+  <link rel="preload" as="image" id="heroImagePreload" href="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1797085816/portfolio/repmysqtwbswefq3jbyx.gif" fetchpriority="high">
+  <link rel="preload" as="image" id="siteLogoPreload" href="https://res.cloudinary.com/ucebpoei/image/upload/v1797085856/portfolio/kkm99sdvo1wobu6yhl5h.png" fetchpriority="high">
+  <style>html.early-logo-pending #siteLogoImage,html.early-hero-pending #heroImage{visibility:hidden;}</style>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('portfolio-site-content-sync');
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        var c = parsed && (parsed.content || parsed);
+        if (!c || typeof c !== 'object') return;
+        var heroUrl = c.hero && c.hero.imageUrl;
+        if (heroUrl && heroUrl.indexOf('cloudinary.com') !== -1 && heroUrl.indexOf('/upload/') !== -1 && heroUrl.indexOf('/upload/f_auto') === -1 && heroUrl.indexOf('/upload/fl_attachment') === -1) {
+          heroUrl = heroUrl.replace('/upload/', '/upload/f_auto,q_auto,w_1200/');
+        }
+        var logoUrl = c.brand && c.brand.logoUrl;
+        window.__EARLY_MEDIA__ = {
+          heroUrl: heroUrl || '',
+          heroAlt: (c.hero && c.hero.imageAlt) || '',
+          logoUrl: logoUrl || '',
+          logoAlt: (c.brand && c.brand.name) || ''
+        };
+        if (logoUrl) {
+          document.documentElement.classList.add('early-logo-pending');
+          var logoPreload = document.getElementById('siteLogoPreload');
+          if (logoPreload) logoPreload.setAttribute('href', logoUrl);
+        }
+        if (heroUrl) {
+          document.documentElement.classList.add('early-hero-pending');
+          var heroPreload = document.getElementById('heroImagePreload');
+          if (heroPreload) heroPreload.setAttribute('href', heroUrl);
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#hero">Skip to content</a>
@@ -32,7 +66,8 @@
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <a href="#" class="navbar__logo" data-nav="home" aria-label="Home">
-      <img class="navbar__logo-image" id="siteLogoImage" src="assets/images/logo1.png" alt="Logo placeholder">
+      <img class="navbar__logo-image" id="siteLogoImage" src="https://res.cloudinary.com/ucebpoei/image/upload/v1797085856/portfolio/kkm99sdvo1wobu6yhl5h.png" alt="Vikash Thyadi" onerror="this.onerror=null;this.src='assets/images/logo1.png'">
+      <script>if(window.__EARLY_MEDIA__&&window.__EARLY_MEDIA__.logoUrl){var l=document.getElementById('siteLogoImage');if(l){l.src=window.__EARLY_MEDIA__.logoUrl;if(window.__EARLY_MEDIA__.logoAlt)l.alt=window.__EARLY_MEDIA__.logoAlt;}}document.documentElement.classList.remove('early-logo-pending');</script>
       <span class="wordmark">vikash<span class="wordmark__dot">.</span></span>
     </a>
     <div class="navbar__links" id="navLinks">
@@ -67,7 +102,8 @@
         </div>
         <div class="hero__image-wrapper reveal-right">
           <div class="portrait-orbit" aria-hidden="true"></div>
-          <img src="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1794061596/portfolio/wyj49gpobupba1ljmowh.png" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">
+          <img src="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1797085816/portfolio/repmysqtwbswefq3jbyx.gif" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">
+          <script>if(window.__EARLY_MEDIA__&&window.__EARLY_MEDIA__.heroUrl){var h=document.getElementById('heroImage');if(h){h.src=window.__EARLY_MEDIA__.heroUrl;if(window.__EARLY_MEDIA__.heroAlt)h.alt=window.__EARLY_MEDIA__.heroAlt;}}document.documentElement.classList.remove('early-hero-pending');</script>
           <div class="hero__image-border"></div>
           <div class="portrait-note"><span class="portrait-note__star" aria-hidden="true">✳</span><span>ENGINEER BY MIND.<br>CREATOR BY NATURE.</span></div>
           <span class="portrait-caption">01 / THE PERSON BEHIND THE PIXELS</span>
@@ -365,7 +401,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="milestones.js?v=2"></script>
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
   <script src="design.js?v=6"></script>
 </body>
 </html>

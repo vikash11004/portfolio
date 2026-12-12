@@ -196,6 +196,32 @@ try {
   await page.keyboard.press('Enter');
   await page.waitForTimeout(700);
   assert.equal(await page.locator('#page-projects').evaluate(el => el.classList.contains('active')), true, 'See All works with keyboard');
+  // Verify cached admin media updates hydrate pre-paint without flashing old assets
+  await page.evaluate(() => {
+    localStorage.setItem('portfolio-site-content-sync', JSON.stringify({
+      updatedAt: new Date().toISOString(),
+      content: {
+        hero: { imageUrl: 'https://res.cloudinary.com/ucebpoei/image/upload/v999999/portfolio/custom-hero.png', imageAlt: 'Updated Portrait' },
+        brand: { logoUrl: 'https://res.cloudinary.com/ucebpoei/image/upload/v999999/portfolio/custom-logo.png', name: 'Vikash Custom' }
+      }
+    }));
+  });
+  await page.goto(origin, { waitUntil: 'domcontentloaded' });
+  const earlyMediaState = await page.evaluate(() => ({
+    heroSrc: document.getElementById('heroImage')?.getAttribute('src'),
+    logoSrc: document.getElementById('siteLogoImage')?.getAttribute('src'),
+    heroPending: document.documentElement.classList.contains('early-hero-pending'),
+    logoPending: document.documentElement.classList.contains('early-logo-pending'),
+    heroPreload: document.getElementById('heroImagePreload')?.getAttribute('href'),
+    logoPreload: document.getElementById('siteLogoPreload')?.getAttribute('href')
+  }));
+  assert.equal(earlyMediaState.heroSrc, 'https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v999999/portfolio/custom-hero.png');
+  assert.equal(earlyMediaState.logoSrc, 'https://res.cloudinary.com/ucebpoei/image/upload/v999999/portfolio/custom-logo.png');
+  assert.equal(earlyMediaState.heroPreload, earlyMediaState.heroSrc);
+  assert.equal(earlyMediaState.logoPreload, earlyMediaState.logoSrc);
+  assert.equal(earlyMediaState.heroPending, false);
+  assert.equal(earlyMediaState.logoPending, false);
+  await page.evaluate(() => localStorage.removeItem('portfolio-site-content-sync'));
   await page.goto(`${origin}/login.html`);
   assert.equal(await page.locator('link[href^="risograph.css"]').count(), 0, 'Public theme does not reach sign-in');
   await page.evaluate(() => document.fonts.ready);

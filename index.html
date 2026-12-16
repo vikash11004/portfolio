@@ -4,50 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Vikash Thyadi — Developer & Designer. A refined brutalist portfolio showcasing projects, skills, and creative work." id="metaDescription">
-  <meta name="theme-color" content="#2A2529">
+  <meta name="theme-color" content="#f9f7ee">
   <title>Vikash Thyadi — Portfolio</title>
   <link rel="stylesheet" href="styles.css?v=14">
   <link rel="stylesheet" href="design.css?v=9">
   <link rel="stylesheet" href="visual-system.css?v=2">
   <link rel="stylesheet" href="portfolio-theme.css?v=3">
-  <link rel="stylesheet" href="risograph.css?v=3">
-  <link rel="preload" href="assets/fonts/fraunces-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="sketchbook.css?v=4">
+  <link rel="preload" href="assets/fonts/instrument-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" id="siteFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-  <link rel="preload" as="image" id="heroImagePreload" href="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1797085816/portfolio/repmysqtwbswefq3jbyx.gif" fetchpriority="high">
-  <link rel="preload" as="image" id="siteLogoPreload" href="https://res.cloudinary.com/ucebpoei/image/upload/v1797085856/portfolio/kkm99sdvo1wobu6yhl5h.png" fetchpriority="high">
-  <style>html.early-logo-pending #siteLogoImage,html.early-hero-pending #heroImage{visibility:hidden;}</style>
+  <link rel="preload" as="image" id="heroImagePreload" href="assets/images/profile.png" fetchpriority="high">
+  <link as="image" id="siteLogoPreload">
   <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem('portfolio-site-content-sync');
-        if (!raw) return;
-        var parsed = JSON.parse(raw);
-        var c = parsed && (parsed.content || parsed);
-        if (!c || typeof c !== 'object') return;
-        var heroUrl = c.hero && c.hero.imageUrl;
-        if (heroUrl && heroUrl.indexOf('cloudinary.com') !== -1 && heroUrl.indexOf('/upload/') !== -1 && heroUrl.indexOf('/upload/f_auto') === -1 && heroUrl.indexOf('/upload/fl_attachment') === -1) {
-          heroUrl = heroUrl.replace('/upload/', '/upload/f_auto,q_auto,w_1200/');
-        }
-        var logoUrl = c.brand && c.brand.logoUrl;
-        window.__EARLY_MEDIA__ = {
-          heroUrl: heroUrl || '',
-          heroAlt: (c.hero && c.hero.imageAlt) || '',
-          logoUrl: logoUrl || '',
-          logoAlt: (c.brand && c.brand.name) || ''
-        };
-        if (logoUrl) {
-          document.documentElement.classList.add('early-logo-pending');
-          var logoPreload = document.getElementById('siteLogoPreload');
-          if (logoPreload) logoPreload.setAttribute('href', logoUrl);
-        }
-        if (heroUrl) {
-          document.documentElement.classList.add('early-hero-pending');
-          var heroPreload = document.getElementById('heroImagePreload');
-          if (heroPreload) heroPreload.setAttribute('href', heroUrl);
-        }
-      } catch (_) {}
-    })();
+    // Retire the two published animation assets without overwriting the owner's CMS settings.
+    function portraitSource(url) {
+      return !url || /\/(?:repmysqtwbswefq3jbyx|nvwlrtekj8ryyxmdep5e)\.gif(?:[?#]|$)/i.test(url)
+        ? 'assets/images/profile.png' : url;
+    }
+    function setPortfolioMedia(hero, brand) {
+      const portrait = document.getElementById('heroImage');
+      const photo = portraitSource(hero.imageUrl);
+      const src = photo.includes('cloudinary.com') && !photo.includes('/upload/f_auto') && !photo.includes('/upload/fl_attachment')
+        ? photo.replace('/upload/', '/upload/f_auto,q_auto,w_1200/') : photo;
+      document.getElementById('heroImagePreload').href = src;
+      portrait.classList.toggle('is-cutout', src === 'assets/images/profile.png');
+      if (portrait.getAttribute('src') !== src) portrait.src = src;
+      portrait.alt = hero.imageAlt || brand.name || '';
+      const logo = document.getElementById('siteLogoImage');
+      const customLogo = brand.logoUrl && !/(?:kkm99sdvo1wobu6yhl5h|logo1)\.png(?:[?#]|$)/.test(brand.logoUrl);
+      logo.hidden = !customLogo;
+      if (customLogo && logo.getAttribute('src') !== brand.logoUrl) {
+        const preload = document.getElementById('siteLogoPreload');
+        preload.href = brand.logoUrl;
+        preload.rel = 'preload';
+        logo.src = brand.logoUrl;
+      }
+      logo.alt = brand.name || '';
+      document.getElementById('brandName').textContent = brand.name || 'Vikash Thyadi';
+    }
   </script>
 </head>
 <body>
@@ -66,15 +62,16 @@
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <a href="#" class="navbar__logo" data-nav="home" aria-label="Home">
-      <img class="navbar__logo-image" id="siteLogoImage" src="https://res.cloudinary.com/ucebpoei/image/upload/v1797085856/portfolio/kkm99sdvo1wobu6yhl5h.png" alt="Vikash Thyadi" onerror="this.onerror=null;this.src='assets/images/logo1.png'">
-      <script>if(window.__EARLY_MEDIA__&&window.__EARLY_MEDIA__.logoUrl){var l=document.getElementById('siteLogoImage');if(l){l.src=window.__EARLY_MEDIA__.logoUrl;if(window.__EARLY_MEDIA__.logoAlt)l.alt=window.__EARLY_MEDIA__.logoAlt;}}document.documentElement.classList.remove('early-logo-pending');</script>
-      <span class="wordmark">vikash<span class="wordmark__dot">.</span></span>
+      <img class="navbar__logo-image" id="siteLogoImage" hidden alt="" onerror="this.hidden=true">
+      <span class="sketch-brand" id="brandName">Vikash Thyadi</span>
     </a>
     <div class="navbar__links" id="navLinks">
-      <a href="#" class="navbar__link active" data-nav="home" id="navHomeLabel">Home</a>
-      <a href="#" class="navbar__link" data-nav="projects-scroll" id="navProjectsLabel">Projects</a>
-      <a href="#" class="navbar__link" data-nav="contact-scroll" id="navContactLabel">Contact</a>
+      <a href="#" class="navbar__link" data-nav="home" id="navHomeLabel">Home</a>
+      <a href="#projects-preview" class="navbar__link" data-nav="projects-scroll" id="navProjectsLabel">Projects</a>
+      <a href="#about" class="navbar__link" data-nav="about-scroll" id="heroScrollCueLabel">About</a>
+      <a href="#experience" class="navbar__link" data-nav="credentials-scroll">Credentials</a>
     </div>
+    <a href="#contact" class="btn btn--primary nav-contact" data-nav="contact-scroll" id="navContactLabel">Contact</a>
     <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks" type="button">
       <span></span>
       <span></span>
@@ -87,56 +84,68 @@
        ============================================ -->
   <main class="page active" id="page-home">
 
-    <!-- Section 1: Hero -->
-    <section class="hero" id="hero">
-      <div class="hero__container">
-        <div class="hero__content">
-          <span class="hero__label reveal" id="heroLabel">Developer & Designer</span>
-          <h1 class="hero__title reveal"><span id="heroTitleLine1">Vikash</span><br><span id="heroTitleLine2">Thyadi</span></h1>
-          <p class="hero__subtitle reveal" id="heroSubtitle">Highly motivated and curious engineering student.  </p>
-          <p class="hero__statement reveal"><span id="heroStatementLine1Text">Thoughtful code.</span><br><em id="heroStatementLine2Text">Meaningful experiences.</em></p>
-          <div class="hero__cta-row reveal">
-            <a href="#" class="btn btn--primary" data-nav="projects" id="heroPrimaryBtn">View Work</a>
-            <a href="assets/resume/VikashThyadi_Resume.pdf" class="btn btn--secondary" id="heroSecondaryBtn" download="Vikash-Thyadi-Resume.pdf">Download Resume</a>
+    <section class="sketch-hero" id="hero">
+      <div class="sketch-copy">
+        <span id="heroLabel">Developer &amp; Designer</span>
+        <h1><span id="heroTitleLine1">Vikash</span> <i id="heroTitleLine2">Thyadi</i></h1>
+        <p id="heroSubtitle">Computer Science student specializing in Data Science, with interests in software development, AI and enterprise applications.</p>
+        <div class="hero__cta-row">
+          <a href="#projects-preview" class="btn btn--primary" data-nav="projects-scroll" id="heroPrimaryBtn">View Work</a>
+          <a href="assets/resume/VikashThyadi_Resume.pdf" class="btn btn--secondary" id="heroSecondaryBtn" download="Vikash-Thyadi-Resume.pdf">Download Resume</a>
+        </div>
+      </div>
+      <div class="sketch-art">
+        <div class="sketch-print" aria-hidden="true"></div>
+        <img src="assets/images/profile.png" alt="Vikash Thyadi" class="sketch-photo is-cutout" id="heroImage" fetchpriority="high" onerror="this.onerror=null;this.classList.add('is-cutout');this.src='assets/images/profile.png'">
+        <span class="sketch-rays" aria-hidden="true"></span>
+        <span class="sketch-cross" aria-hidden="true">+</span>
+        <span class="sketch-cross last" aria-hidden="true">+</span>
+      </div>
+    </section>
+    <script>
+      try {
+        const cached = JSON.parse(localStorage.getItem('portfolio-site-content-sync'));
+        const content = cached?.content || cached;
+        if (content) setPortfolioMedia(content.hero || {}, content.brand || {});
+      } catch (_) { /* Cold start or storage disabled: keep the local portrait. */ }
+    </script>
+
+    <!-- Featured work -->
+    <section class="projects-preview" id="projects-preview">
+      <div class="projects-preview__container">
+        <div class="projects-preview__header reveal">
+          <div>
+            <span class="section-label" id="featuredSectionLabel">Selected Work</span>
+            <h2 class="projects-preview__title"><span id="featuredTitleLine1">Featured</span> <span id="featuredTitleLine2">Projects</span></h2>
           </div>
+          <a href="#" class="btn btn--secondary" data-nav="projects" id="featuredCtaText">See All Projects</a>
         </div>
-        <div class="hero__image-wrapper reveal-right">
-          <div class="portrait-orbit" aria-hidden="true"></div>
-          <img src="https://res.cloudinary.com/ucebpoei/image/upload/f_auto,q_auto,w_1200/v1797085816/portfolio/repmysqtwbswefq3jbyx.gif" alt="Vikash Thyadi — Portrait" class="hero__image" id="heroImage" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/profile.png'">
-          <script>if(window.__EARLY_MEDIA__&&window.__EARLY_MEDIA__.heroUrl){var h=document.getElementById('heroImage');if(h){h.src=window.__EARLY_MEDIA__.heroUrl;if(window.__EARLY_MEDIA__.heroAlt)h.alt=window.__EARLY_MEDIA__.heroAlt;}}document.documentElement.classList.remove('early-hero-pending');</script>
-          <div class="hero__image-border"></div>
-          <div class="portrait-note"><span class="portrait-note__star" aria-hidden="true">✳</span><span>ENGINEER BY MIND.<br>CREATOR BY NATURE.</span></div>
-          <span class="portrait-caption">01 / THE PERSON BEHIND THE PIXELS</span>
+        <div class="projects-preview__grid stagger-children" id="featuredGrid">
+          <!-- Populated by JS -->
         </div>
       </div>
-      <div class="hero__scroll-cue" data-scroll="about" role="button" tabindex="0" aria-label="Scroll to About section">
-        <span id="heroScrollCueLabel">About Me</span>
-        <div class="hero__scroll-arrow">↓</div>
-      </div>
-      <span class="hero__footnote">DESIGN WITH INTENT. BUILD WITH CURIOSITY.</span>
     </section>
 
-    <div class="discipline-strip" aria-label="Development, design, and creative thinking"><span>DEVELOPMENT</span><b aria-hidden="true">✳</b><span>DESIGN</span><b aria-hidden="true">✳</b><span>CREATIVE THINKING</span><b aria-hidden="true">✳</b><span>ALWAYS LEARNING</span></div>
+    <section class="sketch-bio" id="about">
+      <div>
+        <h2>About <i>me</i></h2>
+        <p class="sketch-focus"><span id="heroStatementLine1Text"></span><span id="heroStatementLine2Text"></span></p>
+      </div>
+      <p class="about__bio" id="aboutBio"></p>
+    </section>
 
-    <!-- Section 2: About -->
- <section class="about" id="about">
-  <div class="about__container">
-    
-    <div class="about__left reveal-left">
-      <span class="section-label" id="aboutSectionLabel">Background</span>
-      <h2 class="about__heading" id="learningHeading">Education &amp; Experience</h2>
-      <p class="about__bio" id="aboutBio">
-    I'm a developer and designer who believes great software should feel inevitable intuitive, precise, and expressive. I approach every project with the discipline of an engineer and the curiosity of a craftsman, turning complex problems into clean, purposeful interfaces.
-      </p>
-    </div>
-
-    <div class="about__right reveal-right">
-      <div class="milestone-column"><div class="milestone-column__header"><h3 class="milestone-column__heading">Education</h3><a class="milestone-more" id="more-education" href="#milestones/education" hidden>Show More &#8599;</a></div><div class="about__education-list" id="aboutEducationList"></div></div>
-      <div class="milestone-column"><div class="milestone-column__header"><h3 class="milestone-column__heading">Experience</h3><a class="milestone-more" id="more-experience" href="#milestones/experience" hidden>Show More &#8599;</a></div><div class="about__education-list" id="experienceList"></div></div>
-    </div>
-
-  </div>
-</section>
+    <section class="about" id="education">
+      <div class="about__container">
+        <header class="about__left">
+          <span class="section-label" id="aboutSectionLabel">Background</span>
+          <h2 class="about__heading" id="learningHeading">Education &amp; Experience</h2>
+        </header>
+        <div class="about__right reveal-right">
+          <div class="milestone-column"><div class="milestone-column__header"><h3 class="milestone-column__heading">Education</h3><a class="milestone-more" id="more-education" href="#milestones/education" hidden>Show More &#8599;</a></div><div class="about__education-list" id="aboutEducationList"></div></div>
+          <div class="milestone-column"><div class="milestone-column__header"><h3 class="milestone-column__heading">Experience</h3><a class="milestone-more" id="more-experience" href="#milestones/experience" hidden>Show More &#8599;</a></div><div class="about__education-list" id="experienceList"></div></div>
+        </div>
+      </div>
+    </section>
 
     <section class="about experience" id="experience">
       <div class="about__container">
@@ -151,23 +160,7 @@
       </div>
     </section>
 
-    <!-- Section 3: Projects Preview -->
-    <section class="projects-preview" id="projects-preview">
-      <div class="projects-preview__container">
-        <div class="projects-preview__header reveal">
-          <div>
-            <span class="section-label" id="featuredSectionLabel">Selected Work</span>
-            <h2 class="projects-preview__title"><span id="featuredTitleLine1">Featured</span><br><span id="featuredTitleLine2">Projects</span></h2>
-          </div>
-          <a href="#" class="btn btn--primary" data-nav="projects" id="featuredCtaText">See All Projects</a>
-        </div>
-        <div class="projects-preview__grid stagger-children" id="featuredGrid">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Skills / Resume -->
+    <!-- Skills / Resume -->
     <section class="skills" id="skills">
       <div class="skills__container">
         <span class="section-label reveal" id="skillsSectionLabel">Capabilities</span>
@@ -387,7 +380,7 @@
     </div>
 
     <!-- Floating Toggle Button -->
-    <button type="button" class="ai-chat-toggle-btn" id="aiChatToggleBtn" aria-expanded="false" aria-controls="aiChatModal" title="Chat with GVEN (Guided Virtual Extension of Vikash Thyadi)">
+    <button type="button" class="ai-chat-toggle-btn" id="aiChatToggleBtn" aria-label="Ask GVEN" aria-expanded="false" aria-controls="aiChatModal" title="Chat with GVEN (Guided Virtual Extension of Vikash Thyadi)">
       <span class="ai-chat-toggle-icon" id="aiChatToggleIcon">💬</span>
       <span class="ai-chat-toggle-label">Ask GVEN</span>
       <span class="ai-chat-toggle-ping"></span>
@@ -401,7 +394,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="milestones.js?v=2"></script>
-  <script src="script.js?v=28"></script>
-  <script src="design.js?v=6"></script>
+  <script src="script.js?v=30"></script>
+  <script src="design.js?v=7"></script>
 </body>
 </html>

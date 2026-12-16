@@ -249,7 +249,7 @@ const DEFAULT_SITE_CONTENT = {
     "label": "Developer & Designer",
     "statementLine2": "Software Development",
     "subtitle": "Computer Science student specializing in Data Science, with interests in software development, AI and enterprise applications.",
-    "imageUrl": "https://res.cloudinary.com/ucebpoei/image/upload/v1797085816/portfolio/repmysqtwbswefq3jbyx.gif"
+    "imageUrl": "assets/images/profile.png"
   },
   "footer": {
     "copyright": "© 2026 Vikash Thyadi. All rights reserved.",
@@ -747,11 +747,7 @@ function applySiteContent() {
     icon.setAttribute('href', `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${encodeURIComponent(content.seo.faviconEmoji || '⚡')}</text></svg>`);
   }
 
-  setAttr('#siteLogoImage', 'src', content.brand.logoUrl);
-  setAttr('#heroSecondaryBtn', 'href', content.brand.resumeUrl);
-  setAttr('#heroSecondaryBtn', 'download', content.brand.resumeFileName);
-  setAttr('#skillsResumeBtn', 'href', content.brand.resumeUrl);
-  setAttr('#skillsResumeBtn', 'download', content.brand.resumeFileName);
+  setPortfolioMedia(content.hero, content.brand);
 
   setText('#navHomeLabel', content.navbar.homeLabel);
   setText('#navProjectsLabel', content.navbar.projectsLabel);
@@ -763,12 +759,9 @@ function applySiteContent() {
   setText('#heroSubtitle', content.hero.subtitle);
   setText('#heroStatementLine1Text', content.hero.statementLine1 ?? 'Thoughtful code.');
   setText('#heroStatementLine2Text', content.hero.statementLine2 ?? 'Meaningful experiences.');
-  setAttr('#siteLogoImage', 'alt', content.brand.name);
   setText('#heroPrimaryBtn', content.hero.primaryButtonText);
   setText('#heroSecondaryBtn', content.hero.secondaryButtonText);
   setText('#heroScrollCueLabel', content.hero.scrollCueText);
-  setAttr('#heroImage', 'src', optimizeCloudinaryUrl(content.hero.imageUrl));
-  setAttr('#heroImage', 'alt', content.hero.imageAlt);
 
   const brandResumeUrl = content.brand?.resumeUrl || DEFAULT_SITE_CONTENT.brand.resumeUrl;
   const brandResumeFileName = content.brand?.resumeFileName || DEFAULT_SITE_CONTENT.brand.resumeFileName;
@@ -776,10 +769,6 @@ function applySiteContent() {
   setAttr('#heroSecondaryBtn', 'download', brandResumeFileName);
   setAttr('#skillsResumeBtn', 'href', brandResumeUrl);
   setAttr('#skillsResumeBtn', 'download', brandResumeFileName);
-
-  if (content.brand?.logoUrl) {
-    setAttr('.navbar__logo img', 'src', content.brand.logoUrl);
-  }
 
   setText('#aboutSectionLabel', content.about.sectionLabel);
   const headings = window.PortfolioMilestones.headings(content.about);
@@ -1323,7 +1312,7 @@ function populateFeaturedProjects() {
   const grid = $('#featuredGrid');
   const featured = projectsState.filter(p => p.featured);
 
-  grid.innerHTML = featured.map(project => createProjectCard(project)).join('');
+  grid.innerHTML = featured.map(createProjectCard).join('');
 
   // Attach click handlers
   grid.querySelectorAll('.project-card').forEach(card => {
@@ -1349,7 +1338,7 @@ function populateProjectsGrid(filter = 'all') {
     ? projectsState
     : projectsState.filter(project => Array.isArray(project.categories) && project.categories.includes(filter));
 
-  grid.innerHTML = filtered.map(project => createProjectCard(project)).join('');
+  grid.innerHTML = filtered.map(createProjectCard).join('');
 
   // Attach click handlers
   grid.querySelectorAll('.project-card').forEach(card => {
@@ -1381,8 +1370,10 @@ function createProjectCard(project) {
         <img src="${project.thumbnail}" alt="${project.title}" class="project-card__image" loading="lazy">
       </div>
       <div class="project-card__content">
-        <div class="project-card__category">${metaText}</div>
-        ${project.working ? '<span class="project-working-badge" title="Work in progress">Working</span>' : ''}
+        <div class="project-card__meta">
+          <div class="project-card__category">${metaText}</div>
+          ${project.working ? '<span class="project-working-badge" title="Work in progress">Working</span>' : ''}
+        </div>
         <div class="project-card__title">${project.title}</div>
         <div class="project-card__desc">${cardDesc}</div>
       </div>
@@ -1411,6 +1402,13 @@ function populateSkillsMarquee() {
 
 
 // ─── Navigation / Routing ───────────────────────
+const homeSections = {
+  'projects-scroll': 'projects-preview',
+  'about-scroll': 'about',
+  'credentials-scroll': 'experience',
+  'contact-scroll': 'contact'
+};
+
 function setupNavigation() {
   window.addEventListener('hashchange', openMilestoneRoute);
   // Nav link clicks
@@ -1420,14 +1418,8 @@ function setupNavigation() {
       e.preventDefault();
       const target = navItem.dataset.nav;
 
-      if (target === 'projects-scroll') {
-        scrollToHomeSection('projects-preview');
-        closeNav();
-        return;
-      }
-
-      if (target === 'contact-scroll') {
-        scrollToHomeSection('contact');
+      if (homeSections[target]) {
+        scrollToHomeSection(homeSections[target]);
         closeNav();
         return;
       }
@@ -1508,23 +1500,12 @@ function setActiveNavLink(targetNav) {
 function updateHomeNavActiveState() {
   if (currentPage !== 'home') return;
 
-  const projectsSection = document.getElementById('projects-preview');
-  const contactSection = document.getElementById('contact');
-
-  if (!projectsSection || !contactSection) {
-    setActiveNavLink('home');
-    return;
+  const probe = Math.min(300, window.innerHeight * .35);
+  let current = 'home';
+  for (const [target, id] of Object.entries(homeSections)) {
+    if (document.getElementById(id)?.getBoundingClientRect().top <= probe) current = target;
   }
-
-  const probePosition = window.scrollY + (window.innerHeight * 0.35);
-
-  if (probePosition >= contactSection.offsetTop - 20) {
-    setActiveNavLink('contact-scroll');
-  } else if (probePosition >= projectsSection.offsetTop - 20) {
-    setActiveNavLink('projects-scroll');
-  } else {
-    setActiveNavLink('home');
-  }
+  setActiveNavLink(current);
 }
 
 function scrollToHomeSection(sectionId) {

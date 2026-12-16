@@ -2,7 +2,6 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const portrait = document.querySelector('.hero__image-wrapper');
   const progress = document.querySelector('.reading-progress');
   const cursor = document.querySelector('.custom-cursor');
   let cursorFrame = 0;
@@ -35,16 +34,6 @@
   document.addEventListener('keydown', resetCursor);
   finePointer.addEventListener('change', resetCursor);
   reducedMotion.addEventListener('change', resetCursor);
-  portrait.addEventListener('pointermove', event => {
-    if (reducedMotion.matches || !finePointer.matches) return;
-    const bounds = portrait.getBoundingClientRect();
-    portrait.style.setProperty('--portrait-x', `${(event.clientX - bounds.left - bounds.width / 2) * .025}px`);
-    portrait.style.setProperty('--portrait-y', `${(event.clientY - bounds.top - bounds.height / 2) * .025}px`);
-  }, { passive: true });
-  portrait.addEventListener('pointerleave', () => {
-    portrait.style.setProperty('--portrait-x', '0px');
-    portrait.style.setProperty('--portrait-y', '0px');
-  });
   let scrollPending = false;
   function updateProgress() {
     const available = document.documentElement.scrollHeight - window.innerHeight;

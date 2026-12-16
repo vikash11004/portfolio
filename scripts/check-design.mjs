@@ -49,17 +49,20 @@ try {
   await page.goto(origin);
   await page.waitForFunction(() => document.querySelectorAll('#featuredGrid .project-card').length >= 2);
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await page.evaluate(() => document.fonts.check('16px "Riso DM Sans"') && document.fonts.check('16px "Riso Fraunces"')), true, 'Requested fonts load locally');
+  const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
+  for (const family of ['DM Sans', 'Instrument Serif']) assert.ok(fonts.includes(family), family + ' loads locally');
   assert.deepEqual(await page.evaluate(() => {
     const css = getComputedStyle(document.documentElement);
     return ['--ink', '--muted', '--highlight', '--paper'].map(name => css.getPropertyValue(name).trim());
-  }), ['#1a1a1a', '#6b6560', '#eee1c8', '#faf7f2']);
+  }), ['#181815', '#494940', '#c9daff', '#f9f7ee']);
   const resumeBtnStyle = await page.locator('#skillsResumeBtn').evaluate(el => {
     const cs = getComputedStyle(el);
     return { bg: cs.backgroundColor, color: cs.color };
   });
   assert.notEqual(resumeBtnStyle.bg, resumeBtnStyle.color, 'Download resume button text must contrast with its background');
-  assert.equal(resumeBtnStyle.color, 'rgb(26, 26, 26)', 'Download resume button uses dark ink on paper');
+  assert.deepEqual(resumeBtnStyle, { bg: 'rgb(24, 24, 21)', color: 'rgb(255, 255, 255)' });
+  assert.deepEqual(await page.locator('#page-home > section').evaluateAll(els => els.map(el => el.id)),
+    ['hero', 'projects-preview', 'about', 'education', 'experience', 'skills', 'contact']);
   await page.mouse.move(320, 240);
   await page.waitForTimeout(100);
   const cursorCheck = await page.evaluate(() => {
@@ -106,20 +109,24 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Home overflow at ${width}: ${JSON.stringify(overflow)}`);
     const cta = await page.locator('#heroPrimaryBtn').boundingBox();
     assert.ok(cta.y + cta.height < height, `Hero action fits at ${width}`);
+    const work = await page.locator('#projects-preview').boundingBox();
+    assert.ok(work.y >= height - 1, `Featured projects stay below the opening screen at ${width}`);
+    const chat = await page.locator('#aiChatToggleBtn').boundingBox();
+    assert.ok(chat.x >= 0 && chat.x <= 24, `Ask GVEN stays on the left at ${width}`);
     assert.equal(await page.locator('#heroImage').evaluate(img => img.naturalWidth > 0), true);
-    const portraitGeometry = () => page.locator('#heroImage').evaluate(img => {
-      const rect = img.getBoundingClientRect();
-      const css = getComputedStyle(img);
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, position: css.objectPosition, fit: css.objectFit, src: img.src };
+    const hero = await page.locator('#hero').evaluate(el => {
+      const img = el.querySelector('#heroImage');
+      const copy = el.querySelector('.sketch-copy').getBoundingClientRect();
+      const art = el.querySelector('.sketch-art').getBoundingClientRect();
+      const name = el.querySelector('h1');
+      return { source: img.getAttribute('src'), mask: getComputedStyle(img).clipPath,
+        singleLine: name.offsetHeight < parseFloat(getComputedStyle(name).lineHeight) * 1.5,
+        separated: art.left >= copy.right - 1 || art.top >= copy.bottom - 1 };
     });
-    const themedPortrait = await portraitGeometry();
-    await page.evaluate(() => { document.querySelector('link[href^="risograph.css"]').disabled = true; });
-    await page.waitForTimeout(1700);
-    assert.deepEqual(await portraitGeometry(), themedPortrait, 'Portrait placement, sizing and source are unchanged');
-    await page.evaluate(() => { document.querySelector('link[href^="risograph.css"]').disabled = false; });
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: path.join(out, `home-${width}-${height}.png`) });
-    for (const id of ['about', 'experience', 'projects-preview', 'skills', 'contact']) {
+    assert.equal(hero.source, 'assets/images/profile.png');
+    assert.match(hero.mask, /^polygon/);
+    assert.ok(hero.singleLine && hero.separated, 'Name and portrait fit at ' + width);
+    for (const id of ['projects-preview', 'about', 'education', 'experience', 'skills', 'contact']) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       await page.waitForTimeout(900);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${id} overflow at ${width}`);
@@ -146,9 +153,17 @@ try {
     }
   };
   await page.setViewportSize({ width: 1440, height: 900 });
+  const thumbnailsById = grid => page.locator(grid + ' .project-card').evaluateAll(cards =>
+    Object.fromEntries(cards.map(card => [card.dataset.projectId, card.querySelector('img').getAttribute('src')]))
+  );
+  const featuredThumbnails = await thumbnailsById('#featuredGrid');
   await page.locator('#featuredCtaText').click();
   await page.waitForTimeout(1200);
   assert.equal(await page.locator('#page-projects').evaluate(el => el.classList.contains('active')), true);
+  const archiveThumbnails = await thumbnailsById('#projectsGrid');
+  for (const [id, thumbnail] of Object.entries(featuredThumbnails)) {
+    assert.equal(thumbnail, archiveThumbnails[id], `Featured and archive thumbnails match for ${id}`);
+  }
   await checkRoute('projects');
   await page.locator('#projectsGrid .project-card').first().click();
   await page.waitForTimeout(1200);
@@ -223,7 +238,7 @@ try {
   assert.equal(earlyMediaState.logoPending, false);
   await page.evaluate(() => localStorage.removeItem('portfolio-site-content-sync'));
   await page.goto(`${origin}/login.html`);
-  assert.equal(await page.locator('link[href^="risograph.css"]').count(), 0, 'Public theme does not reach sign-in');
+  assert.equal(await page.locator('link[href^="sketchbook.css"]').count(), 0, 'Public theme does not reach sign-in');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(700);
   for (const width of [1440, 390, 320]) {
@@ -233,9 +248,11 @@ try {
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(origin);
-  assert.equal(await page.locator('.hero__image').evaluate(el => getComputedStyle(el).animationName), 'none');
+  for (const selector of ['#heroImage', '.sketch-print']) {
+    assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).animationName), 'none');
+  }
   assert.deepEqual(errors, []);
-  console.log(`Passed: ${viewports.length} home viewport sizes, unchanged portrait geometry, section text fit, four route widths, all Show More categories, mobile menus, keyboard navigation, login isolation and reduced motion. Screenshots: ${out}`);
+  console.log(`Passed: ${viewports.length} home viewport sizes, static portrait and projects-first layout, section text fit, four route widths, all Show More categories, mobile menus, keyboard navigation, login isolation and reduced motion. Screenshots: ${out}`);
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

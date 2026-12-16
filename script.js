@@ -267,6 +267,8 @@ let adminSessionChecked = false;
 let siteContentState = deepMerge(DEFAULT_SITE_CONTENT, {});
 let projectsUnsubscribe = null;
 let siteContentUnsubscribe = null;
+let contentRevision = 0;
+let projectsRevision = 0;
 
 function applySyncedSiteContent(rawValue) {
   if (!rawValue) return false;
@@ -276,6 +278,7 @@ function applySyncedSiteContent(rawValue) {
     if (!parsed || typeof parsed !== 'object') return false;
 
     const content = parsed.content || parsed;
+    contentRevision++;
     siteContentState = deepMerge(DEFAULT_SITE_CONTENT, content || {});
     applySiteContent();
     setupContactForm();
@@ -373,6 +376,10 @@ async function init() {
 
   if (typeof window !== 'undefined') {
     window.addEventListener('storage', (event) => {
+      if (event.key === 'portfolio-projects-changed' && !projectsUnsubscribe) {
+        loadProjects().catch(console.error);
+        return;
+      }
       if (event.key !== SITE_CONTENT_SYNC_KEY || !event.newValue) return;
       if (!applySyncedSiteContent(event.newValue)) {
         loadSiteContent().then(applySiteContent).catch(console.error);
@@ -399,9 +406,6 @@ async function init() {
   updateNavbarTheme();
   updateHomeNavActiveState();
 
-  populateFeaturedProjects();
-  populateProjectsGrid();
-  populateSkillsMarquee();
 
   // Hide loader after a short delay for effect
   triggerInitialReveals();
@@ -500,6 +504,8 @@ function startLiveSync() {
 
   siteContentUnsubscribe = firebaseDb.collection('site_content').doc(SITE_CONTENT_ROW_ID)
     .onSnapshot((snap) => {
+      if (snap.metadata?.fromCache && !snap.exists) return;
+      contentRevision++;
       if (snap.exists) {
         const data = snap.data() || {};
         siteContentState = deepMerge(DEFAULT_SITE_CONTENT, data.content || {});
@@ -519,45 +525,13 @@ function startLiveSync() {
     });
 
   projectsUnsubscribe = firebaseDb.collection('projects').onSnapshot((snap) => {
-    const rows = snap.docs.map((docSnap) => ({ docId: docSnap.id, ...docSnap.data() }));
-
-    if (!rows.length) {
-      console.warn('No projects loaded from Firebase.');
-    } else {
-      rows.sort((a, b) => {
-        const orderA = Number.isFinite(a.sort_order) ? a.sort_order : Number.isFinite(a.sortOrder) ? a.sortOrder : 0;
-        const orderB = Number.isFinite(b.sort_order) ? b.sort_order : Number.isFinite(b.sortOrder) ? b.sortOrder : 0;
-        if (orderA !== orderB) return orderA - orderB;
-
-        const timeA = a.created_at && typeof a.created_at.toMillis === 'function'
-          ? a.created_at.toMillis()
-          : Date.parse(a.created_at || 0) || 0;
-        const timeB = b.created_at && typeof b.created_at.toMillis === 'function'
-          ? b.created_at.toMillis()
-          : Date.parse(b.created_at || 0) || 0;
-
-        return timeB - timeA;
-      });
-
-      projectsState = rows.map(mapDbProjectToViewModel);
-    }
-
-    prefetchMarkdownDescriptions(projectsState);
-
-    populateFeaturedProjects();
-    populateProjectsGrid(getCurrentFilter());
-
-    if (currentPage === 'detail' && currentProjectId) {
-      const project = projectsState.find((item) => item.id === currentProjectId);
-      if (project) {
-        populateProjectDetail(project);
-      }
-    }
+    if (snap.metadata?.fromCache && snap.empty) return;
+    projectsRevision++;
+    renderProjects(snap.docs.map(doc => ({ ...doc.data(), docId: doc.id })));
   }, (error) => {
-    console.error('Live project sync failed:', error.message || error);
-    projectsState = [];
-    populateFeaturedProjects();
-    populateProjectsGrid(getCurrentFilter());
+    console.warn('Live project sync failed, refreshing saved projects:', error.message || error);
+    projectsUnsubscribe = null;
+    loadProjects().catch(console.error);
   });
 }
 
@@ -602,6 +576,7 @@ async function fetchSiteContentViaRest() {
 }
 
 async function loadSiteContent() {
+  const revision = contentRevision;
   siteContentState = deepMerge(DEFAULT_SITE_CONTENT, siteContentState || {});
   let loaded = false;
 
@@ -609,6 +584,7 @@ async function loadSiteContent() {
   if (firebaseReady && firebaseDb) {
     try {
       const snap = await firebaseDb.collection('site_content').doc(SITE_CONTENT_ROW_ID).get();
+      if (revision !== contentRevision) return;
       if (snap.exists) {
         const data = snap.data() || {};
         if (data.content) {
@@ -625,6 +601,7 @@ async function loadSiteContent() {
   if (!loaded) {
     try {
       const restContent = await fetchSiteContentViaRest();
+      if (revision !== contentRevision) return;
       if (restContent && typeof restContent === 'object') {
         siteContentState = deepMerge(DEFAULT_SITE_CONTENT, restContent);
         loaded = true;
@@ -849,69 +826,82 @@ function updateAdminAvailability() {
 
 async function fetchProjectsViaRest() {
   const projectId = FIREBASE_CONFIG?.projectId || 'portfolio-d114e';
-  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/projects`;
-  const resp = await fetch(url, { cache: 'no-cache' });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  const json = await resp.json();
-  const docs = json.documents || [];
-  return docs.map((doc) => {
-    const data = {};
-    const fields = doc.fields || {};
-    for (const key of Object.keys(fields)) {
-      data[key] = parseFirestoreRestField(fields[key]);
+  const url = new URL(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/projects`);
+  const rows = [];
+  let pageToken;
+  do {
+    if (pageToken) url.searchParams.set('pageToken', pageToken);
+    const resp = await fetch(url, { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const page = await resp.json();
+    for (const doc of page.documents || []) {
+      const data = {};
+      for (const [key, field] of Object.entries(doc.fields || {})) {
+        data[key] = parseFirestoreRestField(field);
+      }
+      rows.push({ ...data, docId: doc.name.split('/').pop() });
     }
-    return {
-      docId: doc.name.split('/').pop(),
-      ...data
-    };
-  });
+    pageToken = page.nextPageToken;
+  } while (pageToken);
+  return rows;
 }
 
 async function loadProjects() {
-  let rows = [];
-
-  // 1. Try Firestore SDK if available
+  const revision = ++projectsRevision;
+  let rows;
   if (firebaseReady && firebaseDb) {
     try {
       const snap = await firebaseDb.collection('projects').get();
-      rows = snap.docs.map((docSnap) => ({
-        docId: docSnap.id,
-        ...docSnap.data()
-      }));
+      if (!snap.metadata?.fromCache || !snap.empty) {
+        rows = snap.docs.map(doc => ({ ...doc.data(), docId: doc.id }));
+      }
     } catch (error) {
       console.warn('Firestore SDK projects get failed, trying REST fallback:', error.message || error);
     }
   }
-
-  // 2. Fallback to public REST API if SDK failed or returned empty
-  if (!rows.length) {
+  if (!rows) {
     try {
       rows = await fetchProjectsViaRest();
     } catch (error) {
-      console.warn('Public REST projects fallback failed:', error.message || error);
+      console.warn('Keeping previously loaded projects:', error.message || error);
+      return;
     }
   }
+  // A snapshot or newer refresh may already have supplied more recent data.
+  if (revision === projectsRevision) renderProjects(rows);
+}
 
-  if (rows.length) {
-    rows.sort((a, b) => {
-      const orderA = Number.isFinite(a.sort_order) ? a.sort_order : Number.isFinite(a.sortOrder) ? a.sortOrder : 0;
-      const orderB = Number.isFinite(b.sort_order) ? b.sort_order : Number.isFinite(b.sortOrder) ? b.sortOrder : 0;
-      if (orderA !== orderB) return orderA - orderB;
+function renderProjects(rows) {
+  const openProject = projectsState.find(item => item.id === currentProjectId);
+  rows.sort((a, b) => {
+    const orderA = Number.isFinite(a.sort_order) ? a.sort_order : Number.isFinite(a.sortOrder) ? a.sortOrder : 0;
+    const orderB = Number.isFinite(b.sort_order) ? b.sort_order : Number.isFinite(b.sortOrder) ? b.sortOrder : 0;
+    if (orderA !== orderB) return orderA - orderB;
 
-      const timeA = a.created_at && typeof a.created_at.toMillis === 'function'
-        ? a.created_at.toMillis()
-        : Date.parse(a.created_at || 0) || 0;
-      const timeB = b.created_at && typeof b.created_at.toMillis === 'function'
-        ? b.created_at.toMillis()
-        : Date.parse(b.created_at || 0) || 0;
+    const timeA = a.created_at && typeof a.created_at.toMillis === 'function'
+      ? a.created_at.toMillis()
+      : Date.parse(a.created_at || 0) || 0;
+    const timeB = b.created_at && typeof b.created_at.toMillis === 'function'
+      ? b.created_at.toMillis()
+      : Date.parse(b.created_at || 0) || 0;
 
-      return timeB - timeA;
-    });
+    return timeB - timeA;
+  });
+  projectsState = rows.map(mapDbProjectToViewModel);
+  prefetchMarkdownDescriptions(projectsState);
+  populateFeaturedProjects();
+  populateProjectsGrid(getCurrentFilter());
 
-    projectsState = rows.map(mapDbProjectToViewModel);
-    prefetchMarkdownDescriptions(projectsState);
-  } else {
-    projectsState = [];
+  if (currentPage === 'detail' && openProject) {
+    const updated = projectsState.find(item => item.rowId === openProject.rowId);
+    if (!updated) {
+      currentProjectId = null;
+      navigateTo('projects');
+      return;
+    }
+    currentProjectId = updated.id;
+    document.title = siteContentState.seo.detailTitleTemplate.replace('{project}', updated.title);
+    populateProjectDetail(updated);
   }
 }
 
@@ -959,7 +949,7 @@ function parseUrlList(value, fallback = []) {
 
   if (typeof value === 'string') {
     return value
-      .split(/\r?\n|,/)
+      .split(/\r?\n|,(?=\s*(?:https?:\/\/|\/?assets\/))/i)
       .map(item => item.trim())
       .filter(Boolean);
   }
@@ -1648,7 +1638,8 @@ async function populateProjectDetail(project) {
   }
 
   const renderedDescription = await renderProjectDescriptionHtmlAsync(project.description);
-  if (requestId === projectDescriptionRequestId && detailDescription) {
+  if (requestId !== projectDescriptionRequestId) return;
+  if (detailDescription) {
     detailDescription.innerHTML = renderedDescription;
   }
 

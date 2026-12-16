@@ -5,14 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Owner-only admin for managing portfolio projects.">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f9f7ee">
   <title>Admin — Vikash Thyadi</title>
   <link rel="stylesheet" href="styles.css?v=14">
   <link rel="stylesheet" href="admin-design.css?v=3">
   <link rel="stylesheet" href="admin-polish.css?v=1">
   <link rel="stylesheet" href="admin-workspace.css?v=2">
-  <link rel="stylesheet" href="visual-system.css?v=2">
-  <link rel="stylesheet" href="console-theme.css?v=4">
+  <link rel="stylesheet" href="visual-system.css?v=3">
+  <link rel="stylesheet" href="console-theme.css?v=5">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
   <header class="admin-topbar">
     <div class="admin-topbar__left">
       <a href="index.html" class="admin-topbar__brand" title="View Portfolio Home">
-        <span class="admin-topbar__title">vikash<span class="brand-dot">.</span></span>
+        <span class="sketch-brand">Vikash Thyadi</span>
       </a>
       <span class="admin-topbar__tag">Owner Console</span>
     </div>
@@ -44,9 +44,8 @@
       <div class="admin-page__header">
         <div class="admin-page__header-text">
           <span class="section-label">Owner Console</span>
-          <h1 class="admin-page__title">Portfolio admin</h1>
+          <h1 class="admin-page__title">Portfolio <em>admin</em></h1>
         </div>
-        <div class="admin-header-note"><span aria-hidden="true">✳</span><span>CURATE YOUR WORK.<br>MAKE IT YOURS.</span></div>
       </div>
 
       <div class="admin-disabled reveal visible" id="adminDisabled" hidden>
@@ -245,8 +244,8 @@
               </div>
             </div>
             <p class="admin-storage-config__desc" style="margin-bottom: 1.5rem;">
-              Upload your photos directly to Cloudinary. Drag and drop any new photo below to instantly upload and
-              preview it! Click <strong>Save Photo &amp; Asset Changes</strong> when finished.
+              File uploads publish automatically. For URL, alt text or filename edits, click
+              <strong>Save Photo &amp; Asset Changes</strong>.
             </p>
 
             <form id="siteAssetsForm" class="project-form">
@@ -782,7 +781,7 @@
           <div class="admin-editor" style="max-width: 100%;">
             <div class="admin-editor__header" style="flex-wrap: wrap; gap: 1rem;">
               <div class="admin-editor__title-group">
-                <h2 class="admin-panel__heading">🤖 GVEN Chat Interactions &amp; Inquiries</h2>
+                <h2 class="admin-panel__heading">GVEN Chat Interactions &amp; Inquiries</h2>
                 <div class="admin-mode-badge admin-mode-badge--edit" id="gvenLiveSyncBadge">
                   <span class="admin-mode-badge__dot"></span>
                   <span id="gvenLiveSyncText">Live Sync Active</span>
@@ -871,7 +870,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
   <script src="milestones.js?v=2"></script>
   <script src="admin-workspace.js?v=1"></script>
-  <script src="admin.js?v=25"></script>
+  <script src="admin.js?v=26"></script>
 </body>
 
 </html>

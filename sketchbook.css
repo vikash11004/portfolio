@@ -1,27 +1,4 @@
-/* Public Sketchbook theme. Natural Paper by Mihaela Hinayon, via
-   https://www.transparenttextures.com/natural-paper.html (see assets/textures/CREDITS.md). */
-@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-regular.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-italic.ttf') format('truetype'); font-style: italic; font-display: swap; }
-@font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
-@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-semibold.ttf') format('truetype'); font-weight: 600 800; font-display: swap; }
-
 :root {
-  --paper: #f9f7ee;
-  --paper-dark: #eeece2;
-  --ink: #181815;
-  --muted: #494940;
-  --accent: #163fc6;
-  --accent-strong: var(--ink);
-  --coral: #ff502b;
-  --highlight: #c9daff;
-  --line: #c9c7bc;
-  --black: var(--ink);
-  --light-gray: var(--paper-dark);
-  --font-body: 'DM Sans', Arial, sans-serif;
-  --font-display: var(--font-body);
-  --font-editorial: 'Instrument Serif', Georgia, serif;
-  --font-mono: Consolas, monospace;
   --max-width: 1296px;
   --section-pad-x: 6.5%;
   --section-pad-y: 60px;
@@ -29,11 +6,6 @@
   --spread: min(87%, var(--max-width));
 }
 body { font: 16px/1.5 var(--font-body); }
-body::after {
-  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 10003;
-  background: url('assets/textures/natural-paper.png'); mix-blend-mode: multiply; opacity: .7;
-}
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .page h1, .page h2, .page h3, .page p { overflow-wrap: anywhere; }
 .reveal, .reveal-left, .reveal-right { transition-duration: .45s; }
 .reading-progress { background: var(--coral); }
@@ -49,11 +21,6 @@ section { scroll-margin-top: var(--nav-height); }
 }
 .navbar__logo { min-width: 0; flex-shrink: 1; }
 .navbar__logo-image[hidden], .navbar__logo-image:not([hidden]) + .sketch-brand { display: none; }
-.sketch-brand { display: flex; align-items: center; gap: 11px; font: 600 21px/1.15 var(--font-body); overflow-wrap: anywhere; }
-.sketch-brand::before {
-  content: ''; flex: none; width: 34px; height: 34px; background: var(--coral);
-  clip-path: polygon(42% 0,58% 0,58% 30%,80% 9%,91% 20%,70% 42%,100% 42%,100% 58%,70% 58%,91% 80%,80% 91%,58% 70%,58% 100%,42% 100%,42% 70%,20% 91%,9% 80%,30% 58%,0 58%,0 42%,30% 42%,9% 20%,20% 9%,42% 30%);
-}
 .navbar__link, .navbar.navbar--light .navbar__link { font: 600 15px var(--font-body); transform: none; }
 .navbar .navbar__links .navbar__link:last-child { background: transparent; color: var(--ink); padding: 0; border: 0; }
 .navbar .navbar__links .navbar__link:last-child:is(:hover,.active) { color: var(--accent); }

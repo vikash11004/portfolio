@@ -452,8 +452,7 @@ function initAiConfigUI() {
             customEndpoint: '',
             customModel: ''
           };
-          const updated = deepMerge(siteContentState, { aiConfig: publicAiConfig });
-          await saveSiteContentToFirestore(updated);
+          await saveSiteContentToFirestore({ aiConfig: publicAiConfig });
         } catch (_) { }
       }
 
@@ -1006,6 +1005,7 @@ function getFilesFromDropEvent(event) {
 }
 
 async function handleFilesUpload(files, kind, dropzoneEl, statusEl) {
+  if (dropzoneEl?.classList.contains('is-uploading')) return false;
   if (!files || !files.length) return false;
 
   const cConfig = getCloudinaryConfig();
@@ -1080,7 +1080,7 @@ async function handleFilesUpload(files, kind, dropzoneEl, statusEl) {
         dropzoneEl.classList.remove('is-uploading', 'is-error');
         dropzoneEl.classList.add('is-success');
       }
-      setFormMessage('Thumbnail uploaded to Cloudinary and added to form.');
+      setFormMessage('Thumbnail uploaded. Save Project to publish it.');
       if (statusEl) statusEl.textContent = '✓ Uploaded to Cloudinary!';
       return true;
     }
@@ -1117,7 +1117,7 @@ async function handleFilesUpload(files, kind, dropzoneEl, statusEl) {
       dropzoneEl.classList.remove('is-uploading', 'is-error');
       dropzoneEl.classList.add('is-success');
     }
-    setFormMessage(`Uploaded ${uploadedUrls.length} screenshot${uploadedUrls.length === 1 ? '' : 's'} to Cloudinary.`);
+    setFormMessage(`Uploaded ${uploadedUrls.length} screenshot${uploadedUrls.length === 1 ? '' : 's'}. Save Project to publish.`);
     if (statusEl) statusEl.textContent = `✓ ${uploadedUrls.length} screenshot${uploadedUrls.length === 1 ? '' : 's'} uploaded!`;
     return true;
   } catch (error) {
@@ -1288,7 +1288,7 @@ function setupAssetCardDropzone({
   }
 
   async function handleSingleUpload(file) {
-    if (!file) return;
+    if (!file || dropzone.classList.contains('is-uploading')) return;
 
     if (!isOwnerLoggedIn()) {
       setAssetsMessage('Please sign in as owner before uploading files.', true);
@@ -1365,23 +1365,24 @@ function setupAssetCardDropzone({
             resumeFileName: (fileNameInput && fileNameInput.value) ? fileNameInput.value : file.name
           };
         }
-        const updated = deepMerge(siteContentState, patch);
-        await saveSiteContentToFirestore(updated);
+        await saveSiteContentToFirestore(patch);
       } catch (err) {
         console.warn('Auto-save to Firestore failed:', err);
+        $('#siteAssetsForm').dataset.dirty = 'true';
         saveError = err;
       }
 
-      dropzone.classList.remove('is-uploading', 'is-error');
-      dropzone.classList.add('is-success');
+      dropzone.classList.remove('is-uploading');
+      dropzone.classList.add(saveError ? 'is-error' : 'is-success');
       if (statusEl) {
         statusEl.style.display = 'block';
-        statusEl.textContent = saveError ? '✓ Uploaded to Cloudinary (click Save below)' : '✓ Uploaded & Published to live site!';
+        statusEl.textContent = saveError ? 'Uploaded, but not published. Retry with Save Photo & Asset Changes.' : '✓ Uploaded & Published to live site!';
       }
       setAssetsMessage(
         saveError
           ? `${kind === 'resume' ? 'Resume' : 'Asset'} uploaded to Cloudinary! Click "Save Photo & Asset Changes" below to publish.`
-          : `✓ ${kind === 'resume' ? 'Resume' : 'Asset'} uploaded to Cloudinary and live on your portfolio!`
+          : `✓ ${kind === 'resume' ? 'Resume' : 'Asset'} uploaded to Cloudinary and live on your portfolio!`,
+        !!saveError
       );
     } catch (err) {
       dropzone.classList.remove('is-uploading', 'is-success');
@@ -1453,7 +1454,7 @@ function parseUrlList(value, fallback = []) {
 
   if (typeof value === 'string') {
     return value
-      .split(/\r?\n|,/)
+      .split(/\r?\n|,(?=\s*(?:https?:\/\/|\/?assets\/))/i)
       .map(item => item.trim())
       .filter(Boolean);
   }
@@ -1819,7 +1820,7 @@ async function loadProjects() {
       return timeB - timeA;
     });
 
-    projectsState = rows.length ? rows.map((row) => mapProjectToViewModel(row.docId, row)) : PROJECT_SEED.map((project) => mapProjectToViewModel(project.slug, project));
+    projectsState = rows.map((row) => mapProjectToViewModel(row.docId, row));
   } catch (error) {
     setFormMessage(error.message || 'Unable to load projects.', true);
     projectsState = PROJECT_SEED.map((project) => mapProjectToViewModel(project.slug, project));
@@ -1910,7 +1911,13 @@ function getProjectPayloadFromForm() {
   };
 }
 
-async function refreshProjects() {
+async function refreshProjects(published = false) {
+  if (published) {
+    // Let same-origin portfolio tabs without a Firestore listener refresh via REST.
+    try {
+      localStorage.setItem('portfolio-projects-changed', String(Date.now()));
+    } catch (_) { /* Storage may be unavailable; Firestore is still authoritative. */ }
+  }
   await loadProjects();
   renderAdminProjectsList();
 }
@@ -1958,7 +1965,7 @@ async function ensureSeedProjects() {
 
     await batch.commit();
     setFormMessage('Seeding complete. Refreshing projects...');
-    await refreshProjects();
+    await refreshProjects(true);
   } catch (error) {
     setFormMessage(error.message || 'Seeding failed.', true);
   }
@@ -1972,7 +1979,7 @@ async function updateProjectField(rowId, patch) {
       ...patch,
       updated_at: new Date().toISOString()
     }, { merge: true });
-    await refreshProjects();
+    await refreshProjects(true);
     return true;
   } catch (error) {
     setFormMessage(error.message || 'Unable to update project.', true);
@@ -1982,6 +1989,10 @@ async function updateProjectField(rowId, patch) {
 
 async function handleProjectSave(event) {
   event.preventDefault();
+  if (event.currentTarget?.querySelector('.is-uploading')) {
+    setFormMessage('Wait for the images to finish uploading, then save the project.', true);
+    return;
+  }
   if (!firebaseReady || !isOwnerLoggedIn() || !firebaseDb) {
     setFormMessage('You must be signed in as owner.', true);
     return;
@@ -2004,9 +2015,9 @@ async function handleProjectSave(event) {
 
     await firebaseDb.collection('projects').doc(docId).set(docPayload, { merge: true });
 
-    setFormMessage('Project saved.');
     clearProjectForm();
-    await refreshProjects();
+    setFormMessage('Project saved.');
+    await refreshProjects(true);
   } catch (error) {
     setFormMessage(error.message || 'Unable to save project.', true);
   }
@@ -2142,7 +2153,7 @@ async function handleAdminListAction(event) {
 
     try {
       await firebaseDb.collection('projects').doc(project.rowId).delete();
-      await refreshProjects();
+      await refreshProjects(true);
       clearProjectForm();
     } catch (error) {
       setFormMessage(error.message || 'Unable to delete project.', true);
@@ -2418,36 +2429,37 @@ async function scrubLeakedSecretsFromFirestore() {
   }
 }
 
-async function saveSiteContentToFirestore(updatedContent) {
+async function saveSiteContentToFirestore(patch) {
   if (!firebaseReady || !isOwnerLoggedIn() || !firebaseDb) {
     throw new Error('You must be signed in as owner.');
   }
 
-  const nextContent = deepMerge(DEFAULT_SITE_CONTENT, updatedContent);
-
-  // SECURITY: Unconditionally strip secret API keys before sending to public Firestore
-  const sanitizedForPublic = sanitizeSiteContentForFirestore(nextContent);
-
+  // Merge only the edited fields so parallel uploads never restore stale sibling URLs.
+  const publicPatch = sanitizeSiteContentForFirestore(patch);
   await firebaseDb.collection('site_content').doc(SITE_CONTENT_DOC_ID).set({
-    content: sanitizedForPublic,
+    content: publicPatch,
     updated_at: new Date().toISOString()
   }, { merge: true });
 
+  siteContentState = deepMerge(siteContentState, publicPatch);
   try {
     localStorage.setItem(SITE_CONTENT_SYNC_KEY, JSON.stringify({
       updatedAt: new Date().toISOString(),
-      content: sanitizedForPublic
+      content: sanitizeSiteContentForFirestore(siteContentState)
     }));
   } catch (_error) {
     // Ignore storage sync failures; Firestore remains the source of truth.
   }
 
-  siteContentState = nextContent;
   return siteContentState;
 }
 
 async function handleAssetsSave(event) {
   event.preventDefault();
+  if ($('#siteAssetsForm .is-uploading')) {
+    setAssetsMessage('Wait for the uploads to finish before saving other asset changes.', true);
+    return;
+  }
   if (!firebaseReady || !isOwnerLoggedIn() || !firebaseDb) {
     setAssetsMessage('You must be signed in as owner.', true);
     return;
@@ -2472,8 +2484,7 @@ async function handleAssetsSave(event) {
       }
     };
 
-    const updated = deepMerge(siteContentState, patch);
-    await saveSiteContentToFirestore(updated);
+    await saveSiteContentToFirestore(patch);
     $('#siteAssetsForm').dataset.dirty = 'false';
     setAssetsMessage('✓ Photos and assets saved! Changes are live on your portfolio.');
   } catch (error) {
@@ -2574,8 +2585,7 @@ async function handleSiteContentSave(event) {
     delete patch.hero.imageUrl;
     delete patch.hero.imageAlt;
     delete patch.brand;
-    const updated = deepMerge(siteContentState, patch);
-    await saveSiteContentToFirestore(updated);
+    await saveSiteContentToFirestore(patch);
     $('#siteContentForm').dataset.dirty = 'false';
     setSiteMessage('✓ Website content saved! Changes are live on your portfolio.');
   } catch (error) {
@@ -2616,8 +2626,7 @@ async function handleSeoSave(event) {
       }
     }
 
-    const updated = deepMerge(siteContentState, patch);
-    await saveSiteContentToFirestore(updated);
+    await saveSiteContentToFirestore(patch);
     $('#seoSettingsForm').dataset.dirty = 'false';
     setSeoMessage('✓ SEO & Appearance settings saved! Changes are live.');
   } catch (error) {
@@ -2724,7 +2733,10 @@ function setupEvents() {
   if (projectForm) projectForm.addEventListener('submit', handleProjectSave);
   if (clearBtn) clearBtn.addEventListener('click', clearProjectForm);
   [[assetsForm, handleAssetsSave], [siteForm, handleSiteContentSave], [seoForm, handleSeoSave]].forEach(([form, handler]) => {
-    form.addEventListener('input', () => { form.dataset.dirty = 'true'; });
+    form.addEventListener('input', event => {
+      if (form === assetsForm && event.target.type === 'file') return;
+      form.dataset.dirty = 'true';
+    });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (form.dataset.saving === 'true') return;
@@ -2745,7 +2757,7 @@ function setupEvents() {
     });
   });
   window.addEventListener('beforeunload', event => {
-    if (document.querySelector('form[data-dirty="true"]')) {
+    if (document.querySelector('form[data-dirty="true"], form .is-uploading')) {
       event.preventDefault();
       event.returnValue = '';
     }

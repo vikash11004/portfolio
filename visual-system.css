@@ -1,30 +1,35 @@
-/* Shared palette and locally hosted Fontshare typefaces. See assets/fonts/Fontshare.md. */
-@font-face { font-family: 'Cabinet Grotesk'; src: url('assets/fonts/cabinet-grotesk-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Cabinet Grotesk'; src: url('assets/fonts/cabinet-grotesk-medium.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
-@font-face { font-family: 'Cabinet Grotesk'; src: url('assets/fonts/cabinet-grotesk-bold.woff2') format('woff2'); font-weight: 700 800; font-display: swap; }
-@font-face { font-family: 'Stardom'; src: url('assets/fonts/stardom-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+/* Shared Sketchbook theme. Natural Paper by Mihaela Hinayon, via
+   https://www.transparenttextures.com/natural-paper.html (see assets/textures/CREDITS.md). */
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-italic.ttf') format('truetype'); font-style: italic; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-semibold.ttf') format('truetype'); font-weight: 600 800; font-display: swap; }
+
 :root {
-  --accent: #11120d;
-  --accent-strong: #11120d;
-  --highlight: #d8cfbc;
-  --paper: #fffbf4;
-  --ink: #11120d;
-  --muted: #565449;
-  --line: #d8cfbc;
+  --paper: #f9f7ee;
+  --paper-dark: #eeece2;
+  --ink: #181815;
+  --muted: #494940;
+  --accent: #163fc6;
+  --accent-strong: var(--ink);
+  --coral: #ff502b;
+  --highlight: #c9daff;
+  --line: #c9c7bc;
+  --black: var(--ink);
+  --light-gray: var(--paper-dark);
+  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-editorial: 'Instrument Serif', Georgia, serif;
+  --font-mono: Consolas, monospace;
   --charcoal: var(--ink);
-  --black: #11120d;
   --ivory: var(--paper);
-  --light-gray: #d8cfbc;
   --dark-gray: var(--muted);
   --orange: var(--accent);
   --orange-hover: #565449;
   --orange-dark: var(--accent-strong);
   --border-light: 1px solid var(--line);
   --border-dark: 1px solid #d8cfbc55;
-  --font-body: 'Cabinet Grotesk', Arial, sans-serif;
-  --font-display: 'Cabinet Grotesk', Arial, sans-serif;
-  --font-editorial: 'Stardom', Georgia, serif;
-  --font-mono: 'Cabinet Grotesk', Arial, sans-serif;
   --h1-size: 88px;
   --h2-size: 60px;
   --h3-size: 26px;
@@ -35,7 +40,16 @@
 body { color: var(--ink); background: var(--paper); }
 body *, body *::before, body *::after { letter-spacing: 0 !important; }
 ::selection { background: var(--highlight); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--muted); outline-offset: 5px; }
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 10003;
+  background: url('assets/textures/natural-paper.png'); mix-blend-mode: multiply; opacity: .7;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sketch-brand { display: flex; align-items: center; gap: 11px; font: 600 21px/1.15 var(--font-body); overflow-wrap: anywhere; }
+.sketch-brand::before {
+  content: ''; flex: none; width: 34px; height: 34px; background: var(--coral);
+  clip-path: polygon(42% 0,58% 0,58% 30%,80% 9%,91% 20%,70% 42%,100% 42%,100% 58%,70% 58%,91% 80%,80% 91%,58% 70%,58% 100%,42% 100%,42% 70%,20% 91%,9% 80%,30% 58%,0 58%,0 42%,30% 42%,9% 20%,20% 9%,42% 30%);
+}
 .project-working-badge { background: var(--highlight); border-color: var(--muted); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

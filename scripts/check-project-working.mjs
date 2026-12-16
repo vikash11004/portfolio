@@ -22,7 +22,7 @@ const context = vm.createContext({
   escapeHtml: value => value, getProjectExcerpt: () => '', isOwnerLoggedIn: () => true,
 });
 vm.runInContext(block(admin, 'function mapProjectToViewModel(', 'async function loadProjects()'), context);
-vm.runInContext(block(admin, 'function clearProjectForm()', 'async function refreshProjects()'), context);
+vm.runInContext(block(admin, 'function clearProjectForm()', 'async function refreshProjects('), context);
 vm.runInContext(block(site, 'function mapDbProjectToViewModel(', 'function makeSlug('), context);
 vm.runInContext(block(site, 'function createProjectCard(', 'function getProjectExcerpt('), context);
 vm.runInContext(block(admin, 'async function handleProjectSave(', 'async function handleAdminLogin('), context);
